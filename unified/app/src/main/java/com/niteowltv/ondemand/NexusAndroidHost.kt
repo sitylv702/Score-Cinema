@@ -39,11 +39,14 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
     private val controls = NexusWatchControlCenter(learning,center)
     private val scheduler = NexusWatchScheduler(learning)
     private val hydrated = mutableSetOf<String>()
+    private val seeded = mutableSetOf<String>()
+    private val yearRegex = Regex("\\b(18\\d\\d|19\\d\\d|20\\d\\d|21\\d\\d)\\b")
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r,"niteowl-nexus-local").apply{isDaemon=true} }
     private val busy = AtomicBoolean(false)
 
     private fun profile(id:String) {
         require(e.db.profiles.contains(id)) { "Profile is no longer available." }
+        var shouldSeed = false
         synchronized(hydrated) {
             if(id in hydrated) return
             val j=e.db.asProfile(id) { e.db.read("nexus-watch","state")?.second?.let { JSONObject(it) } }
@@ -54,6 +57,87 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
                 j.optJSONObject("scheduler")?.let { scheduler.restore(NexusStateCodec.scheduler(it)) }
             }
             hydrated.add(id)
+            shouldSeed = seeded.add(id) && learning.snapshot(id).stats.isEmpty()
+        }
+        if(shouldSeed) seedFromHistory(id)
+    }
+    private fun extractNames(value: Any?, limit: Int): Set<String> {
+        val out = LinkedHashSet<String>()
+        when (value) {
+            is JSONArray -> for (i in 0 until value.length()) {
+                if (out.size >= limit) break
+                val elem = value.opt(i)
+                val text = when (elem) {
+                    is String -> elem
+                    is JSONObject -> elem.optString("name")
+                    else -> ""
+                }.trim()
+                if (text.isNotEmpty() && text.length <= 80) out.add(text)
+            }
+            is String -> for (part in value.split(',', ';')) {
+                if (out.size >= limit) break
+                val text = part.trim()
+                if (text.isNotEmpty() && text.length <= 80) out.add(text)
+            }
+        }
+        return out
+    }
+    private fun extractYear(row: JSONObject): Int? {
+        val direct = row.optInt("year", 0)
+        if (direct in 1880..2200) return direct
+        for (k in listOf("releaseDate", "releaseInfo")) {
+            val m = yearRegex.find(row.optString(k))?.value?.toIntOrNull()
+            if (m != null && m in 1880..2200) return m
+        }
+        return null
+    }
+    private fun seedFromHistory(profileId: String) {
+        runCatching {
+            if (!controls.controls(profileId).historyLearningEnabled) return
+            if (learning.snapshot(profileId).stats.isNotEmpty()) return
+            val candidates = ArrayList<JSONObject>()
+            e.db.asProfile(profileId) {
+                val indexRaw = e.db.read("ui", "progressIndex")?.second
+                if (indexRaw != null) {
+                    val keys = runCatching { JSONArray(indexRaw) }.getOrNull()
+                    if (keys != null) {
+                        for (i in 0 until minOf(keys.length(), 30)) {
+                            val k = keys.optString(i)
+                            if (k.isBlank()) continue
+                            val raw = e.db.read("ui", "progress:$k")?.second ?: continue
+                            runCatching { JSONObject(raw) }.getOrNull()?.let(candidates::add)
+                        }
+                    }
+                }
+                for (bucketKey in listOf("favorites", "following")) {
+                    val raw = e.db.read("ui", bucketKey)?.second ?: continue
+                    val arr = runCatching { JSONArray(raw) }.getOrNull() ?: continue
+                    for (i in 0 until minOf(arr.length(), 20)) {
+                        arr.optJSONObject(i)?.let(candidates::add)
+                    }
+                }
+            }
+            var changed = false
+            for (row in candidates) {
+                val catalog = resolveCatalog(row) ?: continue
+                val season = row.optInt("episodeSeason", -1)
+                val number = row.optInt("episodeNumber", -1)
+                val ep = if (catalog.key.kind == WatchedKind.SERIES && season >= 0 && number >= 0) EpisodePoint(season, number) else null
+                val finished = row.optBoolean("finished", false)
+                val pos = row.optLong("position", 0L)
+                val dur = row.optLong("duration", 0L)
+                val kind = when {
+                    finished -> WatchSignalKind.COMPLETED
+                    pos > 0L -> WatchSignalKind.PROGRESS
+                    else -> WatchSignalKind.STARTED
+                }
+                val pct = if (dur > 0L && pos > 0L) ((pos * 100L) / dur).toInt().coerceIn(0, 100) else if (finished) 100 else null
+                val at = row.optLong("at", 0L).takeIf { it > 0L } ?: row.optLong("added", 0L).takeIf { it > 0L } ?: System.currentTimeMillis()
+                val sid = ("seed:" + catalog.key.stableId + (ep?.let { ":S${it.season}E${it.episode}" } ?: "") + ":" + kind.name).take(120)
+                val signal = WatchSignal(profileId, sid, catalog, kind, at, ep, pct)
+                if (controls.ingestHistory(signal)) changed = true
+            }
+            if (changed) persist(profileId)
         }
     }
     private fun persist(id:String) {
@@ -64,6 +148,7 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
     }
     private fun resolveCatalog(row:JSONObject): CatalogTitle? {
         val raw=row.optString("playId").takeIf { it.matches(Regex("tt[0-9]+")) }
+            ?:row.optString("imdbId").takeIf { it.matches(Regex("tt[0-9]+")) }
             ?:row.optString("id").takeIf { it.matches(Regex("tt[0-9]+")) }
             ?:row.optString("id").takeIf { it.matches(Regex("trakt:[0-9]+")) }
             ?:row.optString("id").takeIf { it.matches(Regex("[A-Za-z0-9_.:-]{1,96}")) }
@@ -72,11 +157,12 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
         val id=raw.removePrefix("trakt:")
         val kind=if(row.optString("type")=="series")WatchedKind.SERIES else WatchedKind.MOVIE
         val title=row.optString("name").trim().take(200).ifBlank{return null}
+        val genres=extractNames(row.opt("genres"), 20)
+        val actors=(extractNames(row.opt("actors"), 20) + extractNames(row.opt("cast"), 20)).take(20).toSet()
+        val directors=(extractNames(row.opt("directors"), 10) + extractNames(row.opt("director"), 10)).take(10).toSet()
+        val art=if(catalog=="imdb"&&id.matches(Regex("tt[0-9]+"))) id else null
         return runCatching {
-            CatalogTitle(WatchKey(kind,catalog,id),title,
-                row.optInt("year").takeIf{it in 1880..2200},
-                arrayObjects(row.optJSONArray("genres")).mapNotNull{it.optString("name").takeIf(String::isNotBlank)}.toSet(),
-                artworkId=null)
+            CatalogTitle(WatchKey(kind,catalog,id),title,extractYear(row),genres,actors,directors,artworkId=art)
         }.getOrNull()
     }
     /** Playback samples are emitted on an executor; no DB writes or metadata requests on UI. */
@@ -119,15 +205,28 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
                 if(enabled)ensureSchedule()
                 obj("enabled" to enabled)
             }
-            "nexusStatus" -> obj("masterEnabled" to NexusMasterGate.isEnabled(e.ctx),
-                "onDemandActive" to NexusMasterGate.isOnDemandVisible(),
-                "liveTvProtection" to com.niteowltv.player.LiveVisibility.active,
-                "settings" to NexusStateCodec.settingsForUi(controls.controls(profileId)),
-                "unread" to controls.unread(profileId),
-                "monitored" to JSONArray(controls.monitoredShows(profileId,System.currentTimeMillis()).take(100).map{obj(
-                    "name" to it.title.title,"id" to it.title.key.id,"catalog" to it.title.key.catalog,
-                    "relevance" to it.relevance(System.currentTimeMillis()))}),
-                "nativeAllowed" to nativeAllowed())
+            "nexusStatus" -> {
+                val nowMs=System.currentTimeMillis()
+                val snap=learning.snapshot(profileId)
+                val gScores=mutableMapOf<String,Int>()
+                for(st in snap.stats.values){
+                    val w=st.relevance(nowMs)
+                    if(w<=0) continue
+                    for(g in st.title.genres){val clean=g.trim();if(clean.isNotEmpty())gScores[clean]=(gScores[clean]?:0)+w}
+                }
+                obj("masterEnabled" to NexusMasterGate.isEnabled(e.ctx),
+                    "onDemandActive" to NexusMasterGate.isOnDemandVisible(),
+                    "liveTvProtection" to com.niteowltv.player.LiveVisibility.active,
+                    "settings" to NexusStateCodec.settingsForUi(controls.controls(profileId)),
+                    "unread" to controls.unread(profileId),
+                    "learnedCount" to snap.stats.size,
+                    "missingCount" to snap.missingRequests.size,
+                    "topGenres" to JSONArray(gScores.entries.sortedByDescending{it.value}.take(6).map{it.key}),
+                    "monitored" to JSONArray(controls.monitoredShows(profileId,nowMs).take(100).map{obj(
+                        "name" to it.title.title,"id" to it.title.key.id,"catalog" to it.title.key.catalog,
+                        "relevance" to it.relevance(nowMs))}),
+                    "nativeAllowed" to nativeAllowed())
+            }
             "nexusNotices" -> NexusStateCodec.noticeList(controls.notificationHistory(profileId))
             "nexusToggle" -> {
                 val choice=NexusWatchToggle.valueOf(a.getString("name"))
@@ -151,7 +250,7 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
             "nexusMarkAll" -> {controls.markAllRead(profileId);persist(profileId);true}
             "nexusDismiss" -> controls.dismiss(profileId,a.getString("id")).also{persist(profileId)}
             "nexusClear" -> {controls.clearHistory(profileId);persist(profileId);true}
-            "nexusReset" -> {require(a.optString("confirm")=="RESET LEARNING");controls.resetLearnedPreferences(profileId);persist(profileId);true}
+            "nexusReset" -> {require(a.optString("confirm")=="RESET LEARNING");synchronized(hydrated){seeded.add(profileId)};controls.resetLearnedPreferences(profileId);persist(profileId);true}
             "nexusNoticeRoute" -> {
                 val nav=controls.tap(profileId,a.getString("id"),
                     if(a.optBoolean("playNow"))NexusNoticeAction.PLAY_NOW else NexusNoticeAction.OPEN_DETAILS)
@@ -221,6 +320,10 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
                     val info=loaded.getOrNull()
                     if(info==null){for(job in jobs)scheduler.finished(job,now,false);persist(id);return@asProfile}
                     val monitored=controls.monitoredShows(id,now).map{it.title.key}.toSet()
+                    val existingUpcoming=controls.notificationHistory(id,includeDismissed=true)
+                        .filter{it.type==NexusNoticeType.UPCOMING_PREMIERE}
+                        .map{it.key.stableId+":"+(it.episode?.let{"S${it.season}E${it.episode}"}?:"")}
+                        .toMutableSet()
                     for(row in arrayObjects(info.optJSONArray("items")).take(180)){
                         if(!NexusMasterGate.mayRun(e.ctx,e.playing))break
                         val meta=row.optJSONObject("item")?:continue
@@ -229,9 +332,11 @@ class NexusAndroidHost internal constructor(private val e: Engine) {
                         val aired=row.optLong("at",0L)
                         val season=row.optInt("season",-1);val episode=row.optInt("number",-1)
                         if(aired<=now || aired<=0L || season<0 || episode<0)continue
+                        val dedupeKey=catalog.key.stableId+":S${season}E${episode}"
+                        if(dedupeKey in existingUpcoming) continue
                         val finding=NexusWatchFinding(WatchFindingKind.UPCOMING_PREMIERE,catalog,now,true,
                             EpisodePoint(season,episode),season,aired,evidenceRevision=row.optString("eventId"))
-                        if(center.ingest(id,finding,now)!=null)total++
+                        if(center.ingest(id,finding,now)!=null){existingUpcoming.add(dedupeKey);total++}
                     }
                     for(job in jobs)scheduler.finished(job,now,true)
                     persist(id)

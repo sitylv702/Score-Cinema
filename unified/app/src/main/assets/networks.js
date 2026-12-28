@@ -8,7 +8,7 @@ function networkTile(n){
 }
 function homeNetworks(p){
  const sec=section(p,'Popular TV Networks'),strip=el('div','strip networkStrip');
- add(sec.firstChild,btn('View All Networks',()=>navTo('TV Networks'),'textAction'));add(sec,strip);
+ add(sec.firstChild,btn('View All Networks ›',()=>navTo('TV Networks'),'textAction'));add(sec,strip);
  for(const n of networks)add(strip,networkTile(n))
 }
 function networkDashboard(p,r){
@@ -38,7 +38,7 @@ function curatedNetworkRows(p,n){
   for(const c of manifest.catalogs||[]){if(!['movie','series'].includes(c.type)||(c.extra||[]).some(x=>x.isRequired)||!qualifiedNetworkCatalog(c,n))continue;
    const sec=section(anchor,c.name,a.label+' · curated catalog'),strip=el('div','strip');add(sec,strip);
    later(sec,()=>cached('catalog',{owner:a.id,type:c.type,id:c.id},v=>showStrip(strip,v.items.slice(0,16))).catch(e=>empty(strip,e.message)));
-   add(sec.firstChild,btn('View All',()=>openPage('Browse',{catalogKey:a.id+'|'+c.id,type:c.type,parent:'TV Networks'})))
+   add(sec.firstChild,btn('View All ›',()=>openPage('Browse',{catalogKey:a.id+'|'+c.id,type:c.type,parent:'TV Networks'})))
   }
  }
  })
@@ -48,7 +48,7 @@ function networkHub(p,r){
  actions(p,btn('All TV Shows',()=>netShows(n,'All TV Shows')),btn('Search '+n.label,()=>netShows(n,'All TV Shows',true)),btn('First-run series',()=>netShows(n,'First-run series')));
  let renderedFeature=false;
  for(const mode of ['Popular','Currently airing','Trending','Completed series']){
-  const row=section(p,mode==='Popular'?'Popular shows':mode,mode==='Trending'?'Rising in the TVmaze network directory':null),strip=el('div','strip');add(row,strip);add(row.firstChild,btn('View All',()=>netShows(n,mode)));
+  const row=section(p,mode==='Popular'?'Popular shows':mode,mode==='Trending'?'Rising in the TVmaze network directory':null),strip=el('div','strip');add(row,strip);add(row.firstChild,btn('View All ›',()=>netShows(n,mode)));
   const loadRow=()=>cached('networkCatalog',{id:n.id,mode,source:'maze',page:1},v=>{
    clear(strip);if(!v.items.length){empty(strip,mode==='Trending'?'No verified upward movement between daily observations yet.':'No verified titles in this category.');return}
    for(const i of v.items.slice(0,12))add(strip,card(i));

@@ -231,6 +231,27 @@ class MainActivity:NightScreen(){
     override fun onDestroy(){sportDialog?.dismiss();dialog?.dismiss();scope.cancel();super.onDestroy()}
 
     private fun routeElite(request:Intent) {
+        val data=request.data
+        if(data!=null && data.scheme=="niteowl" && data.host=="open"){
+            val tab=data.lastPathSegment?.lowercase().orEmpty()
+            request.data=null
+            dashboard.panel.post{
+                when(tab){
+                    "home"->Unit
+                    "live"->activate(HomeItem.LIVE)
+                    "sports"->activate(HomeItem.SPORTS)
+                    "multi","multiview"->activate(HomeItem.MULTI)
+                    "demand","ondemand","on_demand"->activate(HomeItem.ON_DEMAND)
+                    "fight"->enter("fight")
+                    "guide"->activate(HomeItem.GUIDE)
+                    "favorites"->activate(HomeItem.FAVORITES)
+                    "recent"->activate(HomeItem.RECENT)
+                    "search"->activate(HomeItem.SEARCH)
+                    "settings"->activate(HomeItem.SETTINGS)
+                }
+            }
+            return
+        }
         val target=request.getStringExtra("elite-hub")?:return
         request.removeExtra("elite-hub")
         if(target=="sports")(dashboard as? EliteHome)?.post{(dashboard as? EliteHome)?.route(target)}

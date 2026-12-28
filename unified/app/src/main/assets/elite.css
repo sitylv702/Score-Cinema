@@ -194,3 +194,58 @@ body.cinematicUI #main[inert] .featureActions .act.primary {
  background:var(--surface)!important;color:var(--white)!important;
  outline:none!important;box-shadow:none!important
 }
+
+/* v478 UI placement */
+body.cinematicUI .sectionHead{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:10px!important;flex-wrap:wrap!important;margin:0 0 8px!important
+}
+body.cinematicUI .sectionHead>h2{margin:0!important;line-height:1.15}
+body.cinematicUI .sectionHead>small{margin:0!important;color:var(--quiet)!important;font-size:12px}
+body.cinematicUI .sectionHead>button:first-of-type{margin-left:auto!important}
+body.cinematicUI .sectionHead>button,
+body.cinematicUI .sectionHead>.act,
+body.cinematicUI .sectionHead>.textAction{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ background:var(--glass)!important;border:1px solid var(--line)!important;
+ color:var(--accent)!important;border-radius:6px!important;
+ padding:5px 12px!important;min-height:28px!important;margin:0!important;
+ font-size:12px!important;font-weight:600!important;letter-spacing:.02em;
+ white-space:nowrap!important;box-shadow:var(--recess)!important
+}
+body.cinematicUI .sectionHead>button:focus,
+body.cinematicUI .sectionHead>.act:focus,
+body.cinematicUI .sectionHead>.textAction:focus{
+ background:linear-gradient(180deg,#e4c999,#ba9762)!important;
+ color:#100e0b!important;border-color:#fff1cd!important;
+ outline:2px solid var(--accent)!important;outline-offset:1px!important
+}
+.hubDiscoveryBar{
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;
+ margin:8px 0 4px;padding:8px 12px;
+ background:linear-gradient(155deg,#171512f2,#0a0908f5);
+ border:1px solid var(--line);border-radius:6px
+}
+.hubDiscoveryBar:empty{display:none}
+.hubChipGroup{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.hubChipLabel{
+ font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+ color:var(--accent);margin-right:2px;white-space:nowrap
+}
+.hubChipRow{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+body.cinematicUI .hubChipRow .act{
+ margin:0!important;padding:4px 11px!important;min-height:27px!important;
+ font-size:12px!important;border-radius:5px!important
+}
+body.cinematicUI .hubChipRow .act:focus{
+ background:linear-gradient(180deg,#e4c999,#ba9762)!important;
+ color:#100e0b!important;border-color:#fff1cd!important
+}
+.nexusStatsRow{
+ display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px
+}
+.nexusStatPill{
+ display:inline-flex;align-items:center;padding:5px 10px;
+ border:1px solid var(--line);border-radius:5px;background:#141210;
+ font-size:12px;color:var(--white)
+}

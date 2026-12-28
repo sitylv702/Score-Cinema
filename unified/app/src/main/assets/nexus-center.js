@@ -34,6 +34,13 @@ async function nexusPage(p,r){
    },'nexusToggle');masterButton.setAttribute('aria-pressed',String(masterOn));add(master,masterButton);
    if(!masterOn)add(master,el('p','muted','All NEXUS background jobs, learning, automatic checks and playback recovery are suspended. Your existing settings, add-ons and history are retained.'));
    else if(state.liveTvProtection)add(master,el('p','muted','Live TV is active: NEXUS background work is suspended automatically.'));
+   const intel=section(shell,'Learned Intelligence','Computed locally from your watch history, favorites, and monitored shows.');
+   const statsRow=el('div','nexusStatsRow');
+   const monitoredCount=(state.monitored||[]).length;
+   add(statsRow,el('span','nexusStatPill','Titles learned: '+(state.learnedCount||0)),el('span','nexusStatPill','Monitored series: '+monitoredCount),el('span','nexusStatPill','Missing watched: '+(state.missingCount||0)));
+   add(intel,statsRow);
+   const topG=Array.isArray(state.topGenres)?state.topGenres:[];
+   add(intel,el('p','muted',topG.length?'Top learned genres: '+topG.join(' · '):'Watch or favorite movies and shows to build your local taste profile.'));
    const cfg=state.settings||{},settings=section(shell,'Watch Intelligence',masterOn?'All controls apply only to the active Score Cinema profile.':'Saved preferences shown below are inactive until the master switch is ON.');
    for(const [name,key,label] of nexusOptions){
     const enabled=!!cfg[key],button=btn((enabled?'On  ·  ':'Off ·  ')+label,async()=>{
@@ -58,9 +65,11 @@ async function nexusPage(p,r){
      if(!Array.isArray(notices)||!notices.length){empty(rows,'No verified personal notifications yet.');return}
      for(const n of notices){
        const block=el('article','nexusNotice');const heading=el('div','nexusNoticeHeading');
-       const artwork=n.catalog==='imdb'&&/^tt\d+$/.test(n.contentId)?'https://images.metahub.space/poster/medium/'+n.contentId+'/img':'';
+       const artId=n.catalog==='imdb'&&/^tt\d+$/.test(n.contentId)?n.contentId:/^tt\d+$/.test(n.artworkId||'')?n.artworkId:'';
+       const artwork=artId?'https://images.metahub.space/poster/medium/'+artId+'/img':'';
        add(heading,img(artwork,n.title,'nexusNoticeArt'));
-       const title=el('div');add(title,el('strong','',n.title),el('small','',String(n.type).replaceAll('_',' ')+(n.episode!=null?' · S'+n.episodeSeason+'E'+n.episode:'')),
+       const epSeason=n.episodeSeason!=null?n.episodeSeason:n.season!=null?n.season:0;
+       const title=el('div');add(title,el('strong','',n.title),el('small','',String(n.type).replaceAll('_',' ')+(n.episode!=null?' · S'+epSeason+'E'+n.episode:'')),
            el('small','',n.status==='VERIFIED_PLAYABLE'?'Verified playable':'Announcement or recommendation'));
        add(heading,title);add(block,heading);
        actions(block,btn('Details',async()=>{const route=await call('nexusNoticeRoute',{id:n.id});if(route.item)openPage('Details',{item:route.item,parent:'Settings'});}));

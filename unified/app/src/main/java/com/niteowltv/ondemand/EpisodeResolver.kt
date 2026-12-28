@@ -40,12 +40,20 @@ class EpisodeResolver(private val e:Engine){
             }
             if(imdb.isBlank())arrayObjects(fetch("maze","shows/"+m+"/akas") as JSONArray).forEach{titles.add(it.clean("name"))}
         }
-        // Cross-ID lookup is preferred. An alternate-title search requires the same complete series premiere date.
-        if(imdb.isBlank()&&e.enabled("cinema")&&ReleaseDates.valid(show.clean("releaseDate").take(10)))runCatching{
-            val day=show.clean("releaseDate").take(10)
+        if(imdb.isBlank()&&tmdb!=null&&provider.enabled("tmdb"))runCatching{
+            val ext=fetch("tmdb","tv/"+tmdb+"/external_ids") as JSONObject
+            ext.clean("imdb_id").takeIf{it.matches(Regex("tt[0-9]+"))}?.let{imdb=it}
+            if(tvdb==null)tvdb=ext.intOrNull("tvdb_id")
+        }
+        // Cross-ID lookup is preferred. Fall back to unique normalized title + premiere date/year.
+        val premiereYear=listOf(show.clean("releaseDate"),show.clean("releaseInfo")).firstNotNullOfOrNull{Regex("^(19|20)[0-9]{2}").find(it)?.value}.orEmpty()
+        if(imdb.isBlank()&&e.enabled("cinema")&&premiereYear.isNotEmpty())runCatching{
+            val day=show.clean("releaseDate").take(10).takeIf(ReleaseDates::valid).orEmpty()
             for(name in titles.filter{it.isNotBlank()}.take(3)){
                 val raw=e.catalog("cinema","series","top",obj("search" to name),false)
-                val unique=arrayObjects(raw.optJSONArray("items")).filter{EpisodeIdentity.normalize(it.clean("name"))==EpisodeIdentity.normalize(name)&&it.clean("releaseDate").take(10)==day}.singleOrNull()
+                val items=arrayObjects(raw.optJSONArray("items")).filter{EpisodeIdentity.normalize(it.clean("name"))==EpisodeIdentity.normalize(name)}
+                val unique=(if(day.isNotEmpty())items.filter{it.clean("releaseDate").take(10)==day}.singleOrNull() else null)
+                    ?:items.filter{it.clean("releaseDate").startsWith(premiereYear)||it.clean("releaseInfo").startsWith(premiereYear)}.singleOrNull()
                 if(unique!=null&&unique.clean("id").matches(Regex("tt[0-9]+"))){imdb=unique.getString("id");break}
             }
         }

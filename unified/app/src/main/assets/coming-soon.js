@@ -77,7 +77,7 @@ async function comingSoon(p,r){
    if(window.IntersectionObserver){observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)&&!jobs.some(j=>j.busy)){more()}},{root:main,rootMargin:'360px'});observer.observe(sentinel)}
    else if(typeof tvRemote!=='undefined')add(foot,tvRemote.continuation(more));
   }
-  if(errors.size)add(foot,btn('Retry unavailable sources',()=>reload(true),'textAction'));
+  if(errors.size&&!values().length)add(foot,btn('Retry unavailable sources',()=>reload(true),'textAction'));
   if(!jobs.some(j=>j.kind==='movie')&&(kind==='movie'||kind==='all'))add(foot,btn('Metadata Providers',()=>openPage('Providers',{parent:'Settings'}),'textAction'));
  }
  async function step(j,gen){j.busy=true;j.run=gen;j.started=true;j.attempt=++attempt;queuePaint();const args=Object.assign({source:j.source,sort:j.sort||''},j.cursor),cursor=ComingSoonModel.cursor(j.cursor),id=j.id+'|'+cursor;

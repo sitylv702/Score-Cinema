@@ -10,7 +10,7 @@ function virtualGrid(p,renderCard=card){
   const height=Math.ceil(list.length/columns)*h;
   if(host.style.height!==height+'px')host.style.height=height+'px';
   const selected=host.contains(document.activeElement)?Number(document.activeElement.closest('[data-index]')?.dataset.index):-1;
-  const near=height-offset-main.clientHeight<=2*h || (selected>=0&&selected>=list.length-2*columns);
+  const near=list.length<columns*4 || height-offset-main.clientHeight<=4*h || (selected>=0&&selected>=list.length-4*columns);
   if(more&&near&&!document.hidden&&!browseSuspended&&width&&main.clientHeight){
    const fn=more;more=null;
    queueMicrotask(()=>{if(!disposed&&host.isConnected)fn()});
@@ -22,10 +22,11 @@ function virtualGrid(p,renderCard=card){
  };
  let frame=0;const tick=()=>{if(host.isConnected&&!frame)frame=requestAnimationFrame(()=>{frame=0;scroll()})};host.addEventListener('focusin',tick);document.addEventListener('visibilitychange',tick);window.addEventListener('niteowl:foreground',tick);main.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);const observer=window.ResizeObserver?new ResizeObserver(tick):null;if(observer)observer.observe(host);
  return {arm(fn,foot){
-  // One request per completed page. Bound scans on sparse or misbehaving feeds.
+  // Seamless auto-populate: scan sparse pages silently without dropping a Retry button.
   if(!fn){more=null;priorLength=-1;stalled=0;return}
   stalled=priorLength===list.length?stalled+1:0;priorLength=list.length;
-  if(stalled>=5){stalled=0;add(foot,btn('Retry',fn));return}
+  if(stalled>=12){more=null;stalled=0;return}
+  if(stalled>=4){setTimeout(()=>{if(!disposed&&host.isConnected){more=fn;tick()}},150);return}
   more=fn;tick();
  },tick,set:function(v){
   if(disposed)return;
@@ -90,10 +91,10 @@ function pageSource(op,params,process,cache=true){
 // A page is owned by its route and filter generation. Failed cursors never
 // advance and retries do not replay successful providers.
 function catalogPager(p,r,grid,status,foot,sort,emptyText='No verified matches on the available pages.'){
- let retained=[],sources=[],generation=0,busy=false,control,disposed=false,paintFrame=0,morePending=false,loadingTimer=0;
+ let retained=[],sources=[],generation=0,busy=false,control,disposed=false,paintFrame=0,morePending=false,loadingTimer=0,retryTimer=0;
  function alive(n){return !disposed&&p.isConnected&&generation===n}
  function cancel(){
-  generation++;control?.abort();busy=false;clearTimeout(loadingTimer);cancelAnimationFrame(paintFrame);paintFrame=0;grid.arm(null);
+  generation++;control?.abort();busy=false;clearTimeout(loadingTimer);clearTimeout(retryTimer);cancelAnimationFrame(paintFrame);paintFrame=0;grid.arm(null);
  }
  function paint(){
   if(disposed||!p.isConnected)return;
@@ -152,7 +153,14 @@ function catalogPager(p,r,grid,status,foot,sort,emptyText='No verified matches o
   clearTimeout(loadingTimer);busy=false;morePending=false;clear(foot);paint();
   retained=mergeCatalog(retained.concat(sources.flatMap(s=>s.rows||[])));
   for(const s of sources)s.rows=[];
-  if(sources.some(s=>s.error))add(foot,btn('Retry unavailable sources',()=>next(true)));
+  const autoRetryable=sources.filter(s=>s.error&&(s.retries||0)<2);
+  if(autoRetryable.length){
+   for(const s of autoRetryable)s.retries=(s.retries||0)+1;
+   clearTimeout(retryTimer);
+   retryTimer=setTimeout(()=>{if(alive(n))next(true)},1200);
+  }else if(sources.some(s=>s.error)&&!retained.length){
+   add(foot,btn('Retry unavailable sources',()=>next(true)));
+  }
   if(sources.some(s=>!s.done&&!s.error))grid.arm(()=>next(),foot);
  }
  r.onLeave=cancel;

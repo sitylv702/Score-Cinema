@@ -8,7 +8,7 @@ const tvRemote = (() => {
  let lastControl = null, lastScope = null;
 
  function visible(node) {
-  return node && node.isConnected && !node.disabled && node.tabIndex >= 0 && node.getClientRects().length > 0;
+  return !!(node && node.isConnected && !node.disabled && node.tabIndex >= 0 && node.offsetWidth > 0 && node.offsetHeight > 0);
  }
  function controls(scope) {
   return Array.from(scope.querySelectorAll(selector)).filter(node => visible(node) &&
@@ -19,6 +19,7 @@ const tvRemote = (() => {
  function focus(node) {
   if (!visible(node)) return false;
   okFocus(node);
+  if (document.activeElement !== node) return false;
   const strip = node.closest('.strip,.episodeRail,.detailActions,.featureActions');
   if (strip) {
    const box=(node.closest('.episodeRow')||node).getBoundingClientRect(), view=strip.getBoundingClientRect();
@@ -34,8 +35,50 @@ const tvRemote = (() => {
   }
   return true;
  }
- function first(scope) { return focus(controls(scope)[0]); }
+ let initialFocusObs = null, initialFocusTimer = 0, awaitingInitial = false, allowMenuFocus = false;
+ function focusMenu() {
+  allowMenuFocus = true;
+  const ok = focus(menu);
+  if (!ok) allowMenuFocus = false;
+  return ok;
+ }
+ function cancelInitialFocus() {
+  awaitingInitial = false;
+  if (initialFocusObs) { initialFocusObs.disconnect(); initialFocusObs = null; }
+  if (initialFocusTimer) { clearTimeout(initialFocusTimer); initialFocusTimer = 0; }
+ }
+ function firstContent(scope) {
+  const list = controls(scope);
+  return list.find(n => !n.matches('.hero,.featuredCarousel')) || list[0] || null;
+ }
+ function bestInitialTarget(page) {
+  if (!page || !page.isConnected) return null;
+  const heroBtn = page.querySelector('.featuredCarousel .featureActions button:not([disabled]), .featuredCarousel .actions button:not([disabled])');
+  if (visible(heroBtn)) return heroBtn;
+  return firstContent(page);
+ }
+ function tryInitialFocus(page) {
+  if (!awaitingInitial || !page || !page.isConnected || navigationOpen() || !shade.hidden || picker || profileGate) {
+   if (navigationOpen() || !shade.hidden || picker) cancelInitialFocus();
+   return false;
+  }
+  const isHome = !!(route && route.name === 'Home');
+  const heroBtn = isHome ? page.querySelector('.featuredCarousel .featureActions button:not([disabled]), .featuredCarousel .actions button:not([disabled])') : null;
+  if (visible(heroBtn)) {
+   if (focus(heroBtn)) { cancelInitialFocus(); return true; }
+   return false;
+  }
+  const target = firstContent(page);
+  if (target && document.activeElement !== target) focus(target);
+  if (!isHome && target && document.activeElement === target) {
+   cancelInitialFocus();
+   return true;
+  }
+  return false;
+ }
+ function first(scope) { return focus(firstContent(scope)); }
  function drawer(open) {
+  if(open) cancelInitialFocus();
   if(open===document.body.classList.contains('drawer')) return;
   if(open) drawerReturn = main.contains(document.activeElement)?document.activeElement:previousContent;
   document.body.classList.toggle('drawer',open);
@@ -45,12 +88,24 @@ const tvRemote = (() => {
    if(document.activeElement===menu) menu.blur();
    focus(target);
    requestAnimationFrame(()=>{if(document.body.classList.contains('drawer')&&!rail.contains(document.activeElement))focus(target)});
-  } else if(!focus(drawerReturn)) focus(menu);
+  } else if(!focus(drawerReturn) && !first(main)) focusMenu();
   notifyNavigation();
  }
  function pageReady(page) {
   previousContent=null;
-  if(!first(page)) focus(menu);
+  allowMenuFocus=false;
+  cancelInitialFocus();
+  awaitingInitial=true;
+  if(menu && document.activeElement===menu) menu.blur();
+  if(!tryInitialFocus(page)) {
+   requestAnimationFrame(()=>tryInitialFocus(page));
+   setTimeout(()=>tryInitialFocus(page),120);
+   if(window.MutationObserver && page) {
+    initialFocusObs=new MutationObserver(()=>tryInitialFocus(page));
+    initialFocusObs.observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','disabled','class']});
+    initialFocusTimer=setTimeout(cancelInitialFocus,4000);
+   }
+  }
  }
  function activeScope() {
   return picker || (!shade.hidden ? dialog : navigationOpen() ? rail : main);
@@ -60,7 +115,7 @@ const tvRemote = (() => {
   if(!trigger)return;
   const label=trigger.getAttribute('aria-label');
   const match=controls(activeScope()).find(node=>label && node.getAttribute('aria-label')===label);
-  if(!focus(match))first(activeScope()) || focus(menu);
+  if(!focus(match))first(activeScope()) || focusMenu();
  }
  function closePicker() {
   if(!picker)return false;
@@ -153,9 +208,24 @@ const tvRemote = (() => {
   return false;
  }
  document.addEventListener('focusin',e=>{
+  if(e.target!==menu) allowMenuFocus=false;
+  if(e.target===menu && !allowMenuFocus && !navigationOpen() && shade.hidden && !picker && !profileGate && root && root.isConnected) {
+   const target=bestInitialTarget(root);
+   if(target && focus(target)) return;
+  }
   if(main.contains(e.target))previousContent=e.target;
   lastControl=e.target;lastScope=activeScope();
  });
+ function reclaimInitialFocus() {
+  if(navigationOpen() || !shade.hidden || picker || profileGate || !root || !root.isConnected) return;
+  const cur=document.activeElement;
+  if(!cur || cur===document.body || (cur===menu && !allowMenuFocus)) {
+   const target=bestInitialTarget(root);
+   if(target) focus(target);
+  }
+ }
+ window.addEventListener('focus',()=>requestAnimationFrame(reclaimInitialFocus));
+ window.addEventListener('niteowl:foreground',()=>requestAnimationFrame(reclaimInitialFocus));
  // Calendar/filter updates can replace the active element while the page stays open.
  new MutationObserver(()=>{
   if(document.activeElement!==document.body || !lastControl || lastControl.isConnected)return;
@@ -167,14 +237,24 @@ const tvRemote = (() => {
    const label=lost.getAttribute('aria-label'),day=lost.dataset.day,targets=controls(scope);
    const match=targets.find(b=>day?b.dataset.day===day:label?b.getAttribute('aria-label')===label:b.textContent===lost.textContent);
    if(focus(match))return;
-   if(attempt<3)requestAnimationFrame(()=>restore(attempt+1));else focus(targets[0])||focus(menu);
+   if(attempt<3)requestAnimationFrame(()=>restore(attempt+1));else focus(targets[0])||focusMenu();
   }
   requestAnimationFrame(()=>requestAnimationFrame(()=>restore(0)));
  }).observe(document.body,{childList:true,subtree:true});
 
  function step(current,scope,dx,dy) {
+  if(scope===rail && dy && current.parentElement===nav) {
+   let sib=dy>0?current.nextElementSibling:current.previousElementSibling;
+   while(sib){if(visible(sib))return focus(sib);sib=dy>0?sib.nextElementSibling:sib.previousElementSibling}
+   return false;
+  }
+  if(dx && current.parentElement && current.parentElement.matches('.strip,.detailActions,.featureActions,.sectionHead,.hubChipRow')) {
+   let sib=dx>0?current.nextElementSibling:current.previousElementSibling;
+   while(sib){if(visible(sib))return focus(sib);sib=dx>0?sib.nextElementSibling:sib.previousElementSibling}
+   return false;
+  }
   const a=current.getBoundingClientRect(),cx=(a.left+a.right)/2,cy=(a.top+a.bottom)/2;
-  const group='.strip,.grid,.virtualGrid,.netGrid,.monthGrid,.releaseList,.filters,.actions,.services,.providerGrid,.profileGrid,.releaseCommands';
+  const group='.strip,.grid,.virtualGrid,.netGrid,.monthGrid,.releaseList,.filters,.actions,.services,.providerGrid,.profileGrid,.releaseCommands,.sectionHead,.hubChipRow';
   const row=current.closest(group);
   let best=null,bestBand=Infinity,bestCross=Infinity;
   for(const node of controls(scope)) {
@@ -200,6 +280,7 @@ const tvRemote = (() => {
  }
  function keys(e) {
   const key=e.key,cur=document.activeElement;
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','Escape','BrowserBack'].includes(key)) cancelInitialFocus();
   function consume(){e.preventDefault();e.stopImmediatePropagation()}
   if(cur.matches('[data-remote-search]')){
    if(key==='Enter'&&!e.isComposing){
@@ -242,7 +323,7 @@ const tvRemote = (() => {
    return;
   }
   if(cur===menu){if(dy>0||dx>0)focus(previousContent)||first(main);return}
-  if(!scope.contains(cur)){first(scope)||focus(menu);return}
+  if(!scope.contains(cur)){first(scope)||focusMenu();return}
   const episodeRow=cur.closest('.episodeRow');
   if(episodeRow&&scope===main){
    if(dx){
@@ -268,22 +349,23 @@ const tvRemote = (() => {
   if(hero&&scope===main){
    if(cur===hero){
     if(dx&&hero.matches('.featuredCarousel')){const arrow=hero.querySelector(dx<0?'.prev':'.next');if(arrow&&!arrow.hidden)arrow.click();return}
-    if(dy<0){if(!step(hero,main,0,-1))focus(menu);return}
+    if(dy<0){if(!step(hero,main,0,-1))focusMenu();return}
     const actions=hero.querySelector('.actions');
     if(dy>0&&hero.matches('.detailHero')&&focus(hero.querySelector('.synopsisMore:not([hidden])')))return;
     if(dy>0&&actions&&first(actions))return;
    }else if(cur.matches('.synopsisMore')){
     if(dy<0){focus(hero);return}
     if(dy>0){first(hero.querySelector('.detailActions'));return}
-   }else if(cur.closest('.actions')){
-    if(dy<0){if(focus(hero.querySelector('.synopsisMore:not([hidden])'))||focus(hero))return;if(!step(hero,main,0,-1)&&!profileGate)focus(menu);return}
-    if(dx){step(cur,hero.querySelector('.actions'),dx,0);return}
+   }else if(cur.closest('.actions,.featureActions,.detailActions')){
+    if(dy<0){if(hero.matches('.featuredCarousel')){if(!profileGate)focusMenu();return}if(focus(hero.querySelector('.synopsisMore:not([hidden])'))||focus(hero))return;if(!step(hero,main,0,-1)&&!profileGate)focusMenu();return}
+    if(dx){step(cur,cur.closest('.actions,.featureActions,.detailActions'),dx,0);return}
     if(dy>0){step(hero,main,0,1);return}
    }
   }
   if(scope===main&&card&&card.getAttribute('aria-expanded')==='true'){step(cur,card,dx,dy);return}
-  if(!step(cur,scope,dx,dy)){if(dy<0&&scope===main&&!profileGate)focus(menu);}
+  if(!step(cur,scope,dx,dy)){if(dy<0&&scope===main&&!profileGate)focusMenu();}
  }
+ document.addEventListener('pointerdown',cancelInitialFocus,true);
  document.addEventListener('keydown',keys,true);
 
  const sizes = {Compact:104,Dense:112,Standard:120,Balanced:126,Comfort:134,Large:140};

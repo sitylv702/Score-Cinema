@@ -139,7 +139,6 @@ function relatedTitles(p,i){
  if(series){
   const genre=(i.genres||[])[0],row=section(p,'More Like This',genre||'Popular series'),strip=el('div','strip');
   add(row,strip);
-  if(typeof tvRemote!=='undefined'){row.tabIndex=0;row.setAttribute('aria-label','More Like This')}
   empty(strip,'Loading series…');
   later(row,()=>cached('catalog',{owner:'cinema',type:'series',id:'top',extra:genre?{genre}:{}},v=>{
    const titles=distinctTitles((v.items||[]).filter(x=>x&&x.name&&x.id&&x.type==='series'&&!sameTitle(x,i)));
@@ -416,13 +415,37 @@ async function details(p,r){const i=r.item;let info=Object.assign({},i);const co
   paintSeriesFooter();
  }
  ready=true;videos=(m.videos||[]).filter(e=>e.id).sort((a,b)=>(a.season==null?-1:a.season)-(b.season==null?-1:b.season)||(a.episode==null?-1:a.episode)-(b.episode==null?-1:b.episode)||String(a.released||'').localeCompare(b.released||''));ep=(ep&&videos.find(e=>e.id===ep.id))||(requestedEpisode(i)?selectEpisode(i,videos):videos.find(e=>e.id===selection.id)||videos.find(e=>e.season>0)||videos[0])||null;paintHero();controls();episodes();clear(spec);if(!ep&&requestedEpisode(i)&&i.type==='series')add(spec,el('p','muted','The requested broadcast could not be matched. Select a published episode below.'));if(i.type!=='series')paintSeriesFooter();if(!enriched){enriched=true;call('enrich',{id:info.playId||info.id,type:i.type}).then(m=>{if(p.isConnected&&Object.keys(m).length){const merged=Object.assign({},m,info);Object.keys(m).forEach(k=>{if(!merged[k]||['offers','watchOffers','justwatchOffers','justwatchPath','awards','playId'].includes(k))merged[k]=m[k]});if(Array.isArray(m.videos)&&m.videos.length){
- const extra=new Map(m.videos.map(v=>[v.id,v]));
- merged.videos=videos.length?videos.map(v=>{
-  const other=extra.get(v.id);if(!other)return v;
-  const row=Object.assign({},v);
-  for(const field of ['overview','thumbnail','runtime','released','title'])if(!tidy(row[field])&&other[field])row[field]=other[field];
-  return row;
- }):m.videos;
+ if(!videos.length){merged.videos=m.videos}
+ else{
+  const byId=new Map(),byCoord=new Map();
+  for(const v of m.videos){
+   if(!v)continue;
+   if(v.id)byId.set(v.id,v);
+   if(v.season!=null&&v.episode!=null)byCoord.set(v.season+':'+v.episode,v);
+  }
+  const seenIds=new Set(),seenCoords=new Set();
+  const combined=videos.map(v=>{
+   if(v.id)seenIds.add(v.id);
+   const coord=v.season!=null&&v.episode!=null?v.season+':'+v.episode:'';
+   if(coord)seenCoords.add(coord);
+   const other=byId.get(v.id)||(coord?byCoord.get(coord):null);
+   if(!other)return v;
+   const row=Object.assign({},v);
+   for(const field of ['overview','thumbnail','runtime','released','title','imdbEpisode','tvdbEpisode','tmdbEpisode','mazeEpisode'])if(!tidy(row[field])&&other[field])row[field]=other[field];
+   return row;
+  });
+  const seriesImdb=/^tt[0-9]+$/.test(info.playId||'')?info.playId:/^tt[0-9]+$/.test(info.imdbId||'')?info.imdbId:/^tt[0-9]+$/.test(info.id||'')?info.id:'';
+  for(const v of m.videos){
+   if(!v||!v.id)continue;
+   const coord=v.season!=null&&v.episode!=null?v.season+':'+v.episode:'';
+   if(seenIds.has(v.id)||(coord&&seenCoords.has(coord)))continue;
+   const addRow=Object.assign({},v);
+   if(seriesImdb&&v.season!=null&&v.episode!=null&&v.episode>0&&!/^tt[0-9]+:/.test(addRow.id))addRow.id=seriesImdb+':'+v.season+':'+v.episode;
+   combined.push(addRow);
+   seenIds.add(addRow.id);if(coord)seenCoords.add(coord);
+  }
+  merged.videos=combined;
+ }
 }finish(merged,true)}}).catch(()=>{})}if(pendingAuto&&p.isConnected&&!playTriggered&&(i.type!=='series'||ep)){playTriggered=true;sources(false,r.resumeStart)}}
  try{await cached('meta',{id:i.id,type:i.type,owner:i.owner||'cinema',playId:i.playId||i.imdbId||'',episodeSchema:2},finish)}catch(e){finish(i);empty(spec,e.message)}
 }

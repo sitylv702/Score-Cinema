@@ -310,8 +310,66 @@ class Engine private constructor(val ctx:Context) {
         if(id=="service") return false
         return parsedResources(id).any{it.name==kind&&(it.types.isEmpty()||type in it.types)&&(it.idPrefixes.isEmpty()||it.idPrefixes.any(key::startsWith))}
     }
+    private fun backfillSeriesVideos(j:JSONObject,key:String) {
+        val videos=j.optJSONArray("videos")?:JSONArray().also{j.put("videos",it)}
+        if(videos.length()>=15)return
+        var imdb=listOf(j.clean("playId"),j.clean("imdbId"),j.clean("id"),key).firstOrNull{it.matches(Regex("tt[0-9]+"))}.orEmpty()
+        var tmdb=j.intOrNull("tmdb")?:key.takeIf{it.startsWith("tmdb:")}?.substringAfter(':')?.toIntOrNull()
+        var maze=j.intOrNull("maze")?:key.takeIf{it.startsWith("maze:")}?.substringAfter(':')?.toIntOrNull()
+        val existingCoords=mutableSetOf<Pair<Int,Int>>()
+        for(v in arrayObjects(videos)){
+            val s=v.intOrNull("season");val ep=v.intOrNull("episode")
+            if(s!=null&&ep!=null)existingCoords.add(s to ep)
+        }
+        fun fetchJson(id:String,path:String):Any=org.json.JSONTokener(cached("meta-ep-"+id+"-"+providers.key(id).digest(),path){providers.fetch(id,path).toString()}).nextValue()
+        if(providers.enabled("maze"))runCatching{
+            if(maze==null&&imdb.isNotEmpty())maze=(fetchJson("maze","lookup/shows?imdb="+imdb) as JSONObject).intOrNull("id")
+            val m=maze?:return@runCatching
+            if(imdb.isEmpty()){
+                val show=fetchJson("maze","shows/"+m) as JSONObject
+                imdb=show.optJSONObject("externals")?.clean("imdb").orEmpty()
+                if(imdb.matches(Regex("tt[0-9]+")))j.put("playId",imdb)
+            }
+            val eps=fetchJson("maze","shows/"+m+"/episodes") as JSONArray
+            for(v in arrayObjects(eps)){
+                val s=v.intOrNull("season")?:continue;val ep=v.intOrNull("number")?:continue
+                if(ep<=0||!existingCoords.add(s to ep))continue
+                val eid=if(imdb.matches(Regex("tt[0-9]+")))"$imdb:$s:$ep" else "tvmaze:episode:"+v.getInt("id")
+                val row=obj("id" to eid,"season" to s,"episode" to ep,"title" to v.clean("name"),"released" to v.clean("airdate"),"mazeEpisode" to v.getInt("id"))
+                v.intOrNull("runtime")?.let{if(it>0)row.put("runtime",it)}
+                v.optJSONObject("image")?.clean("medium")?.takeIf{it.startsWith("https://")}?.let{row.put("thumbnail",it)}
+                val sum=v.clean("summary").replace(Regex("<[^>]*>")," ").replace(Regex("\\s+")," ").trim()
+                if(sum.isNotEmpty())row.put("overview",sum)
+                videos.put(row)
+            }
+        }
+        if(videos.length()==0&&providers.enabled("tmdb"))runCatching{
+            if(tmdb==null&&imdb.isNotEmpty())tmdb=arrayObjects((fetchJson("tmdb","find/"+imdb+"?external_source=imdb_id") as JSONObject).optJSONArray("tv_results")).firstOrNull()?.intOrNull("id")
+            val t=tmdb?:return@runCatching
+            if(imdb.isEmpty()){
+                imdb=(fetchJson("tmdb","tv/"+t+"/external_ids") as JSONObject).clean("imdb_id")
+                if(imdb.matches(Regex("tt[0-9]+")))j.put("playId",imdb)
+            }
+            val details=fetchJson("tmdb","tv/"+t) as JSONObject
+            val seasonNums=arrayObjects(details.optJSONArray("seasons")).mapNotNull{it.intOrNull("season_number")}.filter{it>0}.sorted().take(15)
+            for(sn in seasonNums){
+                val sObj=runCatching{fetchJson("tmdb","tv/"+t+"/season/"+sn) as JSONObject}.getOrNull()?:continue
+                for(v in arrayObjects(sObj.optJSONArray("episodes"))){
+                    val s=v.intOrNull("season_number")?:sn;val ep=v.intOrNull("episode_number")?:continue
+                    if(ep<=0||!existingCoords.add(s to ep))continue
+                    val eid=if(imdb.matches(Regex("tt[0-9]+")))"$imdb:$s:$ep" else "tmdb:$t:$s:$ep"
+                    val row=obj("id" to eid,"season" to s,"episode" to ep,"title" to v.clean("name"),"released" to v.clean("air_date"),"tmdbEpisode" to v.optInt("id"))
+                    v.intOrNull("runtime")?.let{if(it>0)row.put("runtime",it)}
+                    v.clean("still_path").takeIf{it.startsWith("/")}?.let{row.put("thumbnail","https://image.tmdb.org/t/p/w500"+it)}
+                    v.clean("overview").takeIf{it.isNotEmpty()}?.let{row.put("overview",it)}
+                    videos.put(row)
+                }
+            }
+        }
+    }
     fun meta(owner:String,type:String,key:String):JSONObject {
         val ids=(listOf(owner)+(if(key.startsWith("tt")&&owner!="cinema"&&!isMetadataAddon(owner))listOf("cinema") else emptyList())+all().map{it.optString("key")}).distinct()
+        var fallback:JSONObject?=null
         for(id in ids){if(!enabled(id))continue
             try{if(!eligible(id,"meta",type,key))continue
                 val raw=resource(id,"meta",type,key)
@@ -332,9 +390,13 @@ class Engine private constructor(val ctx:Context) {
                     if(projected.clean("title").isEmpty())projected.put("title",v.clean("name"))
                 }
                 arrayObjects(videos).forEach{it.remove("streams")}
+                if(type=="series"&&videos.length()==0){if(fallback==null)fallback=j;continue}
+                if(type=="series")runCatching{backfillSeriesVideos(j,key)}
                 return j
             }catch(_:Exception){}
-        };error("No enabled metadata add-on returned details for this title.")
+        }
+        fallback?.let{if(type=="series")runCatching{backfillSeriesVideos(it,key)};return it}
+        error("No enabled metadata add-on returned details for this title.")
     }
     fun language(owner:String,type:String,key:String):String = cached("language",owner+"|"+type+"|"+key) {
         if(key.startsWith("maze:"))return@cached feeds.mazeMeta(key).optString("language","")

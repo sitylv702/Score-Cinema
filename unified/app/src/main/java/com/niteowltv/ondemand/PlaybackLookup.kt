@@ -60,7 +60,7 @@ class PlaybackLookup(private val e:Engine){
                 for((a,job) in jobs){val owner=a.getString("id");try{val r=job.get()
                     if(r.optBoolean("authError"))issues.add(a.clean("label")+" · authentication")
                     val rows=arrayObjects(r.optJSONArray("items"))
-                    val verifiedImdbVideoId=standard!=null&&v.id==standard.id
+                    val verifiedImdbVideoId=(standard!=null&&v.id==standard.id)||v.authority=="imdb-coordinate"
                     val hits=if(episode==null)rows else {
                         val evidence=v.evidence.copy(date=v.evidence.date.ifBlank{identity(episode).date})
                         val titles=(v.titles+show.clean("name")).filter{it.isNotBlank()}
@@ -81,7 +81,18 @@ class PlaybackLookup(private val e:Engine){
         }
         // Even coordinate-derived episodes must try a known series IMDb ID + verified S/E.
         // Metadata-owner IDs may be nonstandard and are never the sole source lookup.
-        val first=if(episode?.optBoolean("coordinateDerived")==true)listOfNotNull(standard) else listOf(primary)+listOfNotNull(standard)
+        val movieImdb=if(episode==null&&!id.matches(Regex("tt[0-9]+"))){
+            var found=listOf(show.clean("playId"),show.clean("imdbId"),show.clean("id")).firstOrNull{it.matches(Regex("tt[0-9]+"))}.orEmpty()
+            if(found.isEmpty()&&e.providers.enabled("tmdb")){
+                val tmdb=show.intOrNull("tmdb")?:id.takeIf{it.startsWith("tmdb:")}?.substringAfter(':')?.toIntOrNull()
+                if(tmdb!=null)found=runCatching{
+                    val raw=e.cached("movie-imdb-"+e.providers.key("tmdb").digest(),"movie/$tmdb/external_ids"){e.providers.fetch("tmdb","movie/$tmdb/external_ids").toString()}
+                    JSONObject(raw).clean("imdb_id").takeIf{it.matches(Regex("tt[0-9]+"))}.orEmpty()
+                }.getOrDefault("")
+            }
+            found.takeIf{it.isNotEmpty()}?.let{Variant(it,EpisodeIdentity("","",null,null),"imdb-movie")}
+        } else null
+        val first=if(episode?.optBoolean("coordinateDerived")==true)listOfNotNull(standard) else listOfNotNull(movieImdb)+listOf(primary)+listOfNotNull(standard)
         tryIds(first.distinctBy{it.id},addons)
         // Alternate episode identifiers only apply to series. A movie result
         // used to wait for unused add-on manifest probes after discovery.
@@ -113,7 +124,7 @@ class PlaybackLookup(private val e:Engine){
         private val coordinatePattern=Regex("(?i)(?<![a-z0-9])S([0-9]{1,4})[ ._-]*E([0-9]{1,4})(?![0-9])")
         internal fun filenameMatchesSeries(filename:String,title:String,verifiedImdbVideoId:Boolean=false)=
             SourceIdentity.filenameMatchesSeries(filename,title,verifiedImdbVideoId)
-        private val rangePattern=Regex("(?i)(?<![a-z0-9])S([0-9]{1,4})[ ._-]*E([0-9]{1,4})\\s*[-~]\\s*E?([0-9]{1,4})(?![0-9])")
+        private val rangePattern=Regex("(?i)(?<![a-z0-9])S([0-9]{1,4})[ ._-]*E([0-9]{1,4})(?:\\s*[-~]\\s*E?|E)([0-9]{1,4})(?![0-9])")
         internal fun agrees(label:String,episode:EpisodeIdentity):Boolean{
             val coords=coordinatePattern.findAll(label).toList()
             if(coords.isNotEmpty()){

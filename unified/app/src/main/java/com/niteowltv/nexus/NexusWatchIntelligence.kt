@@ -79,8 +79,16 @@ data class WatchStats(
     fun relevance(nowMs: Long): Int {
         val raw = (starts.coerceAtMost(20) + 5 * completions.coerceAtMost(20) +
             6 * requestedMissing.coerceAtMost(10) - 3 * abandons.coerceAtMost(15)).coerceAtLeast(0)
+        if (raw == 0) return 0
+        val age = if (lastViewedAtMs > 0 && nowMs >= lastViewedAtMs) nowMs - lastViewedAtMs else Long.MAX_VALUE
+        val recency = when {
+            age <= 14L * 86_400_000L -> 3
+            age <= 30L * 86_400_000L -> 2
+            age <= 90L * 86_400_000L -> 1
+            else -> 0
+        }
         val stale = if (lastViewedAtMs > 0 && nowMs - lastViewedAtMs > 180L * 86_400_000L) 2 else 0
-        return (raw - stale).coerceAtLeast(0)
+        return (raw + recency - stale).coerceAtLeast(0)
     }
 }
 
@@ -218,7 +226,12 @@ object NexusMovieRecommender {
         return candidates.asSequence().filter { it.key.kind == WatchedKind.MOVIE && it.key !in profile.stats.keys }
             .distinctBy { it.key }.mapNotNull { movie ->
                 val sequel = movie.sequelTo != null && liked.any { it.key == movie.sequelTo }
-                val genre = movie.genres.maxOfOrNull { (genreScores[normalize(it)] ?: 0).coerceAtMost(25) } ?: 0
+                val matchedGenres = movie.genres
+                    .map { it.trim() to (genreScores[normalize(it)] ?: 0) }
+                    .filter { it.second > 0 }
+                    .sortedByDescending { it.second }
+                    .take(3)
+                val genre = matchedGenres.sumOf { it.second.coerceAtMost(20) }.coerceAtMost(45)
                 val actor = movie.actors.maxOfOrNull { (actorScores[normalize(it)] ?: 0).coerceAtMost(30) } ?: 0
                 val director = movie.directors.maxOfOrNull { (directorScores[normalize(it)] ?: 0).coerceAtMost(30) } ?: 0
                 val dismissed = (profile.dismissedRecommendationCounts[movie.key] ?: 0) * 20
@@ -227,6 +240,7 @@ object NexusMovieRecommender {
                     sequel -> "sequel to a previously watched movie"
                     director > 0 -> "preferred director"
                     actor > 0 -> "preferred actor"
+                    matchedGenres.size > 1 -> "matches preferred genres (${matchedGenres.joinToString(", ") { it.first }})"
                     else -> "preferred genre"
                 })
             }.sortedWith(compareByDescending<WatchRecommendation> { it.score }.thenBy { it.item.key.stableId })

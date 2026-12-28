@@ -22,5 +22,11 @@
  <activity android:name=".ApplicationUpdates" android:exported="false"/>
  <activity android:name=".PlayerActivity" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="false"/>
  <activity android:configChanges="screenSize|orientation|keyboardHidden" android:name=".MainActivity" android:icon="@mipmap/platinum_owl" android:roundIcon="@mipmap/platinum_round" android:banner="@drawable/platinum_tv" android:theme="@style/OwlLaunch" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="niteowl" android:host="open" />
+            </intent-filter>
  <intent-filter android:icon="@mipmap/platinum_owl"><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
  </activity></application></manifest>
