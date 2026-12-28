@@ -24,7 +24,6 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         super.onConfigure(db)
         db.execSQL("PRAGMA synchronous=NORMAL")
         db.execSQL("PRAGMA temp_store=MEMORY")
-        db.execSQL("PRAGMA busy_timeout=5000")
     }
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE records (bucket TEXT NOT NULL,k TEXT NOT NULL,v BLOB NOT NULL,ts INTEGER NOT NULL,PRIMARY KEY(bucket,k))")
@@ -47,6 +46,7 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         }}
         return stamps.toString().digest()
     }
+    private val indexLock=Any()
     fun indexTitles(rows:org.json.JSONArray?){
         val entries=linkedMapOf<String,org.json.JSONObject>()
         for(i in arrayObjects(rows)){
@@ -55,24 +55,26 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
             entries.putIfAbsent(ref,i)
         }
         if(entries.isEmpty())return
-        val rdb=readableDatabase
-        for(batch in entries.keys.toList().chunked(200)){
-            val params=batch.joinToString(","){"?"}
-            rdb.rawQuery("SELECT k FROM records WHERE bucket='cache:title-index' AND k IN ($params)",batch.toTypedArray()).use{c->
-                while(c.moveToNext())entries.remove(c.getString(0))
+        synchronized(indexLock){
+            val rdb=readableDatabase
+            for(batch in entries.keys.toList().chunked(200)){
+                val params=batch.joinToString(","){"?"}
+                rdb.rawQuery("SELECT k FROM records WHERE bucket='cache:title-index' AND k IN ($params)",batch.toTypedArray()).use{c->
+                    while(c.moveToNext())entries.remove(c.getString(0))
+                }
             }
+            if(entries.isEmpty())return
+            val prepared=entries.map{(ref,row)->Triple(ref,row.getString("name"),seal("cache:title-index",ref,row.toString()))}
+            val now=System.currentTimeMillis()
+            val db=writableDatabase;db.beginTransactionNonExclusive()
+            try{
+                for((ref,name,blob) in prepared){
+                    db.execSQL("INSERT INTO title_search(ref,name) VALUES(?,?)",arrayOf(ref,name))
+                    db.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf("cache:title-index",ref,blob,now))
+                }
+                db.setTransactionSuccessful()
+            }finally{db.endTransaction()}
         }
-        if(entries.isEmpty())return
-        val prepared=entries.map{(ref,row)->Triple(ref,row.getString("name"),seal("cache:title-index",ref,row.toString()))}
-        val now=System.currentTimeMillis()
-        val db=writableDatabase;db.beginTransactionNonExclusive()
-        try{
-            for((ref,name,blob) in prepared){
-                db.execSQL("INSERT INTO title_search(ref,name) VALUES(?,?)",arrayOf(ref,name))
-                db.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf("cache:title-index",ref,blob,now))
-            }
-            db.setTransactionSuccessful()
-        }finally{db.endTransaction()}
     }
     fun findTitles(query:String,page:Int):org.json.JSONObject{
         val terms=Regex("""[\p{L}\p{N}]+""").findAll(query.take(400)).map{it.value+"*"}.joinToString(" ")
@@ -97,14 +99,15 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         return if(profile==Profiles.PRIMARY)b else "profile:"+profile+"|"+b
     }
     fun deleteProfileRecords(id:String){
-        uiMem.clear()
-        for(type in listOf("movie","series"))del("cache:home-release-v1",(id+"|"+type).digest())
-        if(id!=Profiles.PRIMARY){writableDatabase.delete("records","bucket GLOB ?",arrayOf("profile:"+id+"|*"));return}
-        val rows=mutableListOf<Pair<String,String>>()
-        readableDatabase.rawQuery("SELECT bucket,k FROM records WHERE bucket IN ('ui','trakt','release-reminders','episode-alert','nexus-watch') OR bucket GLOB 'trakt-data:*' OR bucket GLOB 'outbox:*'",null).use{c->
-            while(c.moveToNext()){val b=c.getString(0);val key=c.getString(1);if(Profiles.personal(b,key))rows.add(b to key)}
-        }
-        for((b,key) in rows)writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))
+        try{
+            for(type in listOf("movie","series"))del("cache:home-release-v1",(id+"|"+type).digest())
+            if(id!=Profiles.PRIMARY){writableDatabase.delete("records","bucket GLOB ?",arrayOf("profile:"+id+"|*"));return}
+            val rows=mutableListOf<Pair<String,String>>()
+            readableDatabase.rawQuery("SELECT bucket,k FROM records WHERE bucket IN ('ui','trakt','release-reminders','episode-alert','nexus-watch') OR bucket GLOB 'trakt-data:*' OR bucket GLOB 'outbox:*'",null).use{c->
+                while(c.moveToNext()){val b=c.getString(0);val key=c.getString(1);if(Profiles.personal(b,key))rows.add(b to key)}
+            }
+            for((b,key) in rows)writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))
+        }finally{uiMem.clear()}
     }
     private val secret:SecretKey by lazy {
         val ks=KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

@@ -72,7 +72,7 @@ function drainImages(){
    if(pixels<=342)src=src.replace('/w500/',pixels<=185?'/w185/':'/w342/');
   }imageActive++;let done=false;
   const release=()=>{if(done)return;done=true;clearTimeout(timer);i.removeEventListener('load',release);i.removeEventListener('error',release);imageJobs.delete(i);imageActive--;drainImages()};
-  const timer=setTimeout(release,8000);imageJobs.set(i,release);i.addEventListener('load',release);i.addEventListener('error',release);i.src=src;
+  const timer=setTimeout(release,8000);imageJobs.set(i,release);i.addEventListener('load',release);i.addEventListener('error',release);i.loading='eager';i.src=src;
  }
 }
 function queueImage(i){if(!i.dataset.url||!i.isConnected)return;imageQueue.add(i);drainImages()}
@@ -80,7 +80,7 @@ const pendingImages=window.IntersectionObserver?new IntersectionObserver(entries
 function img(src,alt='',cls=''){
  if(!url(src)&&!/^art\//.test(src||''))return null;let i=el('img',cls);i.alt=alt;i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';const original=src;
  if(cls&&src.indexOf('https://images.metahub.space/poster/small/')===0)src=src.replace('/small/','/medium/');
- i.onerror=()=>{if(!i.hasAttribute('src'))return;if(i.src!==original&&i.getAttribute('src')!==original){i.src=original;src=original}else if(!i.dataset.retried){i.dataset.retried='1';const retrySrc=original;setTimeout(()=>{if(i.isConnected&&!i.complete)i.src=retrySrc},1000)}else i.remove()};
+ i.onerror=()=>{if(!i.hasAttribute('src'))return;if(i.src!==original&&i.getAttribute('src')!==original){i.src=original;src=original}else if(!i.dataset.retried){i.dataset.retried='1';const retrySrc=original;setTimeout(()=>{if(i.isConnected&&i.naturalWidth===0)i.src=retrySrc},1000)}else i.remove()};
  if(pendingImages&&!cls&&!src.startsWith('art/')){i.dataset.url=src;pendingImages.observe(i)}else i.src=src;return i;
 }
 function pauseDeferred(page,dispose=false){
