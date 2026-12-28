@@ -107,7 +107,7 @@ class MainActivity:Activity() {
             finish();return
         };webAlive=true;web.setBackgroundColor(Signature.black)
         web.settings.apply{javaScriptEnabled=true;domStorageEnabled=true;allowFileAccess=false;allowContentAccess=false;setSupportMultipleWindows(false);mediaPlaybackRequiresUserGesture=true}
-        if(Build.VERSION.SDK_INT>=26)web.settings.safeBrowsingEnabled=true
+        if(Build.VERSION.SDK_INT>=26){web.settings.safeBrowsingEnabled=true;web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT,true)}
         web.webViewClient=object:WebViewClient(){
             override fun onRenderProcessGone(view:WebView,detail:RenderProcessGoneDetail):Boolean {
                 // Never reuse a dead renderer or retry indefinitely. No credentials/URLs in logs.
@@ -128,24 +128,7 @@ class MainActivity:Activity() {
                 val u=r.url
                 if (u.scheme=="http" || com.niteowltv.player.LiveVisibility.active && u.host!="niteowl.invalid")
                     return WebResourceResponse("text/plain","UTF-8",403,"Unavailable",emptyMap(),ByteArrayInputStream(ByteArray(0)))
-                if(u.scheme=="https" && u.host=="images.metahub.space" && u.query==null &&
-                    u.path.orEmpty().matches(imagePath)) {
-                    return try {
-                        val request=okhttp3.Request.Builder().url(u.toString()).header("User-Agent","Mozilla/5.0").header("Accept","image/webp,image/jpeg,image/png,*/*").build()
-                        val response=engine.artClient.newCall(request).execute()
-                        val body=response.body
-                        if(!response.isSuccessful||body==null){
-                            response.close()
-                            // Returning null sends a duplicate browser request for the same missing image.
-                            if(response.code in 400..599)WebResourceResponse("text/plain","UTF-8",response.code,
-                                "Artwork unavailable",emptyMap(),ByteArrayInputStream(ByteArray(0))) else null
-                        }
-                        else WebResourceResponse(body.contentType()?.toString()?.substringBefore(";")?:"image/jpeg",null,body.byteStream())
-                    } catch(_:Exception){
-                        // Do not issue a second browser GET when the first fetch was cancelled.
-                        WebResourceResponse("text/plain","UTF-8",503,"Artwork unavailable",emptyMap(),ByteArrayInputStream(ByteArray(0)))
-                    }
-                }
+                // Let Chromium load HTTPS artwork asynchronously via HTTP/2 without blocking shouldInterceptRequest IO threads.
                 if(u.scheme!="https"||u.host!="niteowl.invalid")return null
                 val path=u.path.orEmpty().trimStart('/');if(path.contains(".."))return null
                 return try {
@@ -388,6 +371,7 @@ class MainActivity:Activity() {
         }else web.evaluateJavascript("window.goBack ? window.goBack() : false"){v->if(v!="true")finish()}
     }
     override fun onActivityResult(request:Int,result:Int,data:Intent?){super.onActivityResult(request,result,data);if(request==71) event("player",obj("action" to data?.getStringExtra("action"),"entry" to data?.getStringExtra("entry")))}
+    override fun onTrimMemory(level:Int){super.onTrimMemory(level);if(level>=ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW&&webAlive&&!isDestroyed){runOnUiThread{if(webAlive&&!isDestroyed)runCatching{web.clearCache(false)}}}}
     override fun onStop(){NexusMasterGate.onDemandClosed(this,this);super.onStop();cancelReads();pair.stop();pairInput=null}
     override fun onDestroy(){pair.stop();cancelReads(true);pool.shutdownNow();controls.shutdownNow();if(webAlive){webAlive=false;(web.parent as? ViewGroup)?.removeView(web);web.stopLoading();web.removeJavascriptInterface("Niteowl");web.destroy()};super.onDestroy()}
 }

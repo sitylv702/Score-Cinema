@@ -67,8 +67,8 @@ function drainImages(){
  if(browseSuspended||document.hidden)return;
  while(imageActive<12&&imageQueue.size){const i=imageQueue.values().next().value;imageQueue.delete(i);if(!i.isConnected||!i.dataset.url)continue;
   let src=i.dataset.url;delete i.dataset.url;
-  if(src.startsWith('https://image.tmdb.org/t/p/w500/')&&i.closest('.virtualGrid')){
-   const pixels=(i.parentElement?.clientWidth||500)*(window.devicePixelRatio||1);
+  if(src.startsWith('https://image.tmdb.org/t/p/w500/')){
+   const pixels=(i.parentElement?.clientWidth||220)*(window.devicePixelRatio||1);
    if(pixels<=342)src=src.replace('/w500/',pixels<=185?'/w185/':'/w342/');
   }imageActive++;let done=false;
   const release=()=>{if(done)return;done=true;clearTimeout(timer);i.removeEventListener('load',release);i.removeEventListener('error',release);imageJobs.delete(i);imageActive--;drainImages()};
@@ -176,7 +176,7 @@ function showStrip(p,items,rank=false){
  for(const n of Array.from(p.children))if(!n.catalogItem){pauseDeferred(n,true);n.remove()}
  let cursor=p.firstChild;
  rows.forEach((i,n)=>{const id=key(i);let node=nodes.get(id);nodes.delete(id);
-  const signature=JSON.stringify(i)+'|'+(rank?n+1:0);
+  const signature=[i.id||'',i.name||'',i.poster||'',i.episodeLabel||'',i.position||0,i.duration||0,rank?n+1:0].join('|');
   if(!node){node=card(i,rank?n+1:0)}else if(node._catalogSignature!==signature&&node!==focused&&!node.contains(focused)){const replacement=card(i,rank?n+1:0);node.replaceWith(replacement);pauseDeferred(node,true);if(cursor===node)cursor=replacement;node=replacement}
   node.catalogItem=i;if(node!==focused&&!node.contains(focused)||node._catalogSignature==null)node._catalogSignature=signature;if(node!==cursor)p.insertBefore(node,cursor);cursor=node.nextSibling;
  });

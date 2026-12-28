@@ -111,6 +111,7 @@ body.cinematicUI :is(.tvPicker h2,.settings h2,.rating,.over,.setrow strong,.nex
 body.cinematicUI :is(button,input,select,textarea,[tabindex="0"]):focus-visible{
  outline:2px solid var(--accent)!important;outline-offset:0!important;box-shadow:none!important
 }
+body.cinematicUI .hero:focus,body.cinematicUI .hero:focus-visible{outline:none!important;box-shadow:none!important}
 body.cinematicUI :is(.tvOption,.choice,.tab,.chip,#menu,.tvDate,.tvSelect):focus,
 body.cinematicUI #dialog button:not(.primary):focus {background:#31291d!important;color:var(--white)!important}
 body.cinematicUI #toast {left:1.8vw!important;right:auto!important;bottom:3.8vh!important;max-width:90vw;pointer-events:none}
