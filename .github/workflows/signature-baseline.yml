@@ -1,0 +1,58 @@
+name: Preserve and rebuild approved 3.0.37
+on:
+  push:
+    branches: [niteowl-signature-4.0.0]
+    paths: ['.github/workflows/signature-baseline.yml']
+permissions:
+  contents: read
+env:
+  APPROVED: 0d4d2fa7619e2c2a1d065f481cb999c6c53c43d2
+  STABLE: niteowl-v3.0.37-stable-0d4d2fa7619e
+jobs:
+  preserve:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APPROVED }}
+      - name: Tag exact approved commit without replacing any ref
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED"
+          git config user.name "NITEOWL releases"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git ls-remote --exit-code origin "refs/tags/$STABLE"; then
+            git tag -a "$STABLE" "$APPROVED" -m "Approved NITEOWL TV 3.0.37 (350) before Signature Edition"
+            git push origin "refs/tags/$STABLE:refs/tags/$STABLE"
+          fi
+          git ls-remote origin "refs/tags/$STABLE^{}" | grep -F "$APPROVED"
+          git rev-parse 'HEAD^{tree}'
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APPROVED }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Independently assemble both unchanged 350 variants
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED"
+          chmod +x gradlew unified/gradlew
+          bash scripts/build-unified.sh
+          for apk in unified/app/build/outputs/apk/*/release/*.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/check"
+            grep -F "package: name='com.niteowltv.player' versionCode='350' versionName='3.0.37'" "$RUNNER_TEMP/check"
+          done
+          test "$(find unified/app/build/outputs/apk -name '*.apk' | wc -l)" = 2

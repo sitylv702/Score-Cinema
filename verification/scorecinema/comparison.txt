@@ -1,0 +1,28 @@
+22 production Kotlin files, only string contents changed. Kotlin template expressions identical.
+Production source delta
+.kt 22
+.js 12
+.html 3
+.css 0
+.json 1
+.txt 4
+.xml 1
+.webp 21
+.png 27
+tv app 1500 JVM classes, 326 recompiled, 1483 identical. No out-of-scope class changes.
+tv unified/app 274 JVM classes, 27 recompiled, 265 identical. No out-of-scope class changes.
+mobile app 1500 JVM classes, 326 recompiled, 1483 identical. No out-of-scope class changes.
+mobile unified/app 308 JVM classes, 41 recompiled, 302 identical. No out-of-scope class changes.
+EventPlayer unchanged
+GameSwitch unchanged
+BroadcastMemory unchanged
+AlertPair unchanged
+DirectorPopup unchanged
+DayDiscovery unchanged
+DayPreview unchanged
+DayBroadcasts unchanged
+DayStrip unchanged
+DayPanels unchanged
+GuardianPro unchanged
+DashboardArt unchanged
+Both flavors matched compilation inputs.

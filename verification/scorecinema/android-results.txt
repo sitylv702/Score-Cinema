@@ -1,0 +1,143 @@
+TV 1080p • 12/12 Home and surface checks. Initial two Cinema Pro navigation cases missed the Java controls on the test classpath. Both passed after adding the TV module’s compiled Java classes. No app code change.
+HOME cold offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=766 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+HOME warm offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=1089 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+BRAND MultiView 0 Rect(14, 12 - 98, 46) silver=401 purple=0
+BRAND MultiView 1 Rect(14, 552 - 98, 586) silver=402 purple=0
+BRAND LiveTV SC Rect(7, 0 - 123, 95) silver=993 purple=0
+BRAND LiveTV wordmark Rect(125, 0 - 313, 95) silver=740 purple=0
+BRAND CommandCenter Rect(28, 26 - 294, 130) silver=2033 purple=0
+BRAND MyTeams Rect(28, 12 - 294, 116) silver=2033 purple=0
+BRAND Standings Rect(26, 6 - 368, 94) silver=2020 purple=0
+BRAND Scoreboard Rect(26, 6 - 368, 94) silver=2020 purple=0
+BRAND SportsAlerts Rect(28, 26 - 294, 130) silver=2033 purple=0
+BRAND SportsCenter SC Rect(7, 0 - 114, 88) silver=848 purple=0
+BRAND SportsCenter wordmark Rect(116, 0 - 290, 88) silver=679 purple=0
+BRAND GameDay SC Rect(0, 0 - 126, 76) silver=937 purple=0
+BRAND GameDay wordmark Rect(126, 0 - 428, 76) silver=1324 purple=0
+BRAND Menu 0 Rect(73, 14 - 145, 50) silver=403 purple=0
+BRAND Guide Rect(0, 0 - 384, 132) silver=3081 purple=0
+BRAND SportsHighlights SC Rect(133, 0 - 245, 92) silver=939 purple=0
+BRAND SportsHighlights wordmark Rect(247, 0 - 429, 92) silver=704 purple=0
+BRAND FightNight Rect(24, 13 - 310, 125) silver=2353 purple=0
+BRAND PayPerView Rect(24, 13 - 310, 125) silver=2353 purple=0
+BRAND Settings 0 Rect(818, 46 - 1102, 134) silver=2564 purple=0
+BRAND Launcher Rect(0, 0 - 216, 216) silver=2240 purple=0
+BRAND Round Rect(0, 0 - 216, 216) silver=2240 purple=0
+BRAND TVBanner Rect(0, 0 - 640, 360) silver=14932 purple=0
+BRAND Splash Rect(0, 0 - 576, 576) silver=7061 purple=0
+BRAND Notification Rect(0, 0 - 48, 48) silver=464 purple=0
+OUTPUT tv-1920x1080-episode neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA tv-1920x1080-episode buttons=9 logoSilver=1440 timelineGold=3633 playGold=1242 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT tv-1920x1080-movie neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA tv-1920x1080-movie buttons=7 logoSilver=1440 timelineGold=3633 playGold=1242 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+
+mobile • 14/14 Home, screen and player tests passed
+HOME cold offline=true screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=1 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=107 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=121 range=3..760
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=164 range=9..762
+HOME warm offline=true screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=66 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=107 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=121 range=3..760
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=164 range=9..762
+RESTART six local bindings retained, same bounds, masthead pixels identical
+BRAND MultiView 0 Rect(21, 18 - 147, 69) silver=875 purple=0
+BRAND MultiView 1 Rect(21, 1422 - 147, 1473) silver=875 purple=0
+BRAND LiveTV SC Rect(12, 0 - 204, 157) silver=2701 purple=0
+BRAND LiveTV wordmark Rect(207, 0 - 517, 157) silver=2073 purple=0
+BRAND CommandCenter Rect(27, 21 - 294, 150) silver=2037 purple=0
+BRAND MyTeams Rect(27, 21 - 294, 150) silver=2037 purple=0
+BRAND Standings Rect(21, 9 - 252, 126) silver=1515 purple=0
+BRAND Scoreboard Rect(21, 9 - 252, 126) silver=1515 purple=0
+BRAND SportsAlerts Rect(27, 21 - 294, 150) silver=2037 purple=0
+BRAND SportsCenter SC Rect(10, 0 - 170, 131) silver=1893 purple=0
+BRAND SportsCenter wordmark Rect(172, 0 - 431, 131) silver=1470 purple=0
+BRAND GameDay SC Rect(0, 0 - 162, 114) silver=1477 purple=0
+BRAND GameDay wordmark Rect(162, 0 - 444, 114) silver=1052 purple=0
+BRAND Menu 0 Rect(86, 28 - 206, 91) silver=1106 purple=0
+BRAND Guide Rect(0, 0 - 259, 148) silver=2445 purple=0
+BRAND SportsHighlights SC Rect(166, 0 - 332, 150) silver=2012 purple=0
+BRAND SportsHighlights wordmark Rect(335, 0 - 603, 150) silver=1561 purple=0
+BRAND FightNight Rect(21, 20 - 324, 155) silver=2595 purple=0
+BRAND PayPerView Rect(21, 20 - 324, 155) silver=2595 purple=0
+BRAND Settings 0 Rect(435, 69 - 861, 201) silver=6542 purple=0
+BRAND Launcher Rect(0, 0 - 324, 324) silver=5262 purple=0
+BRAND Round Rect(0, 0 - 324, 324) silver=5262 purple=0
+BRAND TVBanner Rect(0, 0 - 960, 540) silver=35049 purple=0
+BRAND Splash Rect(0, 0 - 864, 864) silver=15697 purple=0
+BRAND Notification Rect(0, 0 - 72, 72) silver=1055 purple=0
+OUTPUT mobile-2340x1080-episode neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA mobile-2340x1080-episode buttons=9 logoSilver=1443 timelineGold=5368 playGold=0 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT mobile-2340x1080-movie neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA mobile-2340x1080-movie buttons=7 logoSilver=1443 timelineGold=5368 playGold=0 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+
+4k • 14/14 Home, screen and player tests passed
+HOME cold offline=true screen=3840x2160 layers=[3024x480, 3840x384, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=157 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 3840, 384) bins=107 range=3..765
+PIXELS Live TV Rect(60, 512 - 966, 1021) bins=163 range=0..748
+PIXELS Sports Center Rect(998, 512 - 1904, 1021) bins=346 range=0..755
+PIXELS MultiView Pro Rect(1936, 512 - 2842, 1021) bins=118 range=0..739
+PIXELS On Demand Rect(2874, 512 - 3780, 1021) bins=145 range=0..754
+PIXELS Ribbon-left Rect(0, 0 - 640, 384) bins=73 range=6..712
+PIXELS Ribbon-right Rect(3200, 0 - 3840, 384) bins=151 range=9..765
+HOME warm offline=true screen=3840x2160 layers=[3024x480, 3840x384, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=940 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 3840, 384) bins=107 range=3..765
+PIXELS Live TV Rect(60, 512 - 966, 1021) bins=163 range=0..748
+PIXELS Sports Center Rect(998, 512 - 1904, 1021) bins=346 range=0..755
+PIXELS MultiView Pro Rect(1936, 512 - 2842, 1021) bins=118 range=0..739
+PIXELS On Demand Rect(2874, 512 - 3780, 1021) bins=145 range=0..754
+PIXELS Ribbon-left Rect(0, 0 - 640, 384) bins=73 range=6..712
+PIXELS Ribbon-right Rect(3200, 0 - 3840, 384) bins=151 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+BRAND MultiView 0 Rect(28, 24 - 196, 92) silver=1551 purple=0
+BRAND MultiView 1 Rect(28, 1104 - 196, 1172) silver=1551 purple=0
+BRAND LiveTV SC Rect(14, 0 - 247, 190) silver=3953 purple=0
+BRAND LiveTV wordmark Rect(250, 0 - 625, 190) silver=3022 purple=0
+BRAND CommandCenter Rect(56, 52 - 588, 260) silver=8544 purple=0
+BRAND MyTeams Rect(56, 24 - 588, 232) silver=8544 purple=0
+BRAND Standings Rect(52, 12 - 736, 188) silver=8468 purple=0
+BRAND Scoreboard Rect(52, 12 - 736, 188) silver=8468 purple=0
+BRAND SportsAlerts Rect(56, 52 - 588, 260) silver=8544 purple=0
+BRAND SportsCenter SC Rect(13, 0 - 228, 176) silver=3406 purple=0
+BRAND SportsCenter wordmark Rect(232, 0 - 579, 176) silver=2595 purple=0
+BRAND GameDay SC Rect(0, 0 - 252, 152) silver=3782 purple=0
+BRAND GameDay wordmark Rect(252, 0 - 856, 152) silver=4988 purple=0
+BRAND Menu 0 Rect(146, 28 - 290, 100) silver=1616 purple=0
+BRAND Guide Rect(0, 0 - 768, 264) silver=12789 purple=0
+BRAND SportsHighlights SC Rect(266, 0 - 491, 184) silver=3710 purple=0
+BRAND SportsHighlights wordmark Rect(494, 0 - 858, 184) silver=2853 purple=0
+BRAND FightNight Rect(48, 27 - 620, 251) silver=9992 purple=0
+BRAND PayPerView Rect(48, 26 - 620, 250) silver=9992 purple=0
+BRAND Settings 0 Rect(1636, 92 - 2204, 268) silver=10186 purple=0
+BRAND Launcher Rect(0, 0 - 432, 432) silver=9638 purple=0
+BRAND Round Rect(0, 0 - 432, 432) silver=9638 purple=0
+BRAND TVBanner Rect(0, 0 - 1280, 720) silver=63108 purple=0
+BRAND Splash Rect(0, 0 - 1152, 1152) silver=28042 purple=0
+BRAND Notification Rect(0, 0 - 96, 96) silver=1866 purple=0
+OUTPUT tv-3840x2160-episode neutral=128 openRed=20 hiddenRed=128 native surface retained
+CINEMA tv-3840x2160-episode buttons=9 logoSilver=5932 timelineGold=14530 playGold=4773 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT tv-3840x2160-movie neutral=128 openRed=20 hiddenRed=128 native surface retained
+CINEMA tv-3840x2160-movie buttons=7 logoSilver=5932 timelineGold=14530 playGold=4773 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]

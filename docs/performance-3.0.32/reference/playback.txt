@@ -1,0 +1,59 @@
+18783
+Success
+Fixture 3.0.31
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+BEGIN seed344
+INSTRUMENTATION_STATUS: metric=data_seeded
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+BEGIN remote
+INSTRUMENTATION_STATUS: metric=remote_focus_draw_ms=16
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=remote_focus_draw_ms=12
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=remote_focus_draw_ms=10
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=remote_focus_draw_ms=13
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=remote_focus_draw_ms=16
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=remote_focus_draw_ms=15
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+BEGIN frames
+INSTRUMENTATION_STATUS: metric=frame_ms=384 prepare_to_manifest_ms=65 manifest_to_frame_ms=319
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=frame_ms=88 prepare_to_manifest_ms=31 manifest_to_frame_ms=57
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=frame_ms=83 prepare_to_manifest_ms=48 manifest_to_frame_ms=35
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=frame_ms=88 prepare_to_manifest_ms=38 manifest_to_frame_ms=50
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=frame_ms=138 prepare_to_manifest_ms=83 manifest_to_frame_ms=55
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+BEGIN stall344
+INSTRUMENTATION_STATUS: metric=stall_seen=true warning_ms=1199 retire_ms=2713 backup_frame_ms=3121
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+BEGIN resource345
+INSTRUMENTATION_STATUS: metric=TS345 elapsed_ms=1869 cpu_ms=1993 pss_kib=123389 write_bytes=221184 ring_bytes=210560 transport=true nexus_off=true rendered=20 playing=true dropped=0
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=TS345 elapsed_ms=1878 cpu_ms=1882 pss_kib=115842 write_bytes=225280 ring_bytes=213380 transport=true nexus_off=true rendered=23 playing=true dropped=0
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=TS345 elapsed_ms=1852 cpu_ms=694 pss_kib=102954 write_bytes=225280 ring_bytes=213380 transport=true nexus_off=true rendered=24 playing=true dropped=0
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+BEGIN gameday345
+INSTRUMENTATION_STATUS: metric=DAY345 board_draw_ms=430.391936 cached_list_draw_ms=496.825139 cpu_ms=583 pss_kib=102644 write_bytes=0 nexus_off=true
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1

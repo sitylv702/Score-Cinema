@@ -1,0 +1,11 @@
+--- a/tests/performance/fixture.py
++++ b/tests/performance/fixture.py
+@@ -74,7 +74,7 @@
+             self.send_error(503)
+             return
+         if self.path == '/list':
+-            data = ('#EXTM3U\n' + ''.join(f'#EXTINF:-1 group-title="Tests",Fixture {i}\n{i}.m3u8\n' for i in range(1,6))).encode()
++            data = ('#EXTM3U\n' + ''.join(f'#EXTINF:-1 group-title="Sports",ESPN Fixture {i}\n{i}.m3u8\n' for i in range(1,6))).encode()
+         elif self.path == '/wire-list':
+             data = b'#EXTM3U\n#EXTINF:-1,Healthy fixture\n1.m3u8\n#EXTINF:-1,Interrupted fixture\nwire.m3u8\n'
+         elif self.path == '/wire.m3u8':

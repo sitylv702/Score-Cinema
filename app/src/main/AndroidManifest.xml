@@ -1,0 +1,26 @@
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+ <uses-feature android:name="android.software.leanback" android:required="false"/>
+ <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+ <queries><intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https"/></intent></queries>
+ <application android:name=".NiteOwlApplication" android:icon="@mipmap/platinum_owl" android:roundIcon="@mipmap/platinum_round" android:banner="@drawable/platinum_tv" android:usesCleartextTraffic="true" android:label="Score Cinema" android:allowBackup="false" android:theme="@style/EliteApp">
+ <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+   <meta-data android:name="androidx.work.WorkManagerInitializer" tools:node="remove"/>
+ </provider>
+ <receiver android:name=".FightDismiss" android:exported="false"/>
+ <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.homeupdates" android:exported="false" android:grantUriPermissions="true">
+   <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/home_update_paths"/>
+ </provider>
+ <service android:name="androidx.work.impl.foreground.SystemForegroundService" android:foregroundServiceType="dataSync" tools:node="merge"/>
+ <activity android:name=".HighlightsActivity" android:exported="false" />
+ <activity android:name=".HighlightPlayerActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+ <activity android:name=".ApplicationUpdates" android:exported="false"/>
+ <activity android:name=".PlayerActivity" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="false"/>
+ <activity android:configChanges="screenSize|orientation|keyboardHidden" android:name=".MainActivity" android:icon="@mipmap/platinum_owl" android:roundIcon="@mipmap/platinum_round" android:banner="@drawable/platinum_tv" android:theme="@style/OwlLaunch" android:exported="true">
+ <intent-filter android:icon="@mipmap/platinum_owl"><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
+ </activity></application></manifest>

@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.niteowl.integration">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28"/>
+  <application android:label="NiteOwl integration checks"/>
+  <instrumentation android:name=".Routes" android:targetPackage="com.niteowltv.player"/>
+</manifest>

@@ -1,0 +1,158 @@
+name: NITEOWL TV 4.0 Signature Edition
+on:
+  push:
+    branches: [niteowl-signature-4.0.0]
+permissions:
+  contents: read
+concurrency:
+  group: niteowl-signature-400
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: NEXUS integration source and protection checks
+        run: python3 tests/nexus-integration/verify.py
+      - name: NEXUS Cinema Pro player preservation and integration checks
+        run: python3 tests/cinema-pro/verify.py
+      - name: Verify device master shutdown and Live TV protection
+        run: python3 tests/nexus-guard/verify.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - name: Verify shared schedules, playback and event switching
+        run: |
+          set -euo pipefail
+          chmod +x gradlew unified/gradlew
+          ./gradlew --max-workers=2 :app:testTvReleaseUnitTest \
+            --tests 'com.niteowltv.player.EventPriority348Test' \
+            --tests 'com.niteowltv.player.Live345Test' \
+            --tests 'com.niteowltv.player.Rapid344Test' \
+            --tests 'com.niteowltv.player.CuratedRefreshTest' \
+            --tests 'com.niteowltv.player.SignaturePolicyTest'
+          ./gradlew --max-workers=2 :app:testMobileReleaseUnitTest \
+            --tests 'com.niteowltv.player.SignaturePolicyTest' \
+            --tests 'com.niteowltv.player.EventPriority348Test' \
+            --tests 'com.niteowltv.player.Live345Test' \
+            --tests 'com.niteowltv.player.Rapid344Test'
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Playback-400-tests
+          path: app/build/test-results/test*ReleaseUnitTest/TEST-*.xml
+          if-no-files-found: warn
+          retention-days: 14
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - run: chmod +x gradlew unified/gradlew
+      - name: Package both variants
+        run: bash scripts/build-unified.sh
+      - name: Verify signing and upgrade identity
+        env:
+          KEY_B64: ${{ secrets.NITEOWL_KEYSTORE_BASE64 }}
+          NITEOWL_KEY_ALIAS: ${{ secrets.NITEOWL_KEY_ALIAS }}
+          NITEOWL_STORE_PASSWORD: ${{ secrets.NITEOWL_STORE_PASSWORD }}
+          NITEOWL_KEY_PASSWORD: ${{ secrets.NITEOWL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEY_B64:?Missing configured NITEOWL signing key secret}"
+          export NITEOWL_KEYSTORE="$RUNNER_TEMP/niteowl-team-release-key"
+          trap 'rm -f "$NITEOWL_KEYSTORE"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$NITEOWL_KEYSTORE"
+          export NITEOWL_OUTPUT="$GITHUB_WORKSPACE/release400"
+          bash scripts/sign-nexus-experimental.sh
+      - name: Preserve the exact source checkpoint with the private build
+        run: git archive --format=zip --prefix=NiteOwl-4.0.0-Signature-Edition/ --output=release400/NiteOwl-4.0.0-Signature-Edition-Source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-4.0.0-Signature-Edition
+          path: |
+            release400/*.apk
+            release400/NiteOwl-4.0.0-Signature-Edition-Source.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  instrument:
+    needs: package
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [Shield, Phone]
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests/performance
+            app/src/androidTest/assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: NiteOwl-4.0.0-Signature-Edition
+      - uses: actions/download-artifact@v4
+        with:
+          name: NiteOwl-3.0.37
+          github-token: ${{ github.token }}
+          run-id: 49192806053
+      - name: Validate reference and prepare emulator
+        run: |
+          set -euo pipefail
+          echo 'dd02c3c8520e1161238006cbc522b6e8443c41db8bae9ea7c9d75712caf6ff01  NiteOwl-Shield-3.0.37.apk' | sha256sum -c -
+          echo 'fc7bda5eea06f3aba0ab6b5f8b5b463ff1803550c9aa2c3c72e1c79a4c5d31a1  NiteOwl-Phone-3.0.37.apk' | sha256sum -c -
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" || ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35"
+          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          disable-animations: true
+          script: bash scripts/signature-qa.sh ${{ matrix.device }} | tee measurements.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Evidence-${{ matrix.device }}
+          path: |
+            measurements.txt
+            shots/*.png
+          retention-days: 21
+      - run: |
+          grep -F 'FINISHED' measurements.txt
+          ! grep -E 'INCOMPLETE|outcome=FAIL' measurements.txt

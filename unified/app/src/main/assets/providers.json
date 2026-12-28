@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cinema",
+    "label": "Cinemeta",
+    "website": "https://www.stremio.com",
+    "logo": "https://www.stremio.com/website/favicon.ico",
+    "auth": "Public add-on",
+    "features": "Movie and TV catalogs, artwork, episodes and search",
+    "limits": "Provider-managed",
+    "public": true,
+    "restricted": false,
+    "priority": 1
+  },
+  {
+    "id": "maze",
+    "label": "TVmaze",
+    "website": "https://www.tvmaze.com/api",
+    "logo": "https://static.tvmaze.com/images/favico/favicon-192x192.png",
+    "auth": "Public API",
+    "features": "TV search, network programming, cast and air dates",
+    "limits": "At least 20 calls per 10 seconds per IP. Back off on 429.",
+    "public": true,
+    "restricted": false,
+    "priority": 2
+  },
+  {
+    "id": "aiometa",
+    "label": "AIOMetadata",
+    "website": "https://aiometadata.elfhosted.com/",
+    "logo": "https://aiometadata.elfhosted.com/logo.png",
+    "auth": "Configured add-on",
+    "features": "Independent catalog, search and metadata instances",
+    "limits": "Set by your configured instance",
+    "public": true,
+    "restricted": false,
+    "priority": 3
+  },
+  {
+    "id": "tmdb",
+    "label": "TMDB",
+    "website": "https://www.themoviedb.org/settings/api",
+    "logo": "https://www.themoviedb.org/favicon.ico",
+    "auth": "Read token or API key",
+    "features": "US offers, discovery, people, credits, artwork and search",
+    "limits": "Provider throttling applies. Commercial use requires separate approval.",
+    "public": false,
+    "restricted": false,
+    "priority": 4
+  },
+  {
+    "id": "trakt",
+    "label": "Trakt",
+    "website": "https://app.trakt.tv",
+    "logo": "https://app.trakt.tv/favicon.svg",
+    "auth": "Registered application",
+    "features": "Optional account sync, search and most anticipated",
+    "limits": "Endpoint limits apply. Honors HTTP 429.",
+    "public": true,
+    "restricted": false,
+    "priority": 5
+  },
+  {
+    "id": "omdb",
+    "label": "OMDb",
+    "website": "https://www.omdbapi.com/apikey.aspx",
+    "logo": "https://www.omdbapi.com/favicon.ico",
+    "auth": "API key",
+    "features": "Movie and TV search, awards, credits and IMDb identifiers",
+    "limits": "Free tier currently lists 1,000 requests per day. Subject to plan.",
+    "public": false,
+    "restricted": false,
+    "priority": 6
+  },
+  {
+    "id": "watchmode",
+    "label": "Watchmode",
+    "website": "https://api.watchmode.com",
+    "logo": "https://cdn.watchmode.com/assets/favicons/safari-pinned-tab.svg",
+    "auth": "API key",
+    "features": "US subscription catalogs, offers, episodes, award winners, leaving dates and title search",
+    "limits": "Account credits and licensed territories apply.",
+    "public": false,
+    "restricted": false,
+    "priority": 7
+  },
+  {
+    "id": "tvdb",
+    "label": "TheTVDB",
+    "website": "https://thetvdb.com/api-information",
+    "logo": "https://thetvdb.com/touch-icon-196x196.png",
+    "auth": "Licensed API key and optional subscriber PIN",
+    "features": "Movies and series search with cross-provider identifiers",
+    "limits": "Subject to negotiated license and API limits.",
+    "public": false,
+    "restricted": false,
+    "priority": 8
+  },
+  {
+    "id": "justwatch",
+    "label": "JustWatch",
+    "website": "https://apis.justwatch.com/docs/",
+    "logo": "https://apis.justwatch.com/docs/favicon.png",
+    "auth": "Partner token",
+    "features": "US title-level streaming, rental and purchase offers",
+    "limits": "Partner agreement and territory entitlement required.",
+    "public": false,
+    "restricted": false,
+    "priority": 9
+  },
+  {
+    "id": "mdb",
+    "label": "MDBList",
+    "website": "https://mdblist.com/preferences/",
+    "logo": "https://mdblist.com/static/safari-pinned-tab.svg",
+    "auth": "Personal API key \u00b7 private use",
+    "features": "Enhances matching movies and series with cross-provider IDs, ratings and artwork.",
+    "limits": "Personal use on this device. Public distribution requires a registered OAuth application. Your account rate limits apply.",
+    "public": false,
+    "restricted": false,
+    "priority": 10
+  }
+]

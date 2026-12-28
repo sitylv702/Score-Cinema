@@ -1,0 +1,457 @@
+[
+  {
+    "id": "network-3",
+    "maze": 3,
+    "label": "ABC",
+    "upstream": "ABC",
+    "categories": [
+      "Broadcast",
+      "Drama",
+      "Comedy"
+    ],
+    "accent": "#3e4148",
+    "url": "https://www.tvmaze.com/networks/3/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/988237.jpg"
+  },
+  {
+    "id": "network-2",
+    "maze": 2,
+    "label": "CBS",
+    "upstream": "CBS",
+    "categories": [
+      "Broadcast",
+      "Drama",
+      "Crime"
+    ],
+    "accent": "#1c4f84",
+    "url": "https://www.tvmaze.com/networks/2/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/381/953333.jpg"
+  },
+  {
+    "id": "network-1",
+    "maze": 1,
+    "label": "NBC",
+    "upstream": "NBC",
+    "categories": [
+      "Broadcast",
+      "Drama",
+      "Comedy"
+    ],
+    "accent": "#523b70",
+    "url": "https://www.tvmaze.com/networks/1/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/988241.jpg"
+  },
+  {
+    "id": "network-4",
+    "maze": 4,
+    "label": "FOX",
+    "upstream": "FOX",
+    "categories": [
+      "Broadcast",
+      "Drama",
+      "Comedy"
+    ],
+    "accent": "#204e80",
+    "url": "https://www.tvmaze.com/networks/4/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/987854.jpg"
+  },
+  {
+    "id": "network-5",
+    "maze": 5,
+    "label": "The CW",
+    "upstream": "The CW",
+    "categories": [
+      "Broadcast",
+      "Drama"
+    ],
+    "accent": "#8b4726",
+    "url": "https://www.tvmaze.com/networks/5/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/988240.jpg"
+  },
+  {
+    "id": "network-52",
+    "maze": 52,
+    "label": "Bravo",
+    "upstream": "Bravo",
+    "categories": [
+      "Reality TV",
+      "Lifestyle"
+    ],
+    "accent": "#315b78",
+    "url": "https://www.tvmaze.com/networks/52/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987309.jpg"
+  },
+  {
+    "id": "network-80",
+    "maze": 80,
+    "label": "TLC",
+    "upstream": "TLC",
+    "categories": [
+      "Reality TV",
+      "Lifestyle"
+    ],
+    "accent": "#8c1925",
+    "url": "https://www.tvmaze.com/networks/80/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/512/1282041.jpg"
+  },
+  {
+    "id": "network-22",
+    "maze": 22,
+    "label": "MTV",
+    "upstream": "MTV",
+    "categories": [
+      "Reality TV",
+      "Comedy"
+    ],
+    "accent": "#6d4882",
+    "url": "https://www.tvmaze.com/networks/22/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/988259.jpg"
+  },
+  {
+    "id": "network-122",
+    "maze": 122,
+    "label": "WE tv",
+    "upstream": "WE tv",
+    "categories": [
+      "Reality TV",
+      "Lifestyle"
+    ],
+    "accent": "#603c81",
+    "url": "https://www.tvmaze.com/networks/122/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987323.jpg"
+  },
+  {
+    "id": "network-236",
+    "maze": 236,
+    "label": "OWN",
+    "upstream": "Oprah Winfrey Network",
+    "categories": [
+      "Reality TV",
+      "Lifestyle",
+      "Drama"
+    ],
+    "accent": "#7f5029",
+    "url": "https://www.tvmaze.com/networks/236/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987497.jpg"
+  },
+  {
+    "id": "network-56",
+    "maze": 56,
+    "label": "BET",
+    "upstream": "BET",
+    "categories": [
+      "Reality TV",
+      "Drama",
+      "Comedy"
+    ],
+    "accent": "#35323b",
+    "url": "https://www.tvmaze.com/networks/56/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987375.jpg"
+  },
+  {
+    "id": "network-43",
+    "maze": 43,
+    "label": "E!",
+    "upstream": "E!",
+    "categories": [
+      "Reality TV",
+      "Lifestyle"
+    ],
+    "accent": "#703446",
+    "url": "https://www.tvmaze.com/networks/43/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/987824.jpg"
+  },
+  {
+    "id": "network-18",
+    "maze": 18,
+    "label": "Lifetime",
+    "upstream": "Lifetime",
+    "categories": [
+      "Drama",
+      "Reality TV"
+    ],
+    "accent": "#933333",
+    "url": "https://www.tvmaze.com/networks/18/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987378.jpg"
+  },
+  {
+    "id": "network-13",
+    "maze": 13,
+    "label": "FX",
+    "upstream": "FX",
+    "categories": [
+      "Drama",
+      "Comedy"
+    ],
+    "accent": "#514935",
+    "url": "https://www.tvmaze.com/networks/13/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987389.jpg"
+  },
+  {
+    "id": "network-20",
+    "maze": 20,
+    "label": "AMC",
+    "upstream": "AMC",
+    "categories": [
+      "Drama"
+    ],
+    "accent": "#7c6732",
+    "url": "https://www.tvmaze.com/networks/20/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987391.jpg"
+  },
+  {
+    "id": "network-34",
+    "maze": 34,
+    "label": "Paramount Network",
+    "upstream": "Paramount Network",
+    "categories": [
+      "Drama"
+    ],
+    "accent": "#1e3961",
+    "url": "https://www.tvmaze.com/networks/34/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/987716.jpg"
+  },
+  {
+    "id": "network-9",
+    "maze": 9,
+    "label": "Showtime",
+    "upstream": "Paramount+ with Showtime",
+    "categories": [
+      "Drama",
+      "Documentaries"
+    ],
+    "accent": "#781a22",
+    "url": "https://www.tvmaze.com/networks/9/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/532/1330561.jpg"
+  },
+  {
+    "id": "network-253",
+    "maze": 253,
+    "label": "MGM+",
+    "upstream": "MGM+",
+    "categories": [
+      "Drama"
+    ],
+    "accent": "#665038",
+    "url": "https://www.tvmaze.com/networks/253/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/427/1069217.jpg"
+  },
+  {
+    "id": "network-8",
+    "maze": 8,
+    "label": "HBO",
+    "upstream": "HBO",
+    "categories": [
+      "Drama",
+      "Comedy",
+      "Documentaries"
+    ],
+    "accent": "#393747",
+    "url": "https://www.tvmaze.com/networks/8/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/396/990250.jpg"
+  },
+  {
+    "id": "network-30",
+    "maze": 30,
+    "label": "USA Network",
+    "upstream": "USA Network",
+    "categories": [
+      "Drama",
+      "Crime"
+    ],
+    "accent": "#36536a",
+    "url": "https://www.tvmaze.com/networks/30/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987400.jpg"
+  },
+  {
+    "id": "network-16",
+    "maze": 16,
+    "label": "Syfy",
+    "upstream": "Syfy",
+    "categories": [
+      "Drama"
+    ],
+    "accent": "#7e6740",
+    "url": "https://www.tvmaze.com/networks/16/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/988258.jpg"
+  },
+  {
+    "id": "network-10",
+    "maze": 10,
+    "label": "Adult Swim",
+    "upstream": "Adult Swim",
+    "categories": [
+      "Comedy"
+    ],
+    "accent": "#35333e",
+    "url": "https://www.tvmaze.com/networks/10/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987386.jpg"
+  },
+  {
+    "id": "network-89",
+    "maze": 89,
+    "label": "Investigation Discovery",
+    "upstream": "Investigation Discovery",
+    "categories": [
+      "Crime",
+      "Documentaries"
+    ],
+    "accent": "#405565",
+    "url": "https://www.tvmaze.com/networks/89/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987317.jpg"
+  },
+  {
+    "id": "network-79",
+    "maze": 79,
+    "label": "Oxygen",
+    "upstream": "Oxygen True Crime",
+    "categories": [
+      "Crime",
+      "Documentaries"
+    ],
+    "accent": "#8f7032",
+    "url": "https://www.tvmaze.com/networks/79/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/989730.jpg"
+  },
+  {
+    "id": "network-66",
+    "maze": 66,
+    "label": "Discovery Channel",
+    "upstream": "Discovery",
+    "categories": [
+      "Documentaries"
+    ],
+    "accent": "#244e70",
+    "url": "https://www.tvmaze.com/networks/66/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/512/1281572.jpg"
+  },
+  {
+    "id": "network-92",
+    "maze": 92,
+    "label": "Animal Planet",
+    "upstream": "Animal Planet",
+    "categories": [
+      "Documentaries",
+      "Lifestyle"
+    ],
+    "accent": "#226b51",
+    "url": "https://www.tvmaze.com/networks/92/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987494.jpg"
+  },
+  {
+    "id": "network-81",
+    "maze": 81,
+    "label": "Food Network",
+    "upstream": "Food Network",
+    "categories": [
+      "Lifestyle",
+      "Reality TV"
+    ],
+    "accent": "#842831",
+    "url": "https://www.tvmaze.com/networks/81/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987311.jpg"
+  },
+  {
+    "id": "network-192",
+    "maze": 192,
+    "label": "HGTV",
+    "upstream": "HGTV",
+    "categories": [
+      "Lifestyle",
+      "Reality TV"
+    ],
+    "accent": "#286671",
+    "url": "https://www.tvmaze.com/networks/192/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/406/1016673.jpg"
+  },
+  {
+    "id": "network-224",
+    "maze": 224,
+    "label": "TV One",
+    "upstream": "TV One",
+    "categories": [
+      "Drama",
+      "Crime",
+      "Lifestyle"
+    ],
+    "accent": "#69466e",
+    "url": "https://www.tvmaze.com/networks/224/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/410/1026725.jpg"
+  },
+  {
+    "id": "network-50",
+    "maze": 50,
+    "label": "Hallmark",
+    "upstream": "Hallmark Channel",
+    "categories": [
+      "Drama",
+      "Lifestyle"
+    ],
+    "accent": "#55406f",
+    "url": "https://www.tvmaze.com/networks/50/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987314.jpg"
+  },
+  {
+    "id": "network-55",
+    "maze": 55,
+    "label": "VH1",
+    "upstream": "VH1",
+    "categories": [
+      "Reality TV",
+      "Comedy"
+    ],
+    "accent": "#643763",
+    "url": "https://www.tvmaze.com/networks/55/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/395/988281.jpg"
+  },
+  {
+    "id": "network-29",
+    "maze": 29,
+    "label": "A&E",
+    "upstream": "A&E",
+    "categories": [
+      "Crime",
+      "Documentaries",
+      "Reality TV"
+    ],
+    "accent": "#365261",
+    "url": "https://www.tvmaze.com/networks/29/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987310.jpg"
+  },
+  {
+    "id": "network-53",
+    "maze": 53,
+    "label": "History",
+    "upstream": "History",
+    "categories": [
+      "Documentaries"
+    ],
+    "accent": "#705332",
+    "url": "https://www.tvmaze.com/networks/53/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987398.jpg"
+  },
+  {
+    "id": "network-42",
+    "maze": 42,
+    "label": "National Geographic",
+    "upstream": "National Geographic",
+    "categories": [
+      "Documentaries"
+    ],
+    "accent": "#69582e",
+    "url": "https://www.tvmaze.com/networks/42/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/394/987319.jpg"
+  },
+  {
+    "id": "network-39",
+    "maze": 39,
+    "label": "ESPN",
+    "upstream": "ESPN",
+    "categories": [
+      "Documentaries"
+    ],
+    "accent": "#7e2731",
+    "url": "https://www.tvmaze.com/networks/39/network",
+    "logo": "https://static.tvmaze.com/uploads/images/large_landscape/396/990839.jpg"
+  }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.niteowltv.player.GuideAndLimitsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T14:48:54" hostname="53c8dc468ce9" time="2.009">
+  <properties/>
+  <testcase name="oldXtreamDefaultUsesProviderAndExplicitCapsSurvive" classname="com.niteowltv.player.GuideAndLimitsTest" time="1.763"/>
+  <testcase name="shortEpgUsesStreamIdAndProviderUnixTimes" classname="com.niteowltv.player.GuideAndLimitsTest" time="0.088"/>
+  <testcase name="providerM3uCanDiscoverXmltvWithoutHeader" classname="com.niteowltv.player.GuideAndLimitsTest" time="0.043"/>
+  <testcase name="ambiguousNamesDoNotAssignTheWrongRegionalListing" classname="com.niteowltv.player.GuideAndLimitsTest" time="0.057"/>
+  <testcase name="lasVegasObservesBothPacificOffsets" classname="com.niteowltv.player.GuideAndLimitsTest" time="0.028"/>
+  <testcase name="westFeedMatchesWithoutIdAndListingsHonorOffset" classname="com.niteowltv.player.GuideAndLimitsTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

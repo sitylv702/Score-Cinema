@@ -1,0 +1,156 @@
+NITEOWL TV M08.4.5
+Selected JUnit, Chromium and Android library verification output
+Host runs with local fixtures. No physical remote or provider tested.
+Android API 35 with API 28 compatibility coverage in EventPriority348Test.
+Timing samples in microseconds are from the build host.
+The first mobile regression exposed Back being missed when the pregame dialog reopened.
+After adding explicit dialog handling, both regression suites reran, including the two partial-selector tests from each checks suite.
+OkHttp reported unclosed responses against loopback HLS fixtures. Player lease assertions passed. Provider behavior remains unverified.
+Counts include 75 distinct player checks for each variant plus the TV WebView test.
+
+Retained Home private suspend fun options
+Retained Home fun feeds
+Retained Home private fun resolve
+Home remote and Game Day highlight call EventTuner.switchRows, GameSwitch.start, GameSwitch.applyRoute and PlayerActivity.tune.
+No short listing request, wait, secondary ranking pass or delay in either switch resolver.
+Both switch requests use GameSwitch.pendingFailure, findFallback, rollback and frame.
+
+Variant tv, suite checks
+SPORTS simulated labels=56 stale_cancelled=112 switches=56 recoveries=56 exhausted=56 [NFL, NBA, MLB, NHL, NCAA Football, NCAA Men, NCAA Women, Premier League, MLS, Champions League, UFC, WNBA, UFL, CFL, EuroLeague, FIBA World Cup, NCAA Baseball, World Baseball Classic, NCAA Hockey, Europa League, La Liga, Bundesliga, Serie A, Ligue 1, Liga MX, FIFA World Cup, International Friendlies, NWSL, F1, NASCAR Cup, IndyCar, ATP, WTA, PGA Tour, LPGA, NCAA Softball, NCAA Volleyball, NCAA Lacrosse, Six Nations, IPL, NCAA Women’s Hockey, Boxing, MMA, WWE, AEW, PFL, RIZIN, Bellator, BKFC, GLORY, ONE Championship, MotoGP, Wrestling, Swimming, Cycling, Track and Field]
+SPORTS NFL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS NBA channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NBA League Pass/Basketball East
+SPORTS NHL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=Sports/Arena 8K
+SPORTS NCAA Football channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAAF PPV/College East
+SPORTS NCAA Men channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAA PPV/College East
+SPORTS MLB channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS host_us tv HomeCold n=6 median=31169 p95=139027 max=139027 samples=139027,26660,32169,68206,30170,24640
+SPORTS host_us tv HomeWarm n=18 median=881 p95=3631 max=3631 samples=899,1338,1396,862,1757,628,488,380,410,585,260,251,2881,1136,500,3631,1989,3434
+SPORTS host_us tv DayCold n=6 median=30408 p95=82511 max=82511 samples=25380,40771,31193,82511,26986,29624
+SPORTS host_us tv DayWarm n=18 median=1431 p95=3891 max=3891 samples=952,1596,1965,1157,1506,1056,1559,1146,2087,934,3891,2044,1547,979,1356,2707,747,564
+SPORTS host_us tv SelectorFirst n=6 median=10664 p95=110607 max=110607 samples=110607,12837,10464,5805,5408,10864
+SPORTS host_us tv SelectorExact n=6 median=41915 p95=131447 max=131447 samples=131447,55323,39566,44263,37958,32333
+SPORTS host_us tv SelectorFull n=6 median=354875 p95=484644 max=484644 samples=379595,484644,404963,330154,299407,244667
+SPORTS host_us tv SelectorCached n=24 median=108 p95=2613 max=2668 samples=1931,2285,2668,717,1032,206,131,89,2613,426,137,114,103,88,89,88,100,87,86,86,203,87,87,85
+SPORTS host_us tv DpadDownUpPair n=23 median=2213 p95=6663 max=6679 samples=2512,5016,2037,3306,2610,1704,1922,2213,3769,2000,2065,1722,1383,1298,1286,1639,2529,3772,3092,1439,6679,4818,6663
+SPORTS fallback resolved before pending higher-priority short guide
+SPORTS empty/partial guide, manual eligibility, replacement guide and withdrawn channels passed
+SWITCH tv day=true Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+SWITCH tv day=false Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+PARTIAL tv no cache, early options, Back cancels discovery, late publication ignored
+PARTIAL tv immediate cache, incremental search, retained focus across pages, manual tune during discovery
+BOUNDS tv passive 1920x1080 left=34 bottom=41 panel=806x194
+BOUNDS tv dismiss 1920x1080 left=34 bottom=41 panel=806x194
+BOUNDS tv watch 1920x1080 left=34 bottom=41 panel=806x194
+SWEEP tv API35 codes=319 named=319 range=0..318 passiveFallthrough=318 focusedNonConfirm=316 heldOrOrphanActions=0 explicitWatch=3 explicitDismiss=3
+DIRECTOR tv normal game, overlap, duplicate, device mismatch, cancel, window, replacement, Back, Dismiss, paused, pair, expiry passed
+PAIR tv WATCH original item, player, focus, volume, resize and one lease intact
+PAIR tv LIMIT original item, player, focus, volume, resize and one lease intact
+PAIR tv PAUSED original item, player, focus, volume, resize and one lease intact
+PAIR tv DISMISS original item, player, focus, volume, resize and one lease intact
+PAIRFULL tv BACK_SECOND first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+PAIRFULL tv SECOND_FAILED first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+PAIRFULL tv BACK_FIRST first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+HOME origin restored cinema:movie|id0 at 1234567 ms
+HOME origin restored cinema:series|id8 at 1234575 ms
+OK (19 tests)
+
+Variant tv, suite regress
+EARLY tv BACK launch six days ahead, no EPG, no automatic tune
+EARLY tv CLOSE launch six days ahead, no EPG, no automatic tune
+EARLY tv PICK launch six days ahead, no EPG, no automatic tune
+PARTIAL tv no cache, early options, Back cancels discovery, late publication ignored
+PARTIAL tv immediate cache, incremental search, retained focus across pages, manual tune during discovery
+REMOTE tv day=true switches=[away.m3u8, start.m3u8, home.m3u8, start.m3u8, late.m3u8, home.m3u8] one session, injected 503 rollback and first frame
+REMOTE tv day=false switches=[away.m3u8, start.m3u8, home.m3u8] one session, injected 503 rollback and first frame
+MATRIX TOTAL 56
+SELECTOR tv no EPG, unverified options, search across pages, explicit tune, verification and Back passed
+HOLD pregame pick, delayed start, live, halftime, overtime, final grace, zero playback interruptions
+OK (58 tests)
+
+Variant mobile, suite checks
+SPORTS simulated labels=56 stale_cancelled=112 switches=56 recoveries=56 exhausted=56 [NFL, NBA, MLB, NHL, NCAA Football, NCAA Men, NCAA Women, Premier League, MLS, Champions League, UFC, WNBA, UFL, CFL, EuroLeague, FIBA World Cup, NCAA Baseball, World Baseball Classic, NCAA Hockey, Europa League, La Liga, Bundesliga, Serie A, Ligue 1, Liga MX, FIFA World Cup, International Friendlies, NWSL, F1, NASCAR Cup, IndyCar, ATP, WTA, PGA Tour, LPGA, NCAA Softball, NCAA Volleyball, NCAA Lacrosse, Six Nations, IPL, NCAA Women’s Hockey, Boxing, MMA, WWE, AEW, PFL, RIZIN, Bellator, BKFC, GLORY, ONE Championship, MotoGP, Wrestling, Swimming, Cycling, Track and Field]
+SPORTS NFL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS NBA channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NBA League Pass/Basketball East
+SPORTS NHL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=Sports/Arena 8K
+SPORTS NCAA Football channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAAF PPV/College East
+SPORTS NCAA Men channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAA PPV/College East
+SPORTS MLB channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS host_us mobile HomeCold n=6 median=42014 p95=87951 max=87951 samples=65395,39380,44647,87951,30730,30175
+SPORTS host_us mobile HomeWarm n=18 median=736 p95=4600 max=4600 samples=560,2699,4600,757,325,521,875,3327,484,1438,573,345,1221,862,715,593,1025,392
+SPORTS host_us mobile DayCold n=6 median=46389 p95=97059 max=97059 samples=37174,30429,53417,97059,55703,39360
+SPORTS host_us mobile DayWarm n=18 median=2633 p95=7396 max=7396 samples=1582,1043,1382,2755,799,3091,2511,3473,4353,7396,4466,3945,3495,2054,2976,1723,813,661
+SPORTS host_us mobile SelectorFirst n=6 median=14162 p95=31291 max=31291 samples=15622,23268,12703,31291,8068,10361
+SPORTS host_us mobile SelectorExact n=6 median=57216 p95=142149 max=142149 samples=61223,67243,53208,142149,40908,44634
+SPORTS host_us mobile SelectorFull n=6 median=446257 p95=676242 max=676242 samples=426026,466488,676242,583399,367709,332628
+SPORTS host_us mobile SelectorCached n=24 median=152 p95=2304 max=3030 samples=1567,2304,486,1024,115,96,90,112,302,160,175,124,258,104,90,89,154,139,595,3030,196,147,143,151
+SPORTS host_us mobile DpadDownUpPair n=23 median=3466 p95=5858 max=8089 samples=2949,5356,1812,4057,1949,2539,1602,1399,8089,3006,3741,5858,3905,3466,5084,5237,3492,2236,1933,5743,3012,1767,3947
+SPORTS fallback resolved before pending higher-priority short guide
+SPORTS empty/partial guide, manual eligibility, replacement guide and withdrawn channels passed
+SWITCH mobile day=true Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+SWITCH mobile day=false Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+PARTIAL mobile no cache, early options, Back cancels discovery, late publication ignored
+PARTIAL mobile immediate cache, incremental search, retained focus across pages, manual tune during discovery
+BOUNDS mobile passive 824x1784 left=24 bottom=67 panel=774x274
+BOUNDS mobile dismiss 824x1784 left=24 bottom=67 panel=774x274
+BOUNDS mobile watch 824x1784 left=24 bottom=67 panel=774x274
+SWEEP mobile API35 codes=319 named=319 range=0..318 passiveFallthrough=318 focusedNonConfirm=316 heldOrOrphanActions=0 explicitWatch=3 explicitDismiss=3
+DIRECTOR mobile normal game, overlap, duplicate, device mismatch, cancel, window, replacement, Back, Dismiss, paused, pair, expiry passed
+PAIR mobile WATCH original item, player, focus, volume, resize and one lease intact
+PAIR mobile LIMIT original item, player, focus, volume, resize and one lease intact
+PAIR mobile PAUSED original item, player, focus, volume, resize and one lease intact
+PAIR mobile DISMISS original item, player, focus, volume, resize and one lease intact
+PAIRFULL mobile BACK_SECOND first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+PAIRFULL mobile SECOND_FAILED first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+PAIRFULL mobile BACK_FIRST first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+HOME origin restored cinema:movie|id0 at 1234567 ms
+HOME origin restored cinema:series|id8 at 1234575 ms
+OK (19 tests)
+
+Variant mobile, suite regress
+EARLY mobile BACK launch six days ahead, no EPG, no automatic tune
+EARLY mobile CLOSE launch six days ahead, no EPG, no automatic tune
+EARLY mobile PICK launch six days ahead, no EPG, no automatic tune
+PARTIAL mobile no cache, early options, Back cancels discovery, late publication ignored
+PARTIAL mobile immediate cache, incremental search, retained focus across pages, manual tune during discovery
+REMOTE mobile day=true switches=[away.m3u8, start.m3u8, home.m3u8, start.m3u8, late.m3u8, home.m3u8] one session, injected 503 rollback and first frame
+REMOTE mobile day=false switches=[away.m3u8, start.m3u8, home.m3u8] one session, injected 503 rollback and first frame
+MATRIX TOTAL 56
+SELECTOR mobile no EPG, unverified options, search across pages, explicit tune, verification and Back passed
+HOLD pregame pick, delayed start, live, halftime, overtime, final grace, zero playback interruptions
+OK (58 tests)
+
+RESUME Android TV WebView owns focus, matched OK, arrows, Back, regain, stale release and held key passed
+OK (1 test)
+RESUME 131.0.6778.0 48 actions passed
+tv 301 class files matched AAR
+mobile 301 class files matched AAR
+tv New player classes 1507 Room classes verified byte-for-byte 6 unchanged 1206 other changes 0
+mobile New player classes 1507 Room classes verified byte-for-byte 6 unchanged 1206 other changes 0
+
+Installed code references in the signed tv APK
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer switchRows EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+
+Installed code references in the signed mobile APK
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer switchRows EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6

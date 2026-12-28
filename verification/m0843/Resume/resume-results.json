@@ -1,0 +1,191 @@
+{
+  "chromium": "131.0.6778.0",
+  "passed": 20,
+  "selections": 60,
+  "source": "verification/m0843/Resume/CheckResume.cjs",
+  "scope": "Production TV and phone browser assets, with synthetic local metadata, profile, progress and source bridge replies. No Android activity or media engine was run here.",
+  "execution": "19 cases completed in expanded.txt. The headless renderer crashed before selection in the last case. The remaining TV library episode case passed in a fresh process, recorded in results.txt.",
+  "assertions": "Each case exercised Back, Return and Start from beginning. Starts are milliseconds in the order Return, Start. Four Trakt cases assert a separate 32.625 percent resume field with zero millisecond offsets, and no such field on restart. Tests also check modal focus, gold decoration, backdrop and programmatic focus retention, Back to card or host exit, source routing, profile and progress safety.",
+  "captures": [
+    {
+      "tag": "mobile-trakt-movie",
+      "outcome": "passed",
+      "starts": [
+        0,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-trakt-series",
+      "outcome": "passed",
+      "starts": [
+        0,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-myList-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-myList-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-native-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-native-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-rail-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-rail-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-library-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "mobile-library-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-trakt-movie",
+      "outcome": "passed",
+      "starts": [
+        0,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-trakt-series",
+      "outcome": "passed",
+      "starts": [
+        0,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-myList-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-myList-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-native-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-native-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-rail-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-rail-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-library-movie",
+      "outcome": "passed",
+      "starts": [
+        3723456,
+        0
+      ],
+      "evidence": "expanded.txt"
+    },
+    {
+      "tag": "tv-library-series",
+      "outcome": "passed",
+      "starts": [
+        765432,
+        0
+      ],
+      "evidence": "results.txt"
+    }
+  ]
+}

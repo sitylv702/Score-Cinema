@@ -1,0 +1,52 @@
+Score Cinema 1.0   /   Release checks
+Both signed APKs compared to the corresponding signed M08.4.5 release.
+Manifest references, resource comparisons and calls in the final DEX files
+
+ScoreCinema-Shield-1.0.apk classes4.dex LocalHomeImage.accept() ['invalidate', 'isAttachedToWindow', 'isLaidOut', 'isLayoutRequested', 'postDelayed', 'removeCallbacks', 'requestLayout']
+manifest platinum_owl 0x7f0b0001 3
+manifest platinum_round 0x7f0b0002 2
+manifest platinum_tv 0x7f06009f 2
+unchanged assets 82 native libraries 4
+661 resource IDs preserved, 418 resource configurations, 43 updated files across 23 resource names
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer switchRows EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+Shield package: name='com.niteowltv.player' versionCode='463' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16' 15241 classes, payload, identity, signature, all artwork and scoped asset edits verified. 9c1c7f2e58d47fa67f38029e317c2c234c40203049a4b263e439c0b2bcd73837
+Shield signed manifests 462 -> 463, three launcher resources replaced, in-app gate accepted upgrade and rejected older/equal versions
+
+ScoreCinema-Phone-1.0.apk classes4.dex LocalHomeImage.accept() ['invalidate', 'isAttachedToWindow', 'isLaidOut', 'isLayoutRequested', 'postDelayed', 'removeCallbacks', 'requestLayout']
+manifest platinum_owl 0x7f0d0001 3
+manifest platinum_round 0x7f0d0002 2
+manifest platinum_tv 0x7f070225 2
+unchanged assets 80 native libraries 4
+2563 resource IDs preserved, 1608 resource configurations, 43 updated files across 23 resource names
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer switchRows EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+Phone package: name='com.niteowltv.player' versionCode='463' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16' 19009 classes, payload, identity, signature, all artwork and scoped asset edits verified. 9c1c7f2e58d47fa67f38029e317c2c234c40203049a4b263e439c0b2bcd73837
+Phone signed manifests 462 -> 463, three launcher resources replaced, in-app gate accepted upgrade and rejected older/equal versions
+
+Shield 23 launcher variants verified (19 raster files, 4 adaptive XMLs), 3 aliases.
+Phone 23 launcher variants verified (19 raster files, 4 adaptive XMLs), 3 aliases.
+
+d0ad4d983da7edd4d91d3a48052f359105c7b170129f53e7c2f42dbb5e9a4e67 38281087 ScoreCinema-Shield-1.0.apk
+741e3643678d331348895d071c5eb68fffd6038d54d5111b0a2a3815b9d9d809 41190265 ScoreCinema-Phone-1.0.apk
+011ddf3b4e385841ad36d29fd0f0d38acbdbb7b921c691b17680e02b4369e4ec 79472894 ScoreCinema-1.0-Both.zip

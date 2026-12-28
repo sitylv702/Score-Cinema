@@ -1,0 +1,505 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Combat Calendar - ECPv6.18.6//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Combat Calendar
+X-ORIGINAL-URL:https://www.combatcalendar.com
+X-WR-CALDESC:Events for Combat Calendar
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-Robots-Tag:noindex
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:America/Indiana/Indianapolis
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20250309T070000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20251102T060000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20260308T070000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20261101T060000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20270314T070000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20271107T060000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:20280312T070000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:20281105T060000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261218T063000
+DTEND;TZID=America/Indiana/Indianapolis:20261218T063000
+DTSTAMP:20261127T044241Z
+CREATED:20261120T064015Z
+LAST-MODIFIED:20261127T044241Z
+UID:10005370-1797575400-1797575400@www.combatcalendar.com
+SUMMARY:ONE Friday Fights 183
+DESCRIPTION:ONE Friday Fights 183 will take place on Friday\, December 18\, 2026. You can catch all the live Muay Thai\, MMA\, and Kickboxing action exclusively on YouTube and Live.ONEFC! A global stage brings together elite martial artists across multiple disciplines for a world-class event.ONE Championship was founded on July 14\, 2011 by Chatri Sityodtong and Victor Cui\, and it launched with a mission to build a major Asian martial arts promotion. Although it started with a strong MMA identity\, it now spans MMA\, kickboxing\, Muay Thai\, and submission grappling\, which makes it one of the most multi-discipline brands in the sport. ONE’s regional emphasis has always been Asia\, and that is not just geography; it is central to the company’s philosophy\, talent mix\, and marketing. The promotion’s broader pitch is martial arts as a category rather than MMA alone.
+URL:https://www.combatcalendar.com/event/one-friday-fights-183/
+LOCATION:Lumpinee Boxing Stadium\, Bangkok\, Thailand
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/ONE-Friday-Fights-Thumbnail.webp
+GEO:13.86701894;100.6087762
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261218T200000
+DTEND;TZID=America/Indiana/Indianapolis:20261218T200000
+DTSTAMP:20261125T193511Z
+CREATED:20261120T064012Z
+LAST-MODIFIED:20261125T193511Z
+UID:10005368-1797624000-1797624000@www.combatcalendar.com
+SUMMARY:Misfits Boxing - Demoor vs Arlovski
+DESCRIPTION:Demoor vs Arlovski will take place on Friday\, December 18\, 2026. You can catch all the live Boxing action exclusively on DAZN! Expect high-energy crossover matchups blending entertainment and competitive boxing.Misfits Boxing was founded in 2022 by KSI\, Mams Taylor\, and Kalle and Nisse Sauerland. It was built for crossover boxing\, meaning influencer fights\, creator-driven events\, and nontraditional matchmaking that sits outside the old-school boxing model. That makes it niche in one way and massive in another: it is not trying to preserve boxing tradition\, it is trying to capture modern attention economics. Over time\, Misfits has expanded its structure and professional ambitions\, but the brand still lives on crossover culture first.
+URL:https://www.combatcalendar.com/event/misfits-boxing-demoor-vs-arlovski/
+LOCATION:Nashville Municipal Auditorium\, Nashville\, Tennessee\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Misfits-Boxing-Thumbnail.webp
+GEO:36.167255282473;-86.782707326556
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261218T203000
+DTEND;TZID=America/Indiana/Indianapolis:20261218T203000
+DTSTAMP:20261120T064016Z
+CREATED:20261120T064016Z
+LAST-MODIFIED:20261120T064016Z
+UID:10005371-1797625800-1797625800@www.combatcalendar.com
+SUMMARY:Unified MMA - Unified 70
+DESCRIPTION:Unified 70 will take place on Friday\, December 18\, 2026. You can catch all the live MMA action exclusively on Unified+! A respected Canadian promotion showcases a mix of veteran fighters and emerging prospects.Unified MMA was started by Sunny Sareen\, who began promoting professional MMA events in 2009. Under Sareen’s leadership\, the company has grown from an Alberta-based project into one of Canada’s better-known MMA promotions\, with events and talent development across the country. Unified’s strength is that it has kept its identity as a Canadian platform rather than trying to be a generic North American regional. It functions as a ladder system for Canadian fighters who need meaningful reps before they can break into bigger organizations.
+URL:https://www.combatcalendar.com/event/unified-mma-unified-70/
+LOCATION:River Cree Resort & Casino\, Edmonton\, Alberta\, Canada
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Unified-MMA-Thumbnail.webp
+GEO:53.51037491;-113.6971708
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261218T210000
+DTEND;TZID=America/Indiana/Indianapolis:20261218T210000
+DTSTAMP:20261203T074623Z
+CREATED:20261120T063817Z
+LAST-MODIFIED:20261203T074623Z
+UID:10005367-1797627600-1797627600@www.combatcalendar.com
+SUMMARY:LFA 248
+DESCRIPTION:LFA 248 will take place on Friday\, December 18\, 2026. You can catch all the live MMA action exclusively on VICE TV\, YouTube\, and Spectation Sports! A premier feeder league for top organizations\, this card showcases athletes pushing toward the next level.Legacy Fighting Alliance was founded in 2016 through the merger of Legacy Fighting Championship and Resurrection Fighting Alliance\, with Ed Soares as the key figure most closely associated with the new brand. LFA has become one of the most important developmental MMA promotions in the United States\, and that is really its defining function. It does not sell itself as a rival to the top majors; it sells itself as a pipeline where the next wave gets sorted\, tested\, and signed upward. The company’s strength is consistency\, matchmaking\, and its clear role in the North American talent ladder.
+URL:https://www.combatcalendar.com/event/lfa-248/
+LOCATION:Palms Casino Resort\, Las Vegas\, Nevada\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/LFA-Thumbnail.webp
+GEO:36.11441864;-115.1948103
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261218T210000
+DTEND;TZID=America/Indiana/Indianapolis:20261218T210000
+DTSTAMP:20261127T044240Z
+CREATED:20261120T064014Z
+LAST-MODIFIED:20261127T044240Z
+UID:10005369-1797627600-1797627600@www.combatcalendar.com
+SUMMARY:ONE Fight Night 50
+DESCRIPTION:ONE Fight Night 50 will take place on Friday\, December 18\, 2026. You can catch all the live MMA\, Muay Thai\, Kickboxing\, BJJ\, and Submission Grappling action exclusively on Amazon Prime! A global stage brings together elite martial artists across multiple disciplines for a world-class event.ONE Championship was founded on July 14\, 2011 by Chatri Sityodtong and Victor Cui\, and it launched with a mission to build a major Asian martial arts promotion. Although it started with a strong MMA identity\, it now spans MMA\, kickboxing\, Muay Thai\, and submission grappling\, which makes it one of the most multi-discipline brands in the sport. ONE’s regional emphasis has always been Asia\, and that is not just geography; it is central to the company’s philosophy\, talent mix\, and marketing. The promotion’s broader pitch is martial arts as a category rather than MMA alone.
+URL:https://www.combatcalendar.com/event/one-fight-night-50/
+LOCATION:Lumpinee Boxing Stadium\, Bangkok\, Thailand
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/ONE-Fight-Night-Thumbnail.webp
+GEO:13.86701894;100.6087762
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+DTSTAMP:20261127T044242Z
+CREATED:20261120T064018Z
+LAST-MODIFIED:20261127T044242Z
+UID:10005372-1797638400-1797724799@www.combatcalendar.com
+SUMMARY:Bare Knuckle Boxing - BKB 63: Foxwoods
+DESCRIPTION:BKB 63: Foxwoods will take place on Saturday\, December 19\, 2026. You can catch all the live Bare Knuckle Boxing action exclusively on VICE TV\, TikTok LIVE\, and Swerve Combat! Expect bare-knuckle action under the BKB banner\, not to be confused with BKFC.BKB Bare Knuckle Boxing is the current name of the promotion formerly known as BYB Extreme\, the Miami-based bare-knuckle company tied to Dada 5000 and the patented triangular “Trigon” fighting surface. After BYB acquired the UK-based BKB promotion in 2024\, the company rebranded as BKB Bare Knuckle Boxing in 2025\, combining its U.S. roots with BKB’s British bare-knuckle history.
+URL:https://www.combatcalendar.com/event/bare-knuckle-boxing-bkb-63-foxwoods/
+LOCATION:Foxwoods Resort Casino\, Mashantucket\, Connecticut\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Bare-Knuckle-Boxing-Thumbnail.webp
+GEO:41.47331969;-71.96000877
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+DTSTAMP:20261127T044245Z
+CREATED:20261120T064214Z
+LAST-MODIFIED:20261127T044245Z
+UID:10005374-1797638400-1797724799@www.combatcalendar.com
+SUMMARY:XTB KSW 124
+DESCRIPTION:XTB KSW 124 will take place on Saturday\, December 19\, 2026. You can catch all the live MMA action exclusively on KSW TV and YouTube! Expect a major European MMA event featuring top-tier talent and high-level production.KSW\, or Konfrontacja Sztuk Walki\, is one of Europe’s largest and most established MMA promotions\, based in Poland. The company is known for its arena-scale events\, strong domestic fanbase\, and high production value. KSW blends regional stars with international fighters\, creating a product that feels both locally rooted and globally competitive.
+URL:https://www.combatcalendar.com/event/xtb-ksw-124/
+LOCATION:PreZero Arena Gliwice\, Gliwice\, Silesian Voivodeship\, Poland
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/KSW-Thumbnail.webp
+GEO:50.285218029285;18.686072277911
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T050000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T050000
+DTSTAMP:20261210T180616Z
+CREATED:20261210T180616Z
+LAST-MODIFIED:20261210T180616Z
+UID:10005499-1797656400-1797656400@www.combatcalendar.com
+SUMMARY:Z-Fight Night - ZFN 5
+DESCRIPTION:ZFN 5 will take place on Saturday\, December 19\, 2026. You can catch all the live MMA action exclusively on UFC Fight Pass! A developing promotion presents a competitive card featuring hungry fighters looking to make an impact.Z-Fight Night\, usually shortened to ZFN\, is a South Korean MMA promotion created by Jung Chan-sung\, better known as “The Korean Zombie.” Public reporting says it held its first event in Seoul in June 2024\, and its own materials identify ZFN as the organization name. ZFN is important because it reflects a renewed effort to build a stronger Korean domestic MMA stage with a recognizable founder at the center. The promotion’s niche is not style-based but regional: it is a Korean platform built to serve and elevate Korean MMA.
+URL:https://www.combatcalendar.com/event/z-fight-night-zfn-5/
+LOCATION:INSPIRE Arena\, Incheon\, Korea\, Republic Of
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Z-Fight-Night-Thumbnail.webp
+GEO:37.46669;126.3908
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T070000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T070000
+DTSTAMP:20261120T064416Z
+CREATED:20261120T064416Z
+LAST-MODIFIED:20261120T064416Z
+UID:10005378-1797663600-1797663600@www.combatcalendar.com
+SUMMARY:Rajadamnern World Series
+DESCRIPTION:Rajadamnern World Series will take place on Saturday\, December 19\, 2026. You can catch all the live Muay Thai action exclusively on DAZN! Traditional Muay Thai meets modern presentation in a showcase of elite striking talent.Rajadamnern World Series\, usually shortened to RWS\, is a Muay Thai series built around Bangkok’s historic Rajadamnern Stadium. Public stadium history shows Rajadamnern as a foundational institution of modern Muay Thai\, while more recent reporting ties RWS leadership to Global Sport Ventures and co-founder/CEO Thainchai Pisitwuttinan. RWS matters because it combines tradition with modern packaging\, using one of the sport’s most revered venues while presenting a contemporary series format. It is deeply Thai in identity\, but designed to be legible to a wider international audience.
+URL:https://www.combatcalendar.com/event/rajadamnern-world-series-5/
+LOCATION:Rajadamnern Stadium\, Bangkok\, Thailand
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Rajadamnern-World-Series-Thumbnail.webp
+GEO:13.7610349;100.5085397
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T110000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T110000
+DTSTAMP:20261202T035423Z
+CREATED:20261120T064217Z
+LAST-MODIFIED:20261202T035423Z
+UID:10005376-1797678000-1797678000@www.combatcalendar.com
+SUMMARY:PFL Lyon
+DESCRIPTION:PFL Lyon will take place on Saturday\, December 19\, 2026. You can catch all the live MMA action exclusively on ESPN Select! A new chapter of competition unfolds as fighters look to establish themselves in a rapidly evolving promotion.The Professional Fighters League was founded in 2017 following the acquisition and rebranding of World Series of Fighting. In its early years\, PFL built its identity around a regular season\, playoff\, and championship structure that set it apart from the traditional promoter model in MMA. More recently\, however\, the company has evolved beyond that original format\, shifting toward a broader event and tournament-based approach while continuing to position itself as a distinct alternative in the sport. PFL has also expanded its footprint through international leagues\, media partnerships\, and major acquisitions\, reflecting its ambition to grow as a global MMA organization rather than remain tied to one competitive structure.
+URL:https://www.combatcalendar.com/event/pfl-lyon/
+LOCATION:LDLC Arena\, Décines-Charpieu\, Lyon\, France
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/PFL-Europe-Thumbnail.webp
+GEO:45.76924832;4.979875255
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T140000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T140000
+DTSTAMP:20261202T035428Z
+CREATED:20261120T064218Z
+LAST-MODIFIED:20261202T035428Z
+UID:10005377-1797688800-1797688800@www.combatcalendar.com
+SUMMARY:Cacace vs Ball
+DESCRIPTION:Cacace vs Ball will take place on Saturday\, December 19\, 2026. You can catch all the live Boxing action exclusively on DAZN! The sport’s leading British organization delivers major fight nights featuring world champions\, heavyweight attractions\, and elite domestic talent.Queensberry Promotions is headed by founder Frank Warren\, whose career in professional boxing began in the 1980s and has produced more than four decades of championship promotion. Warren and Queensberry have shaped the careers of fighters such as Frank Bruno\, Naseem Hamed\, Joe Calzaghe\, Ricky Hatton\, Amir Khan\, Tyson Fury\, and Daniel Dubois while helping establish British boxing as a major international market. It is not just a promotion; it is one of the pillars on which the modern British boxing industry was built.
+URL:https://www.combatcalendar.com/event/cacace-vs-ball/
+LOCATION:The O2 Belfast\, Belfast\, Northern Ireland\, United Kingdom
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Queensberry-Promotions-Thumbnail.webp
+GEO:54.603630571085;-5.9142387288355
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T170000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T170000
+DTSTAMP:20261127T044255Z
+CREATED:20261120T064216Z
+LAST-MODIFIED:20261127T044255Z
+UID:10005375-1797699600-1797699600@www.combatcalendar.com
+SUMMARY:National Fighting Championship - NFC BJJ 19
+DESCRIPTION:NFC BJJ 19 will take place on Saturday\, December 19\, 2026. You can catch all the live BJJ and Submission Grappling action exclusively on NFCFighting.com! Expect a multi-discipline combat sports event with regional fighters competing across several rule sets.National Fighting Championship\, or NFC\, was established in 2002 by founder and president David Oblas and is based out of Atlanta\, Georgia. The company is not strictly an MMA promotion; it features other events like BJJ and Muay Thai\, making it more of a Southeastern combat sports platform than a single-discipline fight league.
+URL:https://www.combatcalendar.com/event/national-fighting-championship-nfc-bjj-19/
+LOCATION:District Atlanta\, Atlanta\, Georgia\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/NFC-BJJ-Thumbnail.webp
+GEO:33.812029771854;-84.378599071164
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T180000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T180000
+DTSTAMP:20261127T044244Z
+CREATED:20261120T064213Z
+LAST-MODIFIED:20261127T044244Z
+UID:10005373-1797703200-1797703200@www.combatcalendar.com
+SUMMARY:Cage Fury FC - CFFC 163
+DESCRIPTION:CFFC 163 will take place on Saturday\, December 19\, 2026. You can catch all the live MMA action exclusively on UFC Fight Pass and OnlyFans! A staple of the U.S. regional scene\, this event features fighters aiming to break through to the next level.Cage Fury Fighting Championships\, or CFFC\, was founded in 2006 by Felix and Amy Martinez. After an early shutdown\, the promotion was purchased and rebuilt by Robert Haydak Jr.\, who has been central to its modern identity and growth. CFFC is now one of the most established regional MMA promotions in the northeastern United States\, with a reputation for functioning as a pipeline for higher-level promotions. Its history is a real reboot story: founded\, disrupted\, then reshaped into a much stronger regional brand.
+URL:https://www.combatcalendar.com/event/cage-fury-fc-cffc-163/
+LOCATION:Hard Rock Hotel & Casino Atlantic City\, Atlantic City\, New Jersey\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/CFFC-Thumbnail.webp
+GEO:39.36007928;-74.42030157
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T200000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T200000
+DTSTAMP:20261120T064417Z
+CREATED:20261120T064417Z
+LAST-MODIFIED:20261120T064417Z
+UID:10005379-1797710400-1797710400@www.combatcalendar.com
+SUMMARY:Real American Freestyle - RAF 16
+DESCRIPTION:RAF 16 will take place on Saturday\, December 19\, 2026. You can catch all the live Wrestling action exclusively on Fox Nation! A fresh take on combat sports brings an innovative format and competitive matchups to the forefront.Real American Freestyle was founded in 2025 by Chad Bronstein\, Terri Francis\, and Hulk Hogan. Unlike most promotions on your list\, this one is not MMA\, striking\, or jiu-jitsu based; it is a professional freestyle wrestling promotion built around paying wrestlers in a sport that historically offered limited professional earning pathways. Its concept is to package freestyle wrestling with stronger media framing\, athlete storytelling\, and commercial structure. That makes RAF one of the more unusual and genuinely niche entries on the list.
+URL:https://www.combatcalendar.com/event/real-american-freestyle-raf-16/
+LOCATION:Nassau Veterans Memorial Coliseum\, Uniondale\, New York\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Real-American-Freestyle-Thumbnail.webp
+GEO:40.723257443749;-73.590658167967
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T200000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T200000
+DTSTAMP:20261202T035429Z
+CREATED:20261120T064418Z
+LAST-MODIFIED:20261202T035429Z
+UID:10005380-1797710400-1797710400@www.combatcalendar.com
+SUMMARY:Haney vs Paro
+DESCRIPTION:Haney vs Paro will take place on Saturday\, December 19\, 2026. You can catch all the live Boxing action exclusively on DAZN! The sport’s historic American powerhouse delivers major championship boxing featuring elite fighters and highly developed prospects.Top Rank was founded by Bob Arum in 1973 after his entry into boxing through Muhammad Ali\, beginning a promotional career that would span more than half a century. The company has been involved with generations of defining stars and landmark events\, from Ali-era boxing through the careers of Marvin Hagler\, Oscar De La Hoya\, Floyd Mayweather\, Manny Pacquiao\, and numerous later champions. It is not just a promotion; it is one of the foundational institutions in the business history of modern boxing.
+URL:https://www.combatcalendar.com/event/haney-vs-paro/
+LOCATION:Chase Center\, San Francisco\, California\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Top-Rank-Boxing-Thumbnail.webp
+GEO:37.767992828644;-122.38786647468
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261219T223000
+DTEND;TZID=America/Indiana/Indianapolis:20261219T223000
+DTSTAMP:20261127T044300Z
+CREATED:20261120T064420Z
+LAST-MODIFIED:20261127T044300Z
+UID:10005381-1797719400-1797719400@www.combatcalendar.com
+SUMMARY:K-1 Krush 195
+DESCRIPTION:K-1 Krush 195 will take place on Sunday\, December 20\, 2026. You can catch all the live Kickboxing action exclusively on ABEMA! Expect high-level kickboxing featuring fast-paced striking and technical precision.K-1 is one of the most iconic names in combat sports\, originally founded in Japan in 1993. The promotion helped define modern kickboxing by blending multiple striking disciplines into a unified ruleset and showcasing elite heavyweight and lighter-weight fighters. Its identity is built on speed\, power\, and tournament-style competition\, making it a cornerstone of global striking sports.
+URL:https://www.combatcalendar.com/event/k-1-krush-195/
+LOCATION:Glion Arena Kobe\, Kobe\, Hyogo\, Japan
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/K-1-Krush-Thumbnail.webp
+GEO:34.68182813;135.1960539
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+DTSTAMP:20261202T035430Z
+CREATED:20261202T035430Z
+LAST-MODIFIED:20261202T035430Z
+UID:10005473-1797724800-1797811199@www.combatcalendar.com
+SUMMARY:Absolute Championship BJJ - ACBJJ 24
+DESCRIPTION:ACBJJ 24 will take place on Sunday\, December 20\, 2026. You can catch all the live Submission Grappling and BJJ action exclusively on YouTube! Expect a technical grappling showcase featuring athletes competing at a high level of Brazilian jiu-jitsu.Absolute Championship Brazilian Jiu-Jitsu\, also known as ACBJJ\, is a promotion originally rooted in Russia. ACBJJ has built its identity around professionalizing submission grappling with structured rulesets\, tournament formats\, and international talent. Its events emphasize positional control\, submission hunting\, and competitive pacing\, positioning it as a serious platform within the global grappling scene rather than a casual superfight organizer.
+URL:https://www.combatcalendar.com/event/absolute-championship-bjj-acbjj-24/
+LOCATION:Hamdan Sports Complex\, Dubai\, United Arab Emirates
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/ACBJJ-Thumbnail.webp
+GEO:25.051076019064;55.318048231393
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261220T030000
+DTEND;TZID=America/Indiana/Indianapolis:20261220T030000
+DTSTAMP:20261202T041458Z
+CREATED:20261120T064421Z
+LAST-MODIFIED:20261202T041458Z
+UID:10005382-1797735600-1797735600@www.combatcalendar.com
+SUMMARY:K-1 Krush 196
+DESCRIPTION:K-1 Krush 196 will take place on Sunday\, December 20\, 2026. You can catch all the live Kickboxing action exclusively on ABEMA! Expect high-level kickboxing featuring fast-paced striking and technical precision.K-1 is one of the most iconic names in combat sports\, originally founded in Japan in 1993. The promotion helped define modern kickboxing by blending multiple striking disciplines into a unified ruleset and showcasing elite heavyweight and lighter-weight fighters. Its identity is built on speed\, power\, and tournament-style competition\, making it a cornerstone of global striking sports.
+URL:https://www.combatcalendar.com/event/k-1-krush-196/
+LOCATION:Glion Arena Kobe\, Kobe\, Hyogo\, Japan
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/K-1-Krush-Thumbnail.webp
+GEO:34.68182813;135.1960539
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261220T140000
+DTEND;TZID=America/Indiana/Indianapolis:20261220T140000
+DTSTAMP:20261127T034817Z
+CREATED:20261125T191720Z
+LAST-MODIFIED:20261127T034817Z
+UID:10005463-1797775200-1797775200@www.combatcalendar.com
+SUMMARY:Miller vs Yoka
+DESCRIPTION:Miller vs Yoka will take place on Sunday\, December 20\, 2026. You can catch all the live Boxing action exclusively on DAZN! The sport’s premier international organization delivers world-class fight cards featuring champions\, leading contenders\, and elite prospects.Matchroom Sport was founded by Barry Hearn in 1982\, and its boxing operation became a major British force before Eddie Hearn assumed day-to-day leadership and drove an aggressive global expansion. Matchroom has promoted defining careers and events across the United Kingdom\, the United States\, Europe\, the Middle East\, and other major markets\, while building one of boxing’s deepest and most consistently published event schedules. It is not just a promotion; it is one of the central operating institutions in modern international boxing.
+URL:https://www.combatcalendar.com/event/miller-vs-yoka/
+LOCATION:Grand Arena\, Accra\, Ghana
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Matchroom-Boxing-Thumbnail.webp
+GEO:5.5550197198515;-0.1939337687088
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261224T090000
+DTEND;TZID=America/Indiana/Indianapolis:20261224T090000
+DTSTAMP:20261120T064504Z
+CREATED:20261120T064504Z
+LAST-MODIFIED:20261120T064504Z
+UID:10005383-1798102800-1798102800@www.combatcalendar.com
+SUMMARY:Most Valuable Promotions - Paul vs Doumbe
+DESCRIPTION:Paul vs Doumbe will take place on Thursday\, December 24\, 2026. You can catch all the live Boxing action exclusively on TBD! Expect a high-profile combat sports event blending star power with competitive matchmaking.Most Valuable Promotions was co-founded by Jake Paul and has quickly established itself as a modern promotional company focused on athlete branding and large-scale events. While initially centered on boxing\, the promotion has expanded into MMA\, positioning itself as a crossover platform that merges entertainment\, social media reach\, and competitive fights.
+URL:https://www.combatcalendar.com/event/most-valuable-promotions-paul-vs-doumbe/
+LOCATION:Coca-Cola Arena\, Dubai\, United Arab Emirates
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/MVP-Boxing-Thumbnail.webp
+GEO:25.20429076;55.26539293
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261226T070000
+DTEND;TZID=America/Indiana/Indianapolis:20261226T070000
+DTSTAMP:20261120T064505Z
+CREATED:20261120T064505Z
+LAST-MODIFIED:20261120T064505Z
+UID:10005384-1798268400-1798268400@www.combatcalendar.com
+SUMMARY:Rajadamnern World Series - Rajadamnern 81 Anniversary
+DESCRIPTION:Rajadamnern 81 Anniversary will take place on Saturday\, December 26\, 2026. You can catch all the live Muay Thai action exclusively on DAZN! Traditional Muay Thai meets modern presentation in a showcase of elite striking talent.Rajadamnern World Series\, usually shortened to RWS\, is a Muay Thai series built around Bangkok’s historic Rajadamnern Stadium. Public stadium history shows Rajadamnern as a foundational institution of modern Muay Thai\, while more recent reporting ties RWS leadership to Global Sport Ventures and co-founder/CEO Thainchai Pisitwuttinan. RWS matters because it combines tradition with modern packaging\, using one of the sport’s most revered venues while presenting a contemporary series format. It is deeply Thai in identity\, but designed to be legible to a wider international audience.
+URL:https://www.combatcalendar.com/event/rajadamnern-world-series-rajadamnern-81-anniversary/
+LOCATION:Rajadamnern Stadium\, Bangkok\, Thailand
+GEO:13.7610349;100.5085397
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261229T000000
+DTEND;TZID=America/Indiana/Indianapolis:20261229T000000
+DTSTAMP:20261202T035431Z
+CREATED:20261120T064506Z
+LAST-MODIFIED:20261202T035431Z
+UID:10005385-1798502400-1798502400@www.combatcalendar.com
+SUMMARY:K-1 World Max 2026
+DESCRIPTION:K-1 World Max 2026 will take place on Tuesday\, December 29\, 2026. You can catch all the live Kickboxing action exclusively on ABEMA! Expect explosive\, fast-paced striking from lighter-weight fighters competing at an elite level.The K-1 World MAX tournament focuses on middleweight and welterweight fighters\, emphasizing speed\, technique\, and high-output striking. Unlike the heavier divisions\, World MAX showcases volume and movement\, creating a distinct identity within K-1’s structure. It has historically been a proving ground for some of the most skilled strikers in the sport.
+URL:https://www.combatcalendar.com/event/k-1-world-max-2026/
+LOCATION:Yokohama Buntai\, Yokohama\, Kanagawa Prefecture\, Japan
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/K-1-World-Max-Thumbnail.webp
+GEO:35.441188674671;139.6363467195
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261229T120000
+DTEND;TZID=America/Indiana/Indianapolis:20261229T120000
+DTSTAMP:20261120T064507Z
+CREATED:20261120T064507Z
+LAST-MODIFIED:20261120T064507Z
+UID:10005386-1798545600-1798545600@www.combatcalendar.com
+SUMMARY:Oktagon MMA - Oktagon 100: Prague
+DESCRIPTION:Oktagon 100: Prague will take place on Tuesday\, December 29\, 2026. You can catch all the live MMA action exclusively on Oktagon.TV! One of Europe’s fastest-growing promotions delivers a stacked card with high-level competition.Oktagon MMA was founded in 2016 by Pavol Neruda and Ondřej Novotný in the Czech-Slovak market. It grew out of the Oktagon Challenge reality-show concept and expanded into a full event promotion that has since become one of Europe’s strongest MMA brands outside the traditional UK-centered lane. Oktagon’s strength is that it built a real fan base in Central Europe first and then expanded outward instead of forcing global branding too early. It is still a regional-rooted company\, but one with clearly broader continental ambitions.
+URL:https://www.combatcalendar.com/event/oktagon-mma-oktagon-100-prague/
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Oktagon-MMA-Thumbnail.webp
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261229T190000
+DTEND;TZID=America/Indiana/Indianapolis:20261229T190000
+DTSTAMP:20261202T040243Z
+CREATED:20261202T040243Z
+LAST-MODIFIED:20261202T040243Z
+UID:10005475-1798570800-1798570800@www.combatcalendar.com
+SUMMARY:Cage Fury FC - CFFC BJJ 19
+DESCRIPTION:CFFC BJJ 19 will take place on Tuesday\, December 29\, 2026. You can catch all the live BJJ and Submission Grappling action exclusively on UFC Fight Pass and OnlyFans! A staple of the U.S. regional scene\, this event features fighters aiming to break through to the next level.Cage Fury Fighting Championships\, or CFFC\, was founded in 2006 by Felix and Amy Martinez. After an early shutdown\, the promotion was purchased and rebuilt by Robert Haydak Jr.\, who has been central to its modern identity and growth. CFFC is now one of the most established regional MMA promotions in the northeastern United States\, with a reputation for functioning as a pipeline for higher-level promotions. Its history is a real reboot story: founded\, disrupted\, then reshaped into a much stronger regional brand.
+URL:https://www.combatcalendar.com/event/cage-fury-fc-cffc-bjj-19/
+LOCATION:2300 Arena\, Philadelphia\, Pennsylvania\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/CFFC-BJJ-Pro-Grappling-Thumbnail.webp
+GEO:39.91805301;-75.14700105
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20261230T230000
+DTEND;TZID=America/Indiana/Indianapolis:20261230T230000
+DTSTAMP:20261202T035433Z
+CREATED:20261120T064509Z
+LAST-MODIFIED:20261202T035433Z
+UID:10005387-1798671600-1798671600@www.combatcalendar.com
+SUMMARY:Super RIZIN 6
+DESCRIPTION:Super RIZIN 6 will take place on Thursday\, December 31\, 2026. You can catch all the live MMA action exclusively on RIZIN.TV! A spectacle-driven event blends high-level MMA with a unique presentation style and international talent.RIZIN Fighting Federation was founded in 2015 by Nobuyuki Sakakibara and was explicitly positioned as a spiritual successor to the old Japanese big-event style associated with PRIDE and DREAM. The promotion’s identity is unmistakably Japanese\, from its ring-based presentation to its larger-than-life event feel and hybrid willingness to mix MMA with crossover elements. RIZIN does not try to look like a copy of the U.S. model; it leans into spectacle\, tradition\, and national fight-culture memory. That distinct presentation style is one of the reasons it has such a strong identity.
+URL:https://www.combatcalendar.com/event/super-rizin-6/
+LOCATION:Vantelin Dome Nagoya\, Nagoya\, Aichi\, Japan
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/RIZIN-Thumbnail.webp
+GEO:35.185984947634;136.94739748419
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20270102T070000
+DTEND;TZID=America/Indiana/Indianapolis:20270102T070000
+DTSTAMP:20261120T064627Z
+CREATED:20261120T064627Z
+LAST-MODIFIED:20261120T064627Z
+UID:10005388-1798873200-1798873200@www.combatcalendar.com
+SUMMARY:Rajadamnern World Series
+DESCRIPTION:Rajadamnern World Series will take place on Saturday\, January 2\, 2027. You can catch all the live Muay Thai action exclusively on DAZN! Traditional Muay Thai meets modern presentation in a showcase of elite striking talent.Rajadamnern World Series\, usually shortened to RWS\, is a Muay Thai series built around Bangkok’s historic Rajadamnern Stadium. Public stadium history shows Rajadamnern as a foundational institution of modern Muay Thai\, while more recent reporting ties RWS leadership to Global Sport Ventures and co-founder/CEO Thainchai Pisitwuttinan. RWS matters because it combines tradition with modern packaging\, using one of the sport’s most revered venues while presenting a contemporary series format. It is deeply Thai in identity\, but designed to be legible to a wider international audience.
+URL:https://www.combatcalendar.com/event/rajadamnern-world-series-6/
+LOCATION:Rajadamnern Stadium\, Bangkok\, Thailand
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Rajadamnern-World-Series-Thumbnail.webp
+GEO:13.7610349;100.5085397
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+DTSTAMP:20261125T191726Z
+CREATED:20261125T191726Z
+LAST-MODIFIED:20261125T191726Z
+UID:10005467-1799452800-1799539199@www.combatcalendar.com
+SUMMARY:Professional Grappling Federation - Colorado Wolverines Qualifier #3
+DESCRIPTION:Colorado Wolverines Qualifier #3 will take place on Saturday\, January 9\, 2027. You can catch all the live BJJ action exclusively on YouTube! A structured grappling format delivers strategic matchups and consistent high-level competition.The Professional Grappling Federation\, or PGF\, is a modern pro-jiu-jitsu league with founders publicly listed as Zoltan Bathory\, Keelan Lawyer\, Brandon McCaghren\, and Heather Grace Gracie. PGF’s identity is more league-oriented than traditional superfight promotions\, and it has leaned into season structure\, team concepts\, and broadcast-friendly production. That makes it niche even within grappling\, because it is trying to package jiu-jitsu as a recurring sports property rather than just a collection of one-off cards. The people behind it also tell you a lot about its DNA: it blends athlete knowledge\, media production\, and entrepreneurial branding.
+URL:https://www.combatcalendar.com/event/professional-grappling-federation-colorado-wolverines-qualifier-3/
+CATEGORIES:List
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Professional-Grappling-Federation-Thumbnail.webp
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20270109T070000
+DTEND;TZID=America/Indiana/Indianapolis:20270109T070000
+DTSTAMP:20261120T064631Z
+CREATED:20261120T064631Z
+LAST-MODIFIED:20261120T064631Z
+UID:10005391-1799478000-1799478000@www.combatcalendar.com
+SUMMARY:Rajadamnern World Series
+DESCRIPTION:Rajadamnern World Series will take place on Saturday\, January 9\, 2027. You can catch all the live Muay Thai action exclusively on DAZN! Traditional Muay Thai meets modern presentation in a showcase of elite striking talent.Rajadamnern World Series\, usually shortened to RWS\, is a Muay Thai series built around Bangkok’s historic Rajadamnern Stadium. Public stadium history shows Rajadamnern as a foundational institution of modern Muay Thai\, while more recent reporting ties RWS leadership to Global Sport Ventures and co-founder/CEO Thainchai Pisitwuttinan. RWS matters because it combines tradition with modern packaging\, using one of the sport’s most revered venues while presenting a contemporary series format. It is deeply Thai in identity\, but designed to be legible to a wider international audience.
+URL:https://www.combatcalendar.com/event/rajadamnern-world-series-7/
+LOCATION:Rajadamnern Stadium\, Bangkok\, Thailand
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/Rajadamnern-World-Series-Thumbnail.webp
+GEO:13.7610349;100.5085397
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Indiana/Indianapolis:20270109T190000
+DTEND;TZID=America/Indiana/Indianapolis:20270109T190000
+DTSTAMP:20261127T044311Z
+CREATED:20261120T064628Z
+LAST-MODIFIED:20261127T044311Z
+UID:10005389-1799521200-1799521200@www.combatcalendar.com
+SUMMARY:Most Valuable Promotions - Serrano vs Falzon
+DESCRIPTION:Serrano vs Falzon will take place on Saturday\, January 9\, 2027. You can catch all the live Boxing action exclusively on DAZN! Expect a high-profile combat sports event blending star power with competitive matchmaking.Most Valuable Promotions was co-founded by Jake Paul and has quickly established itself as a modern promotional company focused on athlete branding and large-scale events. While initially centered on boxing\, the promotion has expanded into MMA\, positioning itself as a crossover platform that merges entertainment\, social media reach\, and competitive fights.
+URL:https://www.combatcalendar.com/event/most-valuable-promotions-serrano-vs-falzon/
+LOCATION:Coliseo de Puerto Rico José Miguel Agrelot\, San Juan\, Puerto Rico
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/MVP-Boxing-Thumbnail.webp
+GEO:18.427700446561;-66.061386804206
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+DTSTAMP:20261210T180543Z
+CREATED:20261210T180543Z
+LAST-MODIFIED:20261210T180543Z
+UID:10005488-1799971200-1800057599@www.combatcalendar.com
+SUMMARY:LFA 249
+DESCRIPTION:LFA 249 will take place on Friday\, January 15\, 2027. You can catch all the live MMA action exclusively on VICE TV\, YouTube\, and Spectation Sports! A premier feeder league for top organizations\, this card showcases athletes pushing toward the next level.Legacy Fighting Alliance was founded in 2016 through the merger of Legacy Fighting Championship and Resurrection Fighting Alliance\, with Ed Soares as the key figure most closely associated with the new brand. LFA has become one of the most important developmental MMA promotions in the United States\, and that is really its defining function. It does not sell itself as a rival to the top majors; it sells itself as a pipeline where the next wave gets sorted\, tested\, and signed upward. The company’s strength is consistency\, matchmaking\, and its clear role in the North American talent ladder.
+URL:https://www.combatcalendar.com/event/lfa-249/
+LOCATION:Mystic Lake Casino Hotel\, Prior Lake\, Minnesota\, United States
+CATEGORIES:List,Map
+ATTACH;FMTTYPE=image/webp:https://www.combatcalendar.com/wp-content/uploads/LFA-Thumbnail.webp
+GEO:44.73078027;-93.47363553
+END:VEVENT
+END:VCALENDAR

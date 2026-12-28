@@ -1,0 +1,248 @@
+package com.niteowltv.player
+
+import java.util.Locale
+
+internal enum class DayTier { BEST, POSSIBLE, LEAGUE, SPORTS }
+internal data class DayCandidate(val station:Station,val tier:DayTier,val reason:String,val search:String,val listed:Boolean=false)
+
+/**
+ * The picker searches the configured lineup, including stations outside the tuner's indexed pool.
+ * BEST means the current game's tuner routes or a checked scheduled listing. Discovery never opens a stream.
+ */
+internal object DayDiscovery {
+    private val aliases=mapOf(
+        "NFL" to listOf("sunday ticket","redzone","red zone","nfl game pass","national football league"),
+        "NBA" to listOf("nba lp","nbalp","nba tv","nbatv","national basketball association"),
+        "MLB" to listOf("mlbtv","mlb tv","extra innings","major league baseball"),
+        "NHL" to listOf("nhltv","nhl tv","center ice","centre ice","national hockey league"),
+        "NCAA Football" to listOf("college football","ncaaf","cfb"),
+        "NCAA Basketball" to listOf("college basketball","ncaab","cbb"),
+        "NCAA Men" to listOf("ncaam","ncaamb","men s college basketball"),
+        "NCAA Women" to listOf("ncaaw","ncaawb","women s college basketball"),
+        "Premier League" to listOf("epl","english premier league"),
+        "Champions League" to listOf("ucl","uefa champions league"),
+        "Europa League" to listOf("uel","uefa europa league"),
+        "MLS" to listOf("major league soccer","mls season pass"),
+        "La Liga" to listOf("laliga"), "F1" to listOf("formula 1","formula one"),
+        "NASCAR Cup" to listOf("nascar"), "PGA Tour" to listOf("pga"),
+        "World Baseball Classic" to listOf("wbc baseball"),
+        "FIFA World Cup" to listOf("world cup soccer"),
+        "UFC" to listOf("ufc fight pass","ultimate fighting"),
+        "Boxing" to listOf("boxeo","matchroom","queensberry","top rank"),
+        "ONE Championship" to listOf("one fight night")
+    )
+    private fun normal(s:String)=GameBroadcasts.normal(s).trim()
+    private val leagues=buildMap<String,String> {
+        for(name in Scoreboards.feeds.keys + aliases.keys + listOf("WWE","AEW","PFL","RIZIN","Bellator",
+            "BKFC","GLORY","MotoGP","Wrestling","MMA","Swimming","Cycling","Track and Field","NCAA")){
+            put(normal(name),name)
+            if(name.startsWith("NCAA "))put(normal(name.replace("NCAA ","College ")),name)
+            for(alias in aliases[name].orEmpty())put(alias,name)
+        }
+    }
+    private val tags=Regex("""\b("""+leagues.keys.sortedByDescending{it.length}.joinToString("|")+""")(?=\d*\b|ppv)""")
+    private val leaguePass=Regex("""\bleague ?pass\d*\b""")
+    private val sports=Regex("""\b(?:sports?|ppv|pay per view|deportes|espn\w*|fubo|fs[12]|beIN|tnt|tbs|tru ?tv|peacock|paramount plus|rsns?|fdsn[a-z]*|schn|chsn|snla|jazz plus|victory plus|altitude|root sports|msg\d*|yes network|sec network|btn|acc network|big ten|motor ?sports?|womens? sports|cricket|rugby|motogp|tennis|golf|soccer|football|baseball|hockey|basketball|lacrosse|softball|volleyball)\d*\b""",RegexOption.IGNORE_CASE)
+    private val collegeSlot=Regex("""\bncaa(?: ppv\d*\b| *(?:\d+ *)?$)""")
+    private val sideFeed=Regex("""\b(home|away|road|visitor|visiting)\b""")
+    private val local=Regex("""^(?:(?:us|usa) )?(?:abc|nbc|cbs|fox|yes)(?: (?:east|west|hd|fhd|4k|national|sports))*$""")
+    private val unsafe=Regex("""(?i)\b(?:https?|rtmps?|rtsp)://\S+""")
+
+    // Evaluate league labels once per distinct category, preserving NCAA discipline and WNBA.
+    private class League(g:Match){
+        private val name=if(g.league=="ONE")"ONE Championship" else leagues[normal(g.league)]?:g.league
+        private val college=name.startsWith("NCAA")
+        private val basketball=ScheduleSports.group(name)=="NCAA Basketball"
+        private val names=(leagues.filterValues{it==name || basketball && it=="NCAA Basketball"}.keys+
+            normal(name)+normal(g.league)).filter{it.length>=2}.map{" $it "}
+        fun belongs(value:String):Boolean{
+            if(names.any{value.contains(it)})return true
+            if(name=="NBA" && leaguePass.containsMatchIn(value) && !value.contains(" wnba "))return true
+            if(college && (value.contains(" college sports ") || collegeSlot.containsMatchIn(value)))return true
+            if(!value.any{it.isDigit()} && !value.contains("ppv"))return false
+            return tags.findAll(value).any{match->
+                val tag=leagues[match.groupValues[1]]
+                tag==name || tag=="NCAA Basketball" && basketball
+            }
+        }
+    }
+
+    private fun candidate(s:Station,tier:DayTier,reason:String,show:Show?):DayCandidate{
+        val raw=buildString{
+            append(s.name);append(' ');append(s.guideName);append(' ');append(s.number);append(' ');append(s.group)
+            if(show!=null){
+                append(' ');append(show.title);append(' ');append(show.category);append(' ');append(show.description.take(1024))
+            }
+            append(' ');append(reason)
+        }.lowercase(Locale.ROOT)
+        val plain=if("://" in raw)unsafe.replace(raw," ") else raw
+        val folded=normal(plain)
+        return DayCandidate(s,tier,reason,if(plain==folded)plain else "$plain $folded")
+    }
+
+    // The 90-minute window measures guide drift relative to kickoff, never the
+    // distance from today. Look past a pregame show that overlaps kickoff.
+    private const val LISTING_DRIFT=90*60_000L
+    private fun scheduled(g:Match,s:Station,guide:Map<String,List<Show>>,list:List<Show>,at:Long):Show?{
+        if(g.dateOnly || g.start<=0 || list.isEmpty())return null
+        val teams=g.teams()
+        for(index in GuideWindow.first(list,at) until list.size){
+            val p=list[index]
+            if(p.start-g.start>LISTING_DRIFT)break
+            if(p.end<=at || g.start-p.start>LISTING_DRIFT)continue
+            if(g.second.name.isNotBlank()){
+                if(!teams.both(p.title) && !teams.both(p.description))continue
+            }else{
+                val event=teams.event?:continue
+                if(!GameBroadcasts.normal(p.title).contains(event) &&
+                    !GameBroadcasts.normal(p.description).contains(event))continue
+            }
+            val during=maxOf(at,p.start)
+            // Reuse the strict conflict, chronology, matchup and replay checks.
+            // A scheduled match is display evidence only and is never a live route.
+            if(!BroadcastMemory.dayConflict(g,s,guide,during) &&
+                EventCoverage.games(g,listOf(s),guide,during,false).isNotEmpty())
+                return GuideWindow.program(list,during)
+        }
+        return null
+    }
+
+    fun find(g:Match,channels:List<Station>,guide:Map<String,List<Show>>,now:Long,best:List<Broadcast>,
+             memory:BroadcastMemory?=null,checkActive:()->Unit={}):List<DayCandidate>{
+        checkActive()
+        val league=League(g)
+        val teams=g.teams()
+        val networks=GameBroadcasts.networkNames(g.networks)
+        val early=g.canBrowseEarly(now)
+        val at=if(early)maxOf(now,g.start) else now
+        // An in-progress feed or earlier memory is not proof of a later event.
+        val direct=if(early)emptyMap() else best.distinctBy{it.station.url}.associateBy{it.station.url}
+        val groups=hashMapOf<String,Pair<Boolean,Boolean>>()
+        val candidates=linkedMapOf<String,DayCandidate>()
+        for((i,s) in channels.withIndex()){
+            if(i and 63==0)checkActive()
+            if(s.url.isBlank() || SportsEvidence.blockedEventStation(s))continue
+            val earlier=candidates[s.url]
+            if(earlier?.tier==DayTier.BEST)continue
+            val listings=if(guide.isEmpty())null else guide[s.key]
+            val outside=early && listings is GuidePages.Page &&
+                (listings.lastEnd<=at || listings.firstStart-g.start>LISTING_DRIFT)
+            if(early && !outside && listings!=null){
+                val program=scheduled(g,s,guide,listings,at)
+                if(program!=null){
+                    val reason="Scheduled "+GameCalendar.format(program.start,"MMM d h:mm a z")
+                    candidates[s.url]=candidate(s,DayTier.BEST,reason,program).copy(listed=true)
+                    continue
+                }
+            }
+            val show=if(listings==null || outside)null else GuideWindow.program(listings,at)
+            val matched=direct[s.url]
+            if(matched!=null && matched.station==s){
+                val reason=if(matched.segment==BroadcastMemory.DAY_CHOICE)"Previously played for this game" else "Event match"
+                val listed=reason=="Event match" && g.second.name.isNotBlank() && show!=null &&
+                    (teams.both(show.title) || teams.both(show.description))
+                candidates[s.url]=candidate(s,DayTier.BEST,reason,show).copy(listed=listed)
+                continue
+            }
+
+            val group=groups.getOrPut(s.group){
+                val group=GameBroadcasts.normal(s.group)
+                league.belongs(group) to (sports.containsMatchIn(group) || tags.containsMatchIn(group) ||
+                    leaguePass.containsMatchIn(group))
+            }
+            val label=GameBroadcasts.normal(if(s.guideName.isBlank() || s.guideName==s.name)s.name else s.name+" "+s.guideName)
+            val program=show?.let{GameBroadcasts.normal(it.title+" "+it.category)}.orEmpty()
+            val description=show?.description?.takeIf{it.isNotBlank()}?.let(GameBroadcasts::normal).orEmpty()
+            val same=group.first || league.belongs(label) || program.isNotEmpty() && league.belongs(program)
+            val provider=g.listing?.key?.let{it==s.key}==true
+            val network=networks.any{label.contains(it)}
+            val sides=teams.sidesNormalized(label+program+description)
+            val title=teams.event?.let{event->label.contains(event) || program.contains(event) || description.contains(event)}==true
+            val role=if(same || sides>0)sideFeed.find(label)?.groupValues?.get(1) else null
+            val hint=when{
+                provider->"Listed channel"
+                sides==2->"Both teams named"
+                title->"Event named"
+                role=="home"->"Home feed"
+                role!=null->"Away feed"
+                sides==1->"Team named"
+                network->"Listed network"
+                else->null
+            }
+            val tier=when{
+                hint!=null && !EventCoverage.leagueConflict(g,s) && !BroadcastMemory.dayConflict(g,s,if(outside)emptyMap() else guide,at)->DayTier.POSSIBLE
+                same->DayTier.LEAGUE
+                group.second || sports.containsMatchIn(label) || tags.containsMatchIn(label) ||
+                    leaguePass.containsMatchIn(label) || local.matches(label.trim()) ||
+                    program.isNotEmpty() && (sports.containsMatchIn(program) || tags.containsMatchIn(program)) ||
+                    network || SportsEvidence.base(s).known->DayTier.SPORTS
+                else->continue
+            }
+            if(earlier!=null && earlier.tier<=tier)continue
+            val reason=when(tier){
+                DayTier.POSSIBLE->requireNotNull(hint)
+                DayTier.LEAGUE->"League channel"
+                else->"Sports channel"
+            }
+            candidates[s.url]=candidate(s,tier,reason,show)
+        }
+        checkActive()
+        fun bestPriority(c:DayCandidate):Int{
+            val t=c.search
+            val ppv=if(" ppv" in t || "pay per view" in t)4 else 0
+            val nfl=if("nfl" in t || "sunday ticket" in t || "redzone" in t)3 else 0
+            val listed=if(c.listed)2 else 0
+            return ppv+nfl+listed
+        }
+        val cityTokens=listOf(g.first.name,g.second.name)
+            .map{normal(it).substringBeforeLast(' ').trim()}
+            .filter{it.length>=3}
+        val localHints=Regex("""\b(?:abc|cbs|fox|nbc|cw|local|rsn|fdsn|msg|yes|nesn|snla|altitude|root|chsn|schn|marquee|victory)\b""")
+        fun localPriority(c:DayCandidate):Int{
+            val t=c.search
+            val cityHit=if(cityTokens.any{it in t})3 else 0
+            val netHit=if(localHints.containsMatchIn(t))2 else 0
+            return cityHit+netHit
+        }
+        /* LEAGUE_FIRST_RANK */
+        val teamTokens=listOf(g.first.name,g.second.name)
+            .map{normal(it).substringAfterLast(' ').trim()}
+            .filter{it.length>=3}
+        val leagueName=normal(g.league.toString())
+        val isSoccer="soccer" in leagueName || "mls" in leagueName || "epl" in leagueName || "fifa" in leagueName
+        fun leaguePriority(c:DayCandidate):Int{
+            val t=c.search
+            var score=0
+            if(c.listed)score+=4
+            if(teamTokens.any{it in t})score+=4
+            if(cityTokens.any{it in t})score+=2
+            if(!isSoccer && ("soccer" in t || "epl" in t || "mls" in t))score-=6
+            if("redzone" in t || "red zone" in t)score-=4
+            if(t.startsWith("next ") || " next " in t || t.startsWith("end ") || " end " in t)score-=5
+            if("nfl today" in t || "pregame" in t || "postgame" in t)score-=4
+            return score
+        }
+        val result=ArrayList<DayCandidate>(candidates.size)
+        val bestDirect=direct.keys.mapNotNull{candidates[it]?.takeIf{c->c.tier==DayTier.BEST}}
+            .sortedByDescending(::bestPriority)
+        val tierOrder=listOf(DayTier.LEAGUE)+DayTier.values().filter{it!=DayTier.LEAGUE}
+        for(tier in tierOrder){
+            if(tier==DayTier.BEST && !early)continue
+            if(tier==DayTier.BEST)result.addAll(bestDirect)
+            val rows=candidates.values.filter{it.tier==tier}.map{Broadcast(it.station,it.reason,availability=AirStatus.CHECK)}
+            var count=0
+            val ranked=EventPriority.rank(rows,g.league){if(count++ % 64==0)checkActive();0}
+            val ordered=if((tier==DayTier.POSSIBLE || tier==DayTier.BEST || tier==DayTier.LEAGUE) && memory!=null && ranked.size>1)
+                memory.dayRank(g,ranked.take(48),now)+ranked.drop(48) else ranked
+            val finalOrder=when(tier){
+                DayTier.LEAGUE->ordered.sortedByDescending{leaguePriority(candidates.getValue(it.station.url))}
+                DayTier.BEST->ordered.sortedByDescending{bestPriority(candidates.getValue(it.station.url))}
+                DayTier.POSSIBLE->ordered.sortedByDescending{localPriority(candidates.getValue(it.station.url))}
+                else->ordered
+            }
+            for(b in finalOrder)result+=candidates.getValue(b.station.url)
+            checkActive()
+        }
+        return result
+    }
+}

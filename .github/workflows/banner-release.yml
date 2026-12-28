@@ -1,0 +1,91 @@
+name: Build signed NITEOWL 3.0.22
+on: workflow_dispatch
+concurrency:
+  group: niteowl-signed-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - name: Fetch approved mobile comparison baseline
+        run: git fetch --no-tags --depth=1 origin refs/tags/niteowl-v3.0.19-before-3.0.20-bad1d1489cc7:refs/tags/niteowl-v3.0.19-before-3.0.20-bad1d1489cc7
+      - name: Validate incremental source
+        run: |
+          python3 scripts/validate-322.py --base HEAD^ --commit HEAD
+          node tests/navigation322/check.cjs
+      - name: Install UI check dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check --quiet -r tests/premium320/requirements.txt
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            python3 -m playwright install chromium
+          fi
+      - name: Check production UI rendering and navigation
+        env:
+          NITEOWL_BASE_REF: refs/tags/niteowl-v3.0.19-before-3.0.20-bad1d1489cc7
+        run: python3 tests/premium320/run-browser-checks.py
+      - name: Check On Demand Back, sidebar order and personal Trakt calendar
+        env:
+          NITEOWL_TEST_OUTPUT: ui-checks/navigation322
+        run: python3 tests/navigation322/browser.py
+      - name: Save UI review screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-3.0.22-ui-checks
+          path: ui-checks/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check personal Trakt calendar caching and dates
+        env:
+          NITEOWL_TOOLCHAIN: ${{ runner.temp }}/niteowl-322-toolchain
+        run: |
+          python3 tests/navigation322/prepare-toolchain.py
+          python3 tests/navigation322/trakt-calendar-native.py
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check EPG matching and program boundaries
+        run: |
+          chmod +x gradlew unified/gradlew
+          ./gradlew :app:testTvReleaseUnitTest --tests 'com.niteowltv.player.GuideReader321Test' --tests 'com.niteowltv.player.GuideWindowTest'
+      - run: bash scripts/build-unified.sh
+      - name: Sign with original release key
+        env:
+          KEY_B64: ${{ secrets.NITEOWL_KEYSTORE_BASE64 }}
+          NITEOWL_KEY_ALIAS: ${{ secrets.NITEOWL_KEY_ALIAS }}
+          NITEOWL_STORE_PASSWORD: ${{ secrets.NITEOWL_STORE_PASSWORD }}
+          NITEOWL_KEY_PASSWORD: ${{ secrets.NITEOWL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export NITEOWL_KEYSTORE="$RUNNER_TEMP/niteowl-release-key"
+          trap 'rm -f "$NITEOWL_KEYSTORE"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$NITEOWL_KEYSTORE"
+          export NITEOWL_OUTPUT="$GITHUB_WORKSPACE/signed-apks"
+          bash scripts/sign-classic-release.sh
+      - name: Record exact source and verified release identities
+        run: python3 scripts/release-metadata-322.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-3.0.22-signed
+          path: signed-apks/*.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save release verification metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-3.0.22-release-metadata
+          path: signed-apks/release-metadata.json
+          if-no-files-found: error
+          retention-days: 30

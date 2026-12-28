@@ -1,0 +1,6 @@
+tasks.register('runtimeSourceInventory') {
+    doLast {
+        def conf=configurations.getByName("tvReleaseRuntimeClasspath")
+        conf.resolvedConfiguration.resolvedArtifacts.collect { it.moduleVersion.id.toString() }.unique().sort().each { println "RUNTIME " + it }
+    }
+}

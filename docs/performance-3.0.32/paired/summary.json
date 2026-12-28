@@ -1,0 +1,310 @@
+{
+  "medians": {
+    "3.0.31": {
+      "board": 276.5166025,
+      "list": 499.18479049999996,
+      "dayCpu": 543.5,
+      "dayPss": 116111.0,
+      "dayWrites": 0.0,
+      "tsPss": 105079.0,
+      "tsFinal": 107381.5,
+      "tsCpu": 68.3291555043044,
+      "tsWrites": 225280.0,
+      "tsRing": 213380.0,
+      "tsDropped": 0.5,
+      "tsRendered": 23.0,
+      "tune": 156.0,
+      "validTunes": 5.0,
+      "tsMemorySamples": 105079.0,
+      "tsCpuSamples": 68.3291555043044,
+      "tuneSamples": 131.0
+    },
+    "3.0.32": {
+      "board": 358.2595505,
+      "list": 548.619232,
+      "dayCpu": 635.5,
+      "dayPss": 113054.5,
+      "dayWrites": 0.0,
+      "tsPss": 105519.0,
+      "tsFinal": 105742.0,
+      "tsCpu": 67.17035925003162,
+      "tsWrites": 8192.0,
+      "tsRing": 0.0,
+      "tsDropped": 0.5,
+      "tsRendered": 20.0,
+      "tune": 137.25,
+      "validTunes": 4.5,
+      "tsMemorySamples": 105624.0,
+      "tsCpuSamples": 67.17035925003162,
+      "tuneSamples": 137.5
+    }
+  },
+  "processes": {
+    "3.0.31": [
+      {
+        "board": 546.656292,
+        "list": 587.333008,
+        "dayCpu": 551,
+        "dayPss": 100415,
+        "dayWrites": 0,
+        "tsPss": 93618.0,
+        "tsFinal": 93618.0,
+        "tsCpu": 44.55874390904169,
+        "tsWrites": 225280.0,
+        "tsRing": 213380.0,
+        "tsDropped": 1.0,
+        "tsRendered": 23.0,
+        "tune": 87.0,
+        "validTunes": 5,
+        "tsMemorySamples": [
+          114674.0,
+          91920.0,
+          93618.0
+        ],
+        "tsCpuSamples": [
+          111.57781367797523,
+          44.55874390904169,
+          33.83620689655172
+        ],
+        "tuneSamples": [
+          130.0,
+          68.0,
+          68.0,
+          87.0,
+          107.0
+        ]
+      },
+      {
+        "board": 32.719641,
+        "list": 55.148878,
+        "dayCpu": 77,
+        "dayPss": 90539,
+        "dayWrites": 0,
+        "tsPss": 108362.0,
+        "tsFinal": 110120.0,
+        "tsCpu": 92.0995670995671,
+        "tsWrites": 225280.0,
+        "tsRing": 213380.0,
+        "tsDropped": 1.0,
+        "tsRendered": 23.0,
+        "tune": 201.0,
+        "validTunes": 5,
+        "tsMemorySamples": [
+          98406.0,
+          108362.0,
+          110120.0
+        ],
+        "tsCpuSamples": [
+          98.70410367170626,
+          92.0995670995671,
+          31.056563500533617
+        ],
+        "tuneSamples": [
+          410.0,
+          273.0,
+          201.0,
+          146.0,
+          65.0
+        ]
+      },
+      {
+        "board": 464.425481,
+        "list": 508.27538,
+        "dayCpu": 536,
+        "dayPss": 131807,
+        "dayWrites": 0,
+        "tsPss": 104643.0,
+        "tsFinal": 104643.0,
+        "tsCpu": 42.75675675675676,
+        "tsWrites": 225280.0,
+        "tsRing": 213380.0,
+        "tsDropped": 0.0,
+        "tsRendered": 23.0,
+        "tune": 111.0,
+        "validTunes": 5,
+        "tsMemorySamples": [
+          107653.0,
+          102751.0,
+          104643.0
+        ],
+        "tsCpuSamples": [
+          107.96555435952638,
+          42.75675675675676,
+          31.422390481341264
+        ],
+        "tuneSamples": [
+          72.0,
+          405.0,
+          111.0,
+          100.0,
+          132.0
+        ]
+      },
+      {
+        "board": 88.607724,
+        "list": 490.094201,
+        "dayCpu": 760,
+        "dayPss": 137822,
+        "dayWrites": 8192,
+        "tsPss": 105515.0,
+        "tsFinal": 110478.0,
+        "tsCpu": 98.43158464034613,
+        "tsWrites": 225280.0,
+        "tsRing": 213380.0,
+        "tsDropped": 0.0,
+        "tsRendered": 24.0,
+        "tune": 233.0,
+        "validTunes": 5,
+        "tsMemorySamples": [
+          105515.0,
+          102417.0,
+          110478.0
+        ],
+        "tsCpuSamples": [
+          98.43158464034613,
+          99.46004319654428,
+          29.058441558441558
+        ],
+        "tuneSamples": [
+          256.0,
+          94.0,
+          233.0,
+          152.0,
+          233.0
+        ]
+      }
+    ],
+    "3.0.32": [
+      {
+        "board": 210.106702,
+        "list": 561.499454,
+        "dayCpu": 815,
+        "dayPss": 132846,
+        "dayWrites": 8192,
+        "tsPss": 111924.0,
+        "tsFinal": 109936.0,
+        "tsCpu": 93.20021586616298,
+        "tsWrites": 8192.0,
+        "tsRing": 0.0,
+        "tsDropped": 5.0,
+        "tsRendered": 20.0,
+        "tune": 136.0,
+        "validTunes": 5,
+        "tsMemorySamples": [
+          111924.0,
+          118434.0,
+          109936.0
+        ],
+        "tsCpuSamples": [
+          97.19070772555375,
+          93.20021586616298,
+          42.54859611231102
+        ],
+        "tuneSamples": [
+          99.0,
+          134.0,
+          225.0,
+          139.0,
+          136.0
+        ]
+      },
+      {
+        "board": 172.732643,
+        "list": 212.197412,
+        "dayCpu": 253,
+        "dayPss": 107265,
+        "dayWrites": 0,
+        "tsPss": 106096.0,
+        "tsFinal": 106332.0,
+        "tsCpu": 62.11548839719374,
+        "tsWrites": 8192.0,
+        "tsRing": 0.0,
+        "tsDropped": 0.0,
+        "tsRendered": 24.0,
+        "tune": 172.5,
+        "validTunes": 4,
+        "tsMemorySamples": [
+          106096.0,
+          104320.0,
+          106332.0
+        ],
+        "tsCpuSamples": [
+          109.00269541778975,
+          62.11548839719374,
+          30.73170731707317
+        ],
+        "tuneSamples": [
+          163.0,
+          142.0,
+          245.0,
+          182.0
+        ]
+      },
+      {
+        "board": 768.225346,
+        "list": 797.091905,
+        "dayCpu": 1096,
+        "dayPss": 99172,
+        "dayWrites": 0,
+        "tsPss": 104942.0,
+        "tsFinal": 99247.0,
+        "tsCpu": 72.22523010286952,
+        "tsWrites": 8192.0,
+        "tsRing": 0.0,
+        "tsDropped": 0.0,
+        "tsRendered": 20.0,
+        "tune": 98.0,
+        "validTunes": 5,
+        "tsMemorySamples": [
+          104942.0,
+          120193.0,
+          99247.0
+        ],
+        "tsCpuSamples": [
+          101.76376269374666,
+          72.22523010286952,
+          31.192660550458715
+        ],
+        "tuneSamples": [
+          126.0,
+          91.0,
+          94.0,
+          98.0,
+          142.0
+        ]
+      },
+      {
+        "board": 506.412399,
+        "list": 535.73901,
+        "dayCpu": 456,
+        "dayPss": 118844,
+        "dayWrites": 0,
+        "tsPss": 103242.0,
+        "tsFinal": 105152.0,
+        "tsCpu": 46.32707774798928,
+        "tsWrites": 8192.0,
+        "tsRing": 0.0,
+        "tsDropped": 1.0,
+        "tsRendered": 20.0,
+        "tune": 138.5,
+        "validTunes": 4,
+        "tsMemorySamples": [
+          101304.0,
+          103242.0,
+          105152.0
+        ],
+        "tsCpuSamples": [
+          108.05405405405405,
+          46.32707774798928,
+          29.128316188413645
+        ],
+        "tuneSamples": [
+          206.0,
+          93.0,
+          143.0,
+          134.0
+        ]
+      }
+    ]
+  }
+}

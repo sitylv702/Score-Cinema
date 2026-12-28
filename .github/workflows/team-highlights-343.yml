@@ -1,0 +1,77 @@
+name: NITEOWL TV 3.0.30 team highlights
+on:
+  push:
+    branches: [niteowl-team-highlights-3.0.30]
+permissions:
+  contents: read
+concurrency:
+  group: niteowl-team-highlights-343
+  cancel-in-progress: false
+jobs:
+  team-highlights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: NEXUS integration source and protection checks
+        run: python3 tests/nexus-integration/verify.py
+      - name: NEXUS Cinema Pro player preservation and integration checks
+        run: python3 tests/cinema-pro/verify.py
+      - name: Verify device master shutdown and Live TV protection
+        run: python3 tests/nexus-guard/verify.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify selected team and regular highlights on TV and phone
+        run: |
+          set -euo pipefail
+          chmod +x gradlew unified/gradlew
+          cases=(
+            --tests 'com.niteowltv.player.TeamHighlightsTest'
+            --tests 'com.niteowltv.player.InAppSports342Test.teamHighlightsOpenForSelectedClubAndBackReturnsToTeam'
+            --tests 'com.niteowltv.player.InAppSports342Test.teamMenuConsolidatesDuplicateLinksAndKeepsClubhouseInApp'
+            --tests 'com.niteowltv.player.HighlightsTest.teamRailsAndViewAllExcludeOtherGamesAndNeverFallBack'
+            --tests 'com.niteowltv.player.HighlightsTest.cachedCardLaunchAndFocusRestoration'
+            --tests 'com.niteowltv.player.HighlightsTest.verifiedIdentityAndMetadata'
+            --tests 'com.niteowltv.player.HighlightsTest.pacificGroupsRankingAndDuplicates'
+          )
+          ./gradlew --max-workers=2 :app:testTvReleaseUnitTest "${cases[@]}" :app:testMobileReleaseUnitTest "${cases[@]}"
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Team-Highlights-343-tests
+          path: app/build/test-results/test*ReleaseUnitTest/TEST-*.xml
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Package both variants
+        run: bash scripts/build-unified.sh
+      - name: Verify signing and upgrade identity
+        env:
+          KEY_B64: ${{ secrets.NITEOWL_KEYSTORE_BASE64 }}
+          NITEOWL_KEY_ALIAS: ${{ secrets.NITEOWL_KEY_ALIAS }}
+          NITEOWL_STORE_PASSWORD: ${{ secrets.NITEOWL_STORE_PASSWORD }}
+          NITEOWL_KEY_PASSWORD: ${{ secrets.NITEOWL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEY_B64:?Missing configured NITEOWL signing key secret}"
+          export NITEOWL_KEYSTORE="$RUNNER_TEMP/niteowl-team-release-key"
+          trap 'rm -f "$NITEOWL_KEYSTORE"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$NITEOWL_KEYSTORE"
+          export NITEOWL_OUTPUT="$GITHUB_WORKSPACE/release343"
+          bash scripts/sign-nexus-experimental.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-3.0.30
+          path: release343/*.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

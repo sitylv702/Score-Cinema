@@ -1,0 +1,82 @@
+/* v3.0.20 — scoped release dashboard. No shared/mobile hero rules change. */
+.cinematicUI .compactCalendar > .sectionHero {
+ height:88px;min-height:70px;max-height:96px;box-shadow:none;
+ background-position:center 57%;
+}
+.cinematicUI .compactCalendar > .sectionHero .heroText {padding:12px 2.2vw;width:100%;}
+.cinematicUI .compactCalendar > .sectionHero .over {display:none;}
+.cinematicUI .compactCalendar > .sectionHero h1 {font-size:clamp(22px,2.3vw,32px);margin:0 0 5px;line-height:1.12;}
+.cinematicUI .compactCalendar > .sectionHero p {font-size:11px;margin:0;color:#c5bacd;}
+.compactCalendar .calendarDashboard {margin:10px 0 5px;}
+.compactCalendar .calendarToolbar {display:flex;align-items:center;gap:7px;min-height:36px;}
+.compactCalendar .calendarMonthLabel {font-size:15px;font-weight:650;flex:1;min-width:110px;}
+.compactCalendar .calendarIcon,.compactCalendar .calendarToday,.releaseListing .calendarIcon {
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ min-width:36px;height:36px;margin:0;padding:5px 8px;border:1px solid #ffffff15;
+ border-radius:7px;background:transparent;color:#d9cfe2;font-size:21px;line-height:1;
+}
+.compactCalendar .calendarToday {font-size:12px;min-width:48px;}
+.compactCalendar .calendarIcon:hover,.compactCalendar .calendarToday:hover,.releaseListing .calendarIcon:hover {background:#ffffff09;}
+.compactCalendar .calendarWeek {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 0 2px;}
+.compactCalendar .calendarWeek .calendarDay {display:flex;gap:6px;align-items:center;justify-content:center;padding:7px 3px;height:38px;font-size:12px;border:1px solid transparent;border-radius:7px;color:#baadc8;background:#ffffff03;}
+.compactCalendar .calendarDay b {font-size:15px;color:#e9e1ed;font-weight:650;}
+.compactCalendar .calendarDay[aria-pressed=true] {background:#32223e;color:#eee6f4;border-color:#765687;}
+.compactCalendar .calendarIcon:focus,.compactCalendar .calendarToday:focus,.compactCalendar .calendarDay:focus,.compactCalendar .releaseListingOpen:focus,.releaseListing .calendarIcon:focus {outline:2px solid #dfbd76;outline-offset:1px;}
+.compactCalendar .calendarStatus {font-size:11px;color:#ab9bb9;min-height:17px;margin:7px 0 4px;}
+.compactCalendar .calendarDayGroup {margin:11px 0 0;}
+.compactCalendar .calendarDayGroup h2 {font-size:14px;font-weight:600;letter-spacing:0;margin:0 0 6px;color:#d5c6df;}
+.compactCalendar .releaseList {display:flex;flex-direction:column;gap:5px;}
+.releaseListing {display:flex;align-items:center;gap:6px;min-width:0;border:1px solid #ffffff0b;border-radius:9px;background:linear-gradient(100deg,#22192b88,#17121e55);padding:3px 7px 3px 3px;content-visibility:auto;contain-intrinsic-size:auto 82px;}
+.releaseListingOpen {display:flex;align-items:center;flex:1;min-width:0;margin:0;padding:4px;border-radius:7px;}
+.releaseThumb {flex:0 0 91px;width:91px;height:57px;display:flex;align-items:center;justify-content:center;border-radius:5px;overflow:hidden;background:#292030;}
+.releaseThumb .releaseThumbnail {display:block;width:100%;height:100%;object-fit:cover;}
+.releaseThumb.portrait {background:transparent;}
+.releaseThumb.portrait .releaseThumbnail {width:40px;height:60px;object-fit:cover;border-radius:4px;}
+.releaseCopy {flex:1;min-width:0;padding:1px 10px;}
+.releaseCopy > * {display:block;}
+.releaseCopy .releaseKind {font-size:10px;line-height:1.25;color:#c8afd7;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}
+.releaseCopy .releaseKind[data-type=movie] {color:#b9c6dc;}
+.releaseCopy .releaseName {font-size:15px;line-height:1.2;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
+.releaseCopy .releaseEpisode {font-size:11px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.releaseCopy .releaseWhen {font-size:11px;line-height:1.3;margin:2px 0;color:#af9cbe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.releaseListing .calendarIcon {width:30px;min-width:30px;height:32px;border-color:transparent;}
+.compactCalendar .calendarBoard {padding:10px 12px;margin:6px 0;background:#21172a;border:1px solid #ffffff10;border-radius:9px;}
+.calendarMonthTools {display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px;}
+.compactCalendar .monthDay {min-height:30px;font-size:13px;background:#ffffff03;}
+.compactCalendar .monthDay[aria-pressed=true] {background:#42304f;color:#fff;}
+.compactCalendar .monthDay:focus {outline:2px solid #dfbd76;outline-offset:1px;}
+.compactCalendar .calendarFoot {height:4px;}
+.calendarContinuation {display:block;height:1px;width:100%;pointer-events:none;}
+.calendarFilterPanel {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.calendarFilterField {display:flex;flex-direction:column;min-width:0;font-size:11px;color:#bca8cb;}
+.calendarFilterField select,.calendarFilterField .tvSelect {margin:4px 0 0;min-width:0;width:100%;font-size:12px;}
+body.tv.cinematicUI .compactCalendar > .sectionHero {height:11vh;min-height:54px;max-height:90px;}
+body.tv.cinematicUI .compactCalendar > .sectionHero .heroText {padding:9px 2.2vw;}
+body.tv.cinematicUI .compactCalendar > .sectionHero h1 {font-size:24px;}
+body.tv .compactCalendar .calendarDashboard {margin-top:6px;}
+body.tv .compactCalendar .calendarStatus {margin:4px 0;}
+body.tv .releaseListing {contain-intrinsic-size:auto 74px;}
+body.tv .releaseThumb {height:52px;width:84px;flex-basis:84px;}
+body.tv .releaseCopy .releaseName {font-size:14px;}
+body.tv .releaseCopy .releaseKind {font-size:9px;}
+@media(max-width:700px){
+ .cinematicUI .compactCalendar > .sectionHero {height:72px;min-height:72px;max-height:72px;}
+ .compactCalendar .calendarToolbar {flex-wrap:wrap;gap:5px;}
+ .compactCalendar .calendarMonthLabel {flex-basis:100%;font-size:14px;margin:0 0 2px;}
+ .compactCalendar .calendarToolbar .calendarIcon {flex:1;min-width:36px;height:36px;}
+ .compactCalendar .calendarToolbar .calendarToday {flex:1;}
+ .compactCalendar .calendarWeek .calendarDay {height:45px;gap:2px;flex-direction:column;font-size:10px;padding:4px 0;}
+ .compactCalendar .calendarDay b {font-size:14px;}
+ .releaseListing {padding-right:3px;gap:0;contain-intrinsic-size:auto 85px;}
+ .releaseThumb {flex-basis:64px;width:64px;height:44px;}
+ .releaseThumb.portrait .releaseThumbnail {width:38px;height:57px;}
+ .releaseCopy {padding:2px 7px;}
+ .releaseCopy .releaseName {font-size:14px;}
+ .releaseCopy .releaseWhen {font-size:10px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+ .releaseListing .calendarIcon {min-width:28px;width:28px;}
+ .calendarFilterPanel {grid-template-columns:1fr;}
+}
+.calendarIcon svg {width:18px;height:18px;flex:none;pointer-events:none;}
+/* Remote navigation needs measurable bounds for the next off-screen row. */
+body.tv .releaseListing {content-visibility:visible;contain:layout style;}
+.calendarFilterField .tvChoice {width:100%;margin:4px 0 0;font-size:12px;}

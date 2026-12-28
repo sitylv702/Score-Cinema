@@ -1,0 +1,60 @@
+name: Build signed NITEOWL NEXUS experimental alpha
+on:
+  push:
+    branches:
+      - 'niteowl-nexus-*'
+permissions:
+  contents: read
+concurrency:
+  group: niteowl-nexus-alpha-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  nexus-alpha:
+    if: startsWith(github.ref_name, 'niteowl-nexus-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: NEXUS integration source and protection checks
+        run: python3 tests/nexus-integration/verify.py
+      - name: NEXUS Cinema Pro player preservation and integration checks
+        run: python3 tests/cinema-pro/verify.py
+      - name: Verify device master shutdown and Live TV protection
+        run: python3 tests/nexus-guard/verify.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile existing application with NEXUS overlay
+        run: |
+          chmod +x gradlew unified/gradlew
+          bash scripts/build-unified.sh
+      - name: JVM regression tests for TV and Mobile
+        run: |
+          cd unified
+          ./gradlew :app:testTvReleaseUnitTest :app:testMobileReleaseUnitTest
+      - name: Sign NEXUS alpha with original release certificate
+        env:
+          KEY_B64: ${{ secrets.NITEOWL_KEYSTORE_BASE64 }}
+          NITEOWL_KEY_ALIAS: ${{ secrets.NITEOWL_KEY_ALIAS }}
+          NITEOWL_STORE_PASSWORD: ${{ secrets.NITEOWL_STORE_PASSWORD }}
+          NITEOWL_KEY_PASSWORD: ${{ secrets.NITEOWL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEY_B64:?Missing configured NITEOWL signing key secret}"
+          export NITEOWL_KEYSTORE="$RUNNER_TEMP/niteowl-nexus-release-key"
+          trap 'rm -f "$NITEOWL_KEYSTORE"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$NITEOWL_KEYSTORE"
+          export NITEOWL_OUTPUT="$GITHUB_WORKSPACE/nexus-alpha-apks"
+          bash scripts/sign-nexus-experimental.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-NEXUS-3.0.23-alpha4.2-Guardian-Pro-TV-Navigation-Fix-signed
+          path: nexus-alpha-apks/*.apk
+          if-no-files-found: error
+          retention-days: 30

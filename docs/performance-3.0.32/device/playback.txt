@@ -1,0 +1,29 @@
+18783
+Device Shield
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+BEGIN ranked345
+INSTRUMENTATION_STATUS: metric=RANK345 available=6 decoder_budget=9 connection_limit=5
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=RANK345 panes=6 pictures=5 empty=1 audible=1 retained=true all_pictures_observed_ms=4862 pss_kib=135844 nexus_off=true ring_bytes=0
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+Device Phone
+Performing Streamed Install
+Success
+Success
+BEGIN seed344
+INSTRUMENTATION_STATUS: metric=data_seeded
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1
+BEGIN phone345
+INSTRUMENTATION_STATUS: metric=DIRECTOR345 red_zone_watch_playing_observed_ms=605 same_player=true
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: metric=DIRECTOR345 return_observed_ms=589 same_player=true nexus_off=true ring_bytes=0 pss_kib=123306
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: outcome=PASS
+INSTRUMENTATION_CODE: -1

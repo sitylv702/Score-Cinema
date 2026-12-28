@@ -1,0 +1,1 @@
+PASS: expected matches, rejection cases and 20,000-channel indexed/direct parity (fixture URL keys).

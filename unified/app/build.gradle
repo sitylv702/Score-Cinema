@@ -1,0 +1,77 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+def traktMode = providers.gradleProperty('traktMode').getOrElse('Development')
+if (!(traktMode in ['Development', 'Production'])) throw new GradleException('Invalid Trakt mode')
+def registeredId = traktMode == 'Production' ? providers.gradleProperty('traktProductionClientId').orNull : 'SioUYSq9fFIdZK2PPNKUSZS9NfzNdRhgCf6pPO7-1bs'
+if (!registeredId || !(registeredId ==~ /[A-Za-z0-9_-]{32,128}/)) throw new GradleException('Provide the registered public Trakt production client ID')
+android {
+    namespace 'com.niteowltv.ondemand'
+    compileSdk 36
+    testOptions.unitTests.includeAndroidResources = true
+    defaultConfig { applicationId 'com.niteowltv.player'; minSdk 24; targetSdk 35; versionName '1.1.2'; versionCode providers.gradleProperty('appVersionCode').getOrElse('466').toInteger()
+        buildConfigField 'String','TRAKT_CLIENT_ID','"'+registeredId+'"'
+        buildConfigField 'boolean','PERSONAL_METADATA',providers.gradleProperty('personalMetadata').getOrElse(traktMode == 'Development' ? 'true' : 'false')
+        buildConfigField 'String','TRAKT_MODE','"'+traktMode+'"'
+    }
+    flavorDimensions 'screen'
+    productFlavors {
+        tv { dimension 'screen'; buildConfigField 'boolean','TELEVISION','true' }
+        mobile { dimension 'screen'; buildConfigField 'boolean','TELEVISION','false' }
+    }
+    signingConfigs {
+        release {
+            def ksPropsFile = file('/data/data/com.termux/files/home/scorecinema/keystore/keystore.properties')
+            if (ksPropsFile.exists()) {
+                def props = new java.util.Properties()
+                ksPropsFile.withInputStream { props.load(it) }
+                storeFile file(props['storeFile'])
+                storePassword props['storePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget='17' }
+    packaging { resources.excludes += ['META-INF/DEPENDENCIES','META-INF/INDEX.LIST'] }
+}
+dependencies {
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:okhttp-tls:4.12.0'
+    // The Live library includes the approved jsoup JAR.
+    tvImplementation files('../../app/build/outputs/aar/app-tv-release.aar')
+    mobileImplementation files('../../app/build/outputs/aar/app-mobile-release.aar')
+    mobileImplementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
+    implementation 'androidx.core:core:1.9.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.0'
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.room:room-ktx:2.6.1'
+    implementation 'androidx.datastore:datastore-preferences:1.1.1'
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+    implementation 'androidx.media3:media3-datasource-okhttp:1.8.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    constraints { implementation 'androidx.collection:collection:1.2.0'; implementation 'com.google.guava:guava:33.7.2-android' }
+    implementation 'androidx.media3:media3-exoplayer:1.8.0'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.8.0'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.8.0'
+    implementation 'androidx.media3:media3-ui:1.8.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'org.json:json:20240303'
+}
+apply from: rootProject.file('tools/runtime-sources.gradle')

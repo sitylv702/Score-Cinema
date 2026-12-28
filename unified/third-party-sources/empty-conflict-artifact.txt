@@ -1,0 +1,2 @@
+com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+The published marker JAR has no Java class files and no executable source. Its published POM is included.

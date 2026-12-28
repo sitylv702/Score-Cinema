@@ -1,0 +1,14 @@
+Score Cinema On Demand — Nuvio layout adaptations, December 2026
+
+NuvioTV https://github.com/NuvioMedia/NuvioTV/tree/638f24ad0c60e6fbd8de3fde83baea563abbc64d
+HeroCarousel.kt
+HeroSection.kt
+FocusRestoreUtils.kt
+HeroBackdropState.kt
+
+NuvioMobile https://github.com/NuvioMedia/NuvioMobile/tree/a0b9ed9e1978ac724a6b90aa563c8475f44eb034
+DetailHero.kt
+BackdropFocus.kt
+ArtworkBackdrop.kt
+
+The upstream components and their copyright notices are included in the development source under licensing/Nuvio-layout. Their GPL version 3 license is reproduced there and in GPL-3.0.txt. The WebView adaptations in cinema.js, cinema.css, featured.js, and tv-remote.js cover single-backdrop rendering, horizontal focus analysis, layered contrast and bounded focus restoration. These adaptations are distributed under GPL version 3. Source for this release accompanies both APKs.

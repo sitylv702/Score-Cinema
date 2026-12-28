@@ -1,0 +1,1631 @@
+{
+ "nflboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2026,
+     "startDate": "2026-08-06T07:00Z",
+     "endDate": "2027-02-16T07:59Z",
+     "displayName": "2026",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": [
+   {
+    "date": "2026-12-15T01:15Z",
+    "id": "401873123",
+    "season": {
+     "year": 2026,
+     "type": 2,
+     "slug": "regular-season"
+    },
+    "week": {
+     "number": 14
+    },
+    "status": {
+     "clock": 0.0,
+     "displayClock": "0:00",
+     "period": 0,
+     "type": {
+      "id": "1",
+      "name": "STATUS_SCHEDULED",
+      "state": "pre",
+      "completed": false,
+      "description": "Scheduled",
+      "detail": "Mon, December 14th at 8:15 PM EST",
+      "shortDetail": "12/14 - 8:15 PM EST"
+     }
+    },
+    "competitions": [
+     {
+      "id": "401873123",
+      "date": "2026-12-15T01:15Z",
+      "status": {
+       "clock": 0.0,
+       "displayClock": "0:00",
+       "period": 0,
+       "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Mon, December 14th at 8:15 PM EST",
+        "shortDetail": "12/14 - 8:15 PM EST"
+       },
+       "isTBDFlex": false
+      },
+      "broadcasts": [
+       {
+        "market": "national",
+        "names": [
+         "ESPN"
+        ]
+       }
+      ],
+      "competitors": [
+       {
+        "id": "30",
+        "homeAway": "home",
+        "team": {
+         "id": "30",
+         "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+         "name": "Jaguars",
+         "abbreviation": "JAX",
+         "displayName": "Jacksonville Jaguars"
+        },
+        "leaders": [
+         {
+          "leaders": [
+           {
+            "athlete": {
+             "team": {
+              "id": "30"
+             },
+             "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4360310.png",
+             "active": true,
+             "id": "4360310",
+             "displayName": "Trevor Lawrence"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "23",
+        "homeAway": "away",
+        "team": {
+         "id": "23",
+         "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+         "name": "Steelers",
+         "abbreviation": "PIT",
+         "displayName": "Pittsburgh Steelers"
+        },
+        "leaders": [
+         {
+          "leaders": [
+           {
+            "athlete": {
+             "team": {
+              "id": "23"
+             },
+             "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/8439.png",
+             "active": true,
+             "id": "8439",
+             "displayName": "Aaron Rodgers"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2026-12-14T01:20Z",
+    "id": "401873122",
+    "season": {
+     "year": 2026,
+     "type": 2,
+     "slug": "regular-season"
+    },
+    "week": {
+     "number": 14
+    },
+    "status": {
+     "clock": 0.0,
+     "displayClock": "0:00",
+     "period": 4,
+     "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     }
+    },
+    "competitions": [
+     {
+      "id": "401873122",
+      "date": "2026-12-14T01:20Z",
+      "status": {
+       "clock": 0.0,
+       "displayClock": "0:00",
+       "period": 4,
+       "type": {
+        "id": "3",
+        "name": "STATUS_FINAL",
+        "state": "post",
+        "completed": true,
+        "description": "Final",
+        "detail": "Final",
+        "shortDetail": "Final"
+       },
+       "isTBDFlex": false
+      },
+      "broadcasts": [
+       {
+        "market": "national",
+        "names": [
+         "NBC"
+        ]
+       }
+      ],
+      "competitors": [
+       {
+        "id": "9",
+        "homeAway": "home",
+        "team": {
+         "id": "9",
+         "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
+         "name": "Packers",
+         "abbreviation": "GB",
+         "displayName": "Green Bay Packers"
+        }
+       },
+       {
+        "id": "2",
+        "homeAway": "away",
+        "team": {
+         "id": "2",
+         "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+         "name": "Bills",
+         "abbreviation": "BUF",
+         "displayName": "Buffalo Bills"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511": {
+  "id": "3915511",
+  "displayName": "Joe Burrow",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3915511.png",
+   "alt": "Joe Burrow"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4429795": {
+  "id": "4429795",
+  "displayName": "Jahmyr Gibbs",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429795.png",
+   "alt": "Jahmyr Gibbs"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4430878": {
+  "id": "4430878",
+  "displayName": "Jaxon Smith-Njigba",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png",
+   "alt": "Jaxon Smith-Njigba"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4240754": {
+  "id": "4240754",
+  "displayName": "Boye Mafe",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4240754.png",
+   "alt": "Boye Mafe"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "passingYards",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/teams/4?lang=en&region=us"
+      },
+      "value": 3759.0,
+      "displayValue": "3759"
+     }
+    ]
+   },
+   {
+    "name": "rushingYards",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4429795?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/teams/8?lang=en&region=us"
+      },
+      "value": 1337.0,
+      "displayValue": "1337"
+     }
+    ]
+   },
+   {
+    "name": "receivingYards",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4430878?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/teams/26?lang=en&region=us"
+      },
+      "value": 1548.0,
+      "displayValue": "1548"
+     }
+    ]
+   },
+   {
+    "name": "sacks",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4240754?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/teams/4?lang=en&region=us"
+      },
+      "value": 13.5,
+      "displayValue": "14"
+     }
+    ]
+   }
+  ]
+ },
+ "marks": [
+  {
+   "id": "4",
+   "displayName": "Cincinnati Bengals",
+   "abbreviation": "CIN",
+   "logos": [
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/cin.png",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
+     "rel": [
+      "full",
+      "scoreboard"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/cin.png",
+     "rel": [
+      "full",
+      "scoreboard",
+      "dark"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/grayscale.png",
+     "rel": [
+      "full",
+      "grayscale"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/primary_logo_on_white_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_white_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/primary_logo_on_black_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_black_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/primary_logo_on_primary_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_primary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/primary_logo_on_secondary_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_secondary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/primary_logo_black.png",
+     "rel": [
+      "full",
+      "primary_logo_black"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/primary_logo_white.png",
+     "rel": [
+      "full",
+      "primary_logo_white"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/secondary_logo_on_white_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_white_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/secondary_logo_on_black_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_black_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/secondary_logo_on_primary_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_primary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/secondary_logo_on_secondary_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_secondary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/secondary_logo_black.png",
+     "rel": [
+      "full",
+      "secondary_logo_black"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/75b8623b-8926-b411-0476-3d3602b78523/logos/secondary_logo_white.png",
+     "rel": [
+      "full",
+      "secondary_logo_white"
+     ],
+     "width": 4096
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "displayName": "Detroit Lions",
+   "abbreviation": "DET",
+   "logos": [
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/det.png",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
+     "rel": [
+      "full",
+      "scoreboard"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/det.png",
+     "rel": [
+      "full",
+      "scoreboard",
+      "dark"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/grayscale.png",
+     "rel": [
+      "full",
+      "grayscale"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/primary_logo_on_white_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_white_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/primary_logo_on_black_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_black_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/primary_logo_on_primary_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_primary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/primary_logo_on_secondary_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_secondary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/primary_logo_black.png",
+     "rel": [
+      "full",
+      "primary_logo_black"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/primary_logo_white.png",
+     "rel": [
+      "full",
+      "primary_logo_white"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/secondary_logo_on_white_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_white_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/secondary_logo_on_black_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_black_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/secondary_logo_on_primary_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_primary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/secondary_logo_on_secondary_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_secondary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/secondary_logo_black.png",
+     "rel": [
+      "full",
+      "secondary_logo_black"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/56caffee-178d-f6f2-a076-b277486b8c32/logos/secondary_logo_white.png",
+     "rel": [
+      "full",
+      "secondary_logo_white"
+     ],
+     "width": 4096
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "displayName": "Seattle Seahawks",
+   "abbreviation": "SEA",
+   "logos": [
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/sea.png",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
+     "rel": [
+      "full",
+      "scoreboard"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sea.png",
+     "rel": [
+      "full",
+      "scoreboard",
+      "dark"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 500,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/grayscale.png",
+     "rel": [
+      "full",
+      "grayscale"
+     ],
+     "width": 500
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/primary_logo_on_white_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_white_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/primary_logo_on_black_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_black_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/primary_logo_on_primary_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_primary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/primary_logo_on_secondary_color.png",
+     "rel": [
+      "full",
+      "primary_logo_on_secondary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/primary_logo_black.png",
+     "rel": [
+      "full",
+      "primary_logo_black"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/primary_logo_white.png",
+     "rel": [
+      "full",
+      "primary_logo_white"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/secondary_logo_on_white_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_white_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/secondary_logo_on_black_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_black_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/secondary_logo_on_primary_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_primary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/secondary_logo_on_secondary_color.png",
+     "rel": [
+      "full",
+      "secondary_logo_on_secondary_color"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/secondary_logo_black.png",
+     "rel": [
+      "full",
+      "secondary_logo_black"
+     ],
+     "width": 4096
+    },
+    {
+     "alt": "",
+     "height": 4096,
+     "href": "https://a.espncdn.com/guid/3767a23c-a17d-294f-288a-9086ad1f0680/logos/secondary_logo_white.png",
+     "rel": [
+      "full",
+      "secondary_logo_white"
+     ],
+     "width": 4096
+    }
+   ]
+  }
+ ],
+ "nbaboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-30T07:00Z",
+     "endDate": "2027-06-26T06:59Z",
+     "displayName": "2026-27",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3945274": {
+  "id": "3945274",
+  "displayName": "Luka Doncic",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
+   "alt": "Luka Doncic"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4871145": {
+  "id": "4871145",
+  "displayName": "Josh Giddey",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
+   "alt": "Josh Giddey"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3136195": {
+  "id": "3136195",
+  "displayName": "Karl-Anthony Towns",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png",
+   "alt": "Karl-Anthony Towns"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/6450": {
+  "id": "6450",
+  "displayName": "Kawhi Leonard",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
+   "alt": "Kawhi Leonard"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "pointsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3945274?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/13?lang=en&region=us"
+      },
+      "value": 35.85714340209961,
+      "displayValue": "35.9"
+     }
+    ]
+   },
+   {
+    "name": "assistsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/4871145?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/4?lang=en&region=us"
+      },
+      "value": 9.0,
+      "displayValue": "9.0"
+     }
+    ]
+   },
+   {
+    "name": "reboundsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/3136195?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+      },
+      "value": 13.217391014099121,
+      "displayValue": "13.2"
+     }
+    ]
+   },
+   {
+    "name": "stealsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/athletes/6450?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/teams/28?lang=en&region=us"
+      },
+      "value": 3.5,
+      "displayValue": "3.5"
+     }
+    ]
+   }
+  ]
+ },
+ "mlbboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2027,
+     "startDate": "2027-02-18T08:00Z",
+     "endDate": "2027-12-11T07:59Z",
+     "displayName": "2027",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/36018": {
+  "id": "36018",
+  "displayName": "Yordan Alvarez",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/mlb/players/full/36018.png",
+   "alt": "Yordan Alvarez"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/33712": {
+  "id": "33712",
+  "displayName": "Kyle Schwarber",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/mlb/players/full/33712.png",
+   "alt": "Kyle Schwarber"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/4345070": {
+  "id": "4345070",
+  "displayName": "Alec Burleson",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/mlb/players/full/4345070.png",
+   "alt": "Alec Burleson"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/5080761": {
+  "id": "5080761",
+  "displayName": "Jacob Misiorowski",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/mlb/players/full/5080761.png",
+   "alt": "Jacob Misiorowski"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "avg",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/36018?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/teams/18?lang=en&region=us"
+      },
+      "value": 0.3156965970993042,
+      "displayValue": "179-567, 42 HR, 3B, 34 2B, 106 RBI, 105 R, 109 BB, SB, 120 K"
+     }
+    ]
+   },
+   {
+    "name": "homeRuns",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/33712?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/teams/22?lang=en&region=us"
+      },
+      "value": 45.0,
+      "displayValue": "135-581, 45 HR, 3B, 20 2B, 97 RBI, 95 R, 105 BB, 3 SB, 220 K"
+     }
+    ]
+   },
+   {
+    "name": "RBIs",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/4345070?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/teams/24?lang=en&region=us"
+      },
+      "value": 116.0,
+      "displayValue": "169-605, 26 HR, 3B, 37 2B, 116 RBI, 89 R, 55 BB, 4 SB, 121 K"
+     }
+    ]
+   },
+   {
+    "name": "strikeouts",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/athletes/5080761?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/2026/teams/8?lang=en&region=us"
+      },
+      "value": 252.0,
+      "displayValue": "174.2 IP, 35 ER, 96 H, 252 K, 44 BB"
+     }
+    ]
+   }
+  ]
+ },
+ "nhlboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-15T07:00Z",
+     "endDate": "2027-07-01T06:59Z",
+     "displayName": "2026-27",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3114727": {
+  "id": "3114727",
+  "displayName": "Leon Draisaitl",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3114727.png",
+   "alt": "Leon Draisaitl"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3895074": {
+  "id": "3895074",
+  "displayName": "Connor McDavid",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3895074.png",
+   "alt": "Connor McDavid"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3069285": {
+  "id": "3069285",
+  "displayName": "Linus Ullmark",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nhl/players/full/3069285.png",
+   "alt": "Linus Ullmark"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "goals",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3114727?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/teams/6?lang=en&region=us"
+      },
+      "value": 29.0,
+      "displayValue": "29"
+     }
+    ]
+   },
+   {
+    "name": "assists",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3895074?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/teams/6?lang=en&region=us"
+      },
+      "value": 53.0,
+      "displayValue": "53"
+     }
+    ]
+   },
+   {
+    "name": "points",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3895074?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/teams/6?lang=en&region=us"
+      },
+      "value": 74.0,
+      "displayValue": "74"
+     }
+    ]
+   },
+   {
+    "name": "savePct",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/athletes/3069285?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/2027/teams/14?lang=en&region=us"
+      },
+      "value": 0.932,
+      "displayValue": ".932"
+     }
+    ]
+   }
+  ]
+ },
+ "wnbaboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2026,
+     "startDate": "2026-04-03T07:00Z",
+     "endDate": "2026-11-05T07:59Z",
+     "displayName": "2026",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/3149391": {
+  "id": "3149391",
+  "displayName": "A'ja Wilson",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/wnba/players/full/3149391.png",
+   "alt": "A'ja Wilson"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/2529140": {
+  "id": "2529140",
+  "displayName": "Alyssa Thomas",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/wnba/players/full/2529140.png",
+   "alt": "Alyssa Thomas"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/4433402": {
+  "id": "4433402",
+  "displayName": "Angel Reese",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/wnba/players/full/4433402.png",
+   "alt": "Angel Reese"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/4398674": {
+  "id": "4398674",
+  "displayName": "Rhyne Howard",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/wnba/players/full/4398674.png",
+   "alt": "Rhyne Howard"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "pointsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/3149391?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/teams/17?lang=en&region=us"
+      },
+      "value": 26.170732498168945,
+      "displayValue": "26.2"
+     }
+    ]
+   },
+   {
+    "name": "assistsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/2529140?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/teams/11?lang=en&region=us"
+      },
+      "value": 8.523809432983398,
+      "displayValue": "8.5"
+     }
+    ]
+   },
+   {
+    "name": "reboundsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/4433402?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/teams/20?lang=en&region=us"
+      },
+      "value": 12.116278648376465,
+      "displayValue": "12.1"
+     }
+    ]
+   },
+   {
+    "name": "stealsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/athletes/4398674?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/2026/teams/20?lang=en&region=us"
+      },
+      "value": 2.302325487136841,
+      "displayValue": "2.3"
+     }
+    ]
+   }
+  ]
+ },
+ "college-footballboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2026,
+     "startDate": "2026-02-01T08:00Z",
+     "endDate": "2027-01-28T07:59Z",
+     "displayName": "2026",
+     "type": {
+      "id": "3",
+      "type": 3,
+      "name": "Postseason",
+      "abbreviation": "post"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5153708": {
+  "id": "5153708",
+  "displayName": "Keali'i Ah Yat",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5153708.png",
+   "alt": "Keali'i Ah Yat"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5152699": {
+  "id": "5152699",
+  "displayName": "Luke Yoder",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5152699.png",
+   "alt": "Luke Yoder"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5079720": {
+  "id": "5079720",
+  "displayName": "Jeremiah Smith",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+   "alt": "Jeremiah Smith"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5301615": {
+  "id": "5301615",
+  "displayName": "Khalid Bueno",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5301615.png",
+   "alt": "Khalid Bueno"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "passingYards",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5153708?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/teams/149?lang=en&region=us"
+      },
+      "value": 4047.0,
+      "displayValue": "4047"
+     }
+    ]
+   },
+   {
+    "name": "rushingYards",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5152699?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/teams/2329?lang=en&region=us"
+      },
+      "value": 1910.0,
+      "displayValue": "1910"
+     }
+    ]
+   },
+   {
+    "name": "receivingYards",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5079720?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/teams/194?lang=en&region=us"
+      },
+      "value": 1572.0,
+      "displayValue": "1572"
+     }
+    ]
+   },
+   {
+    "name": "sacks",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/athletes/5301615?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/teams/2619?lang=en&region=us"
+      },
+      "value": 17.5,
+      "displayValue": "18"
+     }
+    ]
+   }
+  ]
+ },
+ "mens-college-basketballboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2027,
+     "startDate": "2026-07-13T07:00Z",
+     "endDate": "2027-04-07T06:59Z",
+     "displayName": "2026-27",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5250851": {
+  "id": "5250851",
+  "displayName": "Issac Lane"
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5481247": {
+  "id": "5481247",
+  "displayName": "T.J. Oliver"
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5105848": {
+  "id": "5105848",
+  "displayName": "Demetrius Lilley",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105848.png",
+   "alt": "Demetrius Lilley"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5477113": {
+  "id": "5477113",
+  "displayName": "Dimetri Iafrate"
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "pointsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5250851?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/teams/128344?lang=en&region=us"
+      },
+      "value": 35.0,
+      "displayValue": "35.0"
+     }
+    ]
+   },
+   {
+    "name": "assistsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5481247?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/teams/131614?lang=en&region=us"
+      },
+      "value": 10.0,
+      "displayValue": "10.0"
+     }
+    ]
+   },
+   {
+    "name": "reboundsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5105848?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/teams/2066?lang=en&region=us"
+      },
+      "value": 14.727272987365723,
+      "displayValue": "14.7"
+     }
+    ]
+   },
+   {
+    "name": "stealsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/athletes/5477113?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/teams/111242?lang=en&region=us"
+      },
+      "value": 6.0,
+      "displayValue": "6.0"
+     }
+    ]
+   }
+  ]
+ },
+ "womens-college-basketballboard": {
+  "leagues": [
+   {
+    "season": {
+     "year": 2027,
+     "startDate": "2026-07-13T07:00Z",
+     "endDate": "2027-04-07T06:59Z",
+     "displayName": "2026-27",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg"
+     }
+    }
+   }
+  ],
+  "events": []
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5177239": {
+  "id": "5177239",
+  "displayName": "Elif Bayrak",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5177239.png",
+   "alt": "Elif Bayrak"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5318001": {
+  "id": "5318001",
+  "displayName": "Shay Hunter"
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5323552": {
+  "id": "5323552",
+  "displayName": "Mikiyah Mallett"
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5178462": {
+  "id": "5178462",
+  "displayName": "Taryn Hamling",
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178462.png",
+   "alt": "Taryn Hamling"
+  }
+ },
+ "https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/types/2/leaders": {
+  "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/types/2/leaders?lang=en&region=us",
+  "categories": [
+   {
+    "name": "pointsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5177239?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/53?lang=en&region=us"
+      },
+      "value": 31.0,
+      "displayValue": "31.0"
+     }
+    ]
+   },
+   {
+    "name": "assistsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5318001?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/2695?lang=en&region=us"
+      },
+      "value": 9.0,
+      "displayValue": "9.0"
+     }
+    ]
+   },
+   {
+    "name": "reboundsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5323552?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/2129?lang=en&region=us"
+      },
+      "value": 18.0,
+      "displayValue": "18.0"
+     }
+    ]
+   },
+   {
+    "name": "stealsPerGame",
+    "leaders": [
+     {
+      "athlete": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/athletes/5178462?lang=en&region=us"
+      },
+      "team": {
+       "$ref": "http://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/2027/teams/568?lang=en&region=us"
+      },
+      "value": 6.0,
+      "displayValue": "6.0"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "airdate": "2026-12-14",
+    "airstamp": "2026-12-14T00:00:00+00:00",
+    "season": 3,
+    "number": 7,
+    "type": "regular",
+    "id": 3860800,
+    "_embedded": {
+      "show": {
+        "id": 80844,
+        "type": "Scripted",
+        "name": "Райский",
+        "genres": [],
+        "language": "Russian",
+        "externals": {
+          "tvrage": null,
+          "thetvdb": 456638,
+          "imdb": null
+        },
+        "premiered": "2024-11-12"
+      }
+    }
+  },
+  {
+    "airdate": "2026-12-14",
+    "airstamp": "2026-12-14T05:00:00+00:00",
+    "season": 4,
+    "number": 14,
+    "type": "regular",
+    "id": 3800090,
+    "_embedded": {
+      "show": {
+        "id": 65413,
+        "type": "Reality",
+        "name": "24-stjerners julekalender",
+        "genres": [],
+        "language": "Norwegian",
+        "externals": {
+          "tvrage": null,
+          "thetvdb": 427954,
+          "imdb": "tt24077200"
+        },
+        "premiered": "2022-12-01"
+      }
+    }
+  },
+  {
+    "airdate": "2026-12-14",
+    "airstamp": "2026-12-14T06:00:00+00:00",
+    "season": 26,
+    "number": 1,
+    "type": "regular",
+    "id": 3849284,
+    "_embedded": {
+      "show": {
+        "id": 20178,
+        "type": "Documentary",
+        "name": "Animal Park",
+        "genres": [
+          "Nature"
+        ],
+        "language": "English",
+        "externals": {
+          "tvrage": null,
+          "thetvdb": 157571,
+          "imdb": "tt0424601"
+        },
+        "premiered": "2000-07-10"
+      }
+    }
+  }
+]

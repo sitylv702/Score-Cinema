@@ -1,0 +1,533 @@
+[
+  {
+    "coordinate": "androidx.annotation:annotation-experimental:1.3.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-experimental/1.3.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.annotation:annotation-jvm:1.7.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.7.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.arch.core:core-common:2.2.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/arch/core/core-common/2.2.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.arch.core:core-runtime:2.2.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/arch/core/core-runtime/2.2.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.collection:collection:1.2.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/collection/collection/1.2.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.concurrent:concurrent-futures:1.0.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/concurrent/concurrent-futures/1.0.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.core:core-ktx:1.9.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.9.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.core:core:1.9.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/core/core/1.9.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.customview:customview-poolingcontainer:1.0.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/customview/customview-poolingcontainer/1.0.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.customview:customview:1.0.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/customview/customview/1.0.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.datastore:datastore-android:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.datastore:datastore-core-android:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.datastore:datastore-core-okio-jvm:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.datastore:datastore-preferences-android:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.datastore:datastore-preferences-core-jvm:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-jvm/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.exifinterface:exifinterface:1.3.6",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/exifinterface/exifinterface/1.3.6/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-common:2.5.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.5.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.5.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core/2.5.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-livedata:2.5.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata/2.5.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-runtime:2.5.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.5.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.lifecycle:lifecycle-service:2.5.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-service/2.5.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-common:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-common/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-container:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-container/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-database:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-database/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-datasource-okhttp:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-datasource-okhttp/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-datasource:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-datasource/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-decoder:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-decoder/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-exoplayer-dash:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer-dash/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-exoplayer-hls:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer-hls/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-exoplayer:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-extractor:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-extractor/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.media3:media3-ui:1.8.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-ui/1.8.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.recyclerview:recyclerview:1.3.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/recyclerview/recyclerview/1.3.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.room:room-common:2.6.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/room/room-common/2.6.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.room:room-ktx:2.6.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/room/room-ktx/2.6.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.room:room-runtime:2.6.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/room/room-runtime/2.6.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.sqlite:sqlite-framework:2.4.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite-framework/2.4.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.sqlite:sqlite:2.4.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/sqlite/sqlite/2.4.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.startup:startup-runtime:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.tracing:tracing:1.0.0",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.0.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/versionedparcelable/versionedparcelable/1.1.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.work:work-runtime-ktx:2.9.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime-ktx/2.9.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "androidx.work:work-runtime:2.9.1",
+    "url": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime/2.9.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.android.tools:desugar_jdk_libs_configuration_nio:2.1.5",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/desugar_jdk_libs_configuration_nio/2.1.5/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "HTTP Error 404: Not Found"
+    },
+    "sourceInRelease": "licensing/r8-desugar-configuration-source.zip and licensing/r8-desugar-configuration.json"
+  },
+  {
+    "coordinate": "com.android.tools:desugar_jdk_libs_nio:2.1.5",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/desugar_jdk_libs_nio/2.1.5/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "HTTP Error 404: Not Found"
+    },
+    "sourceInRelease": "licensing/desugar-jdk-libs-2.1.5-source.zip"
+  },
+  {
+    "coordinate": "com.google.code.gson:gson:2.11.0",
+    "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.google.errorprone:error_prone_annotations:2.27.0",
+    "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.google.guava:failureaccess:1.0.3",
+    "url": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.google.guava:guava:33.7.2-android",
+    "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-android/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+    "url": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "HTTP Error 404: Not Found"
+    },
+    "implementation": "empty conflict-resolution component (no compiled functionality)"
+  },
+  {
+    "coordinate": "com.google.zxing:core:3.5.3",
+    "url": "https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.3/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.squareup.okhttp3:okhttp-tls:4.12.0",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-tls/4.12.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.squareup.okhttp3:okhttp:4.12.0",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "com.squareup.okio:okio-jvm:3.6.0",
+    "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.6.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-android-extensions-runtime:1.9.22",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-android-extensions-runtime/1.9.22/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-parcelize-runtime:1.9.22",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-parcelize-runtime/1.9.22/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.10/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.10/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.3.0",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.8.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.1",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.9.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.9.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jetbrains:annotations:23.0.0",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jsoup:jsoup:1.24.1",
+    "url": "https://repo.maven.apache.org/maven2/org/jsoup/jsoup/1.24.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  },
+  {
+    "coordinate": "org.jspecify:jspecify:1.0.1",
+    "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/",
+    "files": {
+      ".pom": "included",
+      "-sources.jar": "included"
+    }
+  }
+]

@@ -1,0 +1,39 @@
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+ <yt:channelId>qFMzb-4AUf6WAIbl132QKA</yt:channelId>
+ <entry>
+  <yt:videoId>ttVNuE50tYc</yt:videoId>
+  <yt:channelId>UCqFMzb-4AUf6WAIbl132QKA</yt:channelId>
+  <title>Lightning vs. Blues | NHL Highlights | Dec 13, 2026</title>
+  <published>2026-12-14T04:10:10+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i1.ytimg.com/vi/ttVNuE50tYc/hqdefault.jpg" width="480" height="360" />
+   </media:group>
+ </entry>
+ <entry>
+  <yt:videoId>SU1PMxwim8c</yt:videoId>
+  <yt:channelId>UCqFMzb-4AUf6WAIbl132QKA</yt:channelId>
+  <title>Ducks vs. Maple Leafs | NHL Highlights | Dec 13, 2026</title>
+  <published>2026-12-14T02:56:30+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i4.ytimg.com/vi/SU1PMxwim8c/hqdefault.jpg" width="480" height="360" />
+   </media:group>
+ </entry>
+ <entry>
+  <yt:videoId>oQcmEEtz0Lc</yt:videoId>
+  <yt:channelId>UCqFMzb-4AUf6WAIbl132QKA</yt:channelId>
+  <title>Blue Jackets vs. Rangers | NHL Highlights | Dec 13, 2026</title>
+  <published>2026-12-14T02:04:10+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i4.ytimg.com/vi/oQcmEEtz0Lc/hqdefault.jpg" width="480" height="360" />
+   </media:group>
+ </entry>
+ <entry>
+  <yt:videoId>XMvKDrv1xqE</yt:videoId>
+  <yt:channelId>UCqFMzb-4AUf6WAIbl132QKA</yt:channelId>
+  <title>Bruins vs. Hurricanes | NHL Highlights | Dec 13, 2026</title>
+  <published>2026-12-13T21:06:31+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i1.ytimg.com/vi/XMvKDrv1xqE/hqdefault.jpg" width="480" height="360" />
+   </media:group>
+ </entry>
+ </feed>

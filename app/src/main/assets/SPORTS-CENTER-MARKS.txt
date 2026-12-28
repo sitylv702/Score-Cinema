@@ -1,0 +1,7 @@
+Elite Sports Center | Browse by League
+NFL, NBA, MLB, NHL, WNBA, UFC and PGA Tour marks use the existing ESPN league images. All league marks belong to their respective owners.
+NCAA mark from https://commons.wikimedia.org/wiki/File:NCAA_logo.svg
+NASCAR wordmark from https://commons.wikimedia.org/wiki/File:NASCAR_logo_2017.svg (light lettering).
+Soccer ball from https://commons.wikimedia.org/wiki/File:Soccerball.svg
+Boxing Glove, Twemoji by Twitter and other contributors. Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+https://github.com/twitter/twemoji/blob/master/assets/svg/1f94a.svg (rotated and mirrored in an Android vector).

@@ -1,0 +1,242 @@
+[
+  {
+    "component": "androidx.annotation:annotation-experimental:1.3.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.annotation:annotation-jvm:1.7.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.arch.core:core-common:2.2.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.arch.core:core-runtime:2.2.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.collection:collection:1.2.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.concurrent:concurrent-futures:1.0.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.core:core-ktx:1.9.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.core:core:1.9.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.core:core:1.9.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.customview:customview-poolingcontainer:1.0.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.customview:customview:1.0.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.datastore:datastore-android:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.datastore:datastore-core-android:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.datastore:datastore-core-okio-jvm:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.datastore:datastore-preferences-android:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.datastore:datastore-preferences-core-jvm:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.exifinterface:exifinterface:1.3.6",
+    "advisories": []
+  },
+  {
+    "component": "androidx.lifecycle:lifecycle-common:2.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.lifecycle:lifecycle-livedata-core:2.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.lifecycle:lifecycle-livedata:2.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.lifecycle:lifecycle-runtime:2.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.lifecycle:lifecycle-service:2.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-common:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-container:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-database:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-datasource-okhttp:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-datasource:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-decoder:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-exoplayer-hls:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-exoplayer:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-extractor:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media3:media3-ui:1.5.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.media:media:1.7.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.recyclerview:recyclerview:1.3.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.room:room-common:2.6.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.room:room-ktx:2.6.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.room:room-runtime:2.6.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.sqlite:sqlite-framework:2.4.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.sqlite:sqlite:2.4.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.startup:startup-runtime:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.tracing:tracing:1.0.0",
+    "advisories": []
+  },
+  {
+    "component": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.work:work-runtime-ktx:2.9.1",
+    "advisories": []
+  },
+  {
+    "component": "androidx.work:work-runtime:2.9.1",
+    "advisories": []
+  },
+  {
+    "component": "com.google.guava:failureaccess:1.0.3",
+    "advisories": []
+  },
+  {
+    "component": "com.google.guava:guava:33.7.2-android",
+    "advisories": []
+  },
+  {
+    "component": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+    "advisories": []
+  },
+  {
+    "component": "com.squareup.okhttp3:okhttp:4.12.0",
+    "advisories": []
+  },
+  {
+    "component": "com.squareup.okio:okio-jvm:3.6.0",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlin:kotlin-android-extensions-runtime:1.9.22",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlin:kotlin-parcelize-runtime:1.9.22",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlin:kotlin-stdlib:2.0.21",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.1",
+    "advisories": []
+  },
+  {
+    "component": "org.jetbrains:annotations:23.0.0",
+    "advisories": []
+  },
+  {
+    "component": "org.jsoup:jsoup:1.24.1",
+    "advisories": []
+  },
+  {
+    "component": "org.jspecify:jspecify:1.0.1",
+    "advisories": []
+  },
+  {
+    "component": "com.android.tools:desugar_jdk_libs_nio:2.1.5",
+    "advisories": []
+  }
+]

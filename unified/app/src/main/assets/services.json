@@ -1,0 +1,71 @@
+{
+  "package": "com.niteowltv.ondemand",
+  "version": "1.1.2",
+  "region": "US",
+  "refreshZone": "America/Los_Angeles",
+  "services": [
+    {
+      "id": "netflix",
+      "label": "Netflix",
+      "website": "https://www.netflix.com",
+      "accent": "#961222",
+      "logo": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.png"
+    },
+    {
+      "id": "prime-video",
+      "label": "Prime Video",
+      "website": "https://www.primevideo.com",
+      "accent": "#15487a",
+      "logo": "https://m.media-amazon.com/images/G/01/digital/video/DVUI/favicons/favicon-196x196.png"
+    },
+    {
+      "id": "disney-plus",
+      "label": "Disney+",
+      "website": "https://www.disneyplus.com",
+      "accent": "#203669",
+      "logo": "https://static-assets.bamgrid.com/product/disneyplus/favicons/disPlus-favicon-180x180.7d56f648dc95f591721935193bc827cb.png"
+    },
+    {
+      "id": "hbo-max",
+      "label": "HBO Max",
+      "website": "https://www.hbomax.com",
+      "accent": "#382d8f",
+      "logo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/29/34/d1/2934d18a-6c09-e0ca-e38b-2e243c90fa8c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "apple-tv-plus",
+      "label": "Apple TV+",
+      "website": "https://tv.apple.com",
+      "accent": "#303849",
+      "logo": "https://tv.apple.com/assets/favicon/favicon-180.png"
+    },
+    {
+      "id": "paramount-plus",
+      "label": "Paramount+",
+      "website": "https://www.paramountplus.com",
+      "accent": "#103f9c",
+      "logo": "https://www.paramountplus.com/favicon.ico"
+    },
+    {
+      "id": "peacock",
+      "label": "Peacock",
+      "website": "https://www.peacocktv.com",
+      "accent": "#293238",
+      "logo": "https://www.peacocktv.com/static/toolkit/0.50.0/peacock/favicons/apple-touch-icon_180x180.png"
+    },
+    {
+      "id": "starz",
+      "label": "STARZ",
+      "website": "https://www.starz.com",
+      "accent": "#4c3b49",
+      "logo": "https://www.starz.com/assets/starz/images/favicon.ico"
+    },
+    {
+      "id": "discovery-plus",
+      "label": "Discovery+",
+      "website": "https://www.discoveryplus.com",
+      "accent": "#173f5e",
+      "logo": "https://www.discoveryplus.com/dotcom/img/dplus/apple-touch-icon.png"
+    }
+  ]
+}

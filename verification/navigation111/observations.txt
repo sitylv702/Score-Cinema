@@ -1,0 +1,111 @@
+Score Cinema 1.1.1  /  build 465  /  com.niteowltv.player
+Selected host test output and package checks. No physical-device results.
+Baseline source SHA-256  b05720f8f6f2658952c2132505d4be21d88a961ff87a1b94323bf5d9813a8ccd
+
+Shield  /  Robolectric
+1.1 reproduction
+ROUTE tv live sports -> sports flags=0
+OK (1 test)
+1.1.1 navigation
+ROUTE tv live sports -> sports-center flags=0
+ROUTE tv dashboard + dedicated browser + browser Sports + directory Back passed
+ROUTE tv Back -> Live, channel and category retained, focus=live-tab-sports
+ROUTE tv Menu + nested Menu + Favorites + Home tile and fallback passed
+OK (1 test)
+Live screen before and after Back matched, SHA-256  130eb85bc687f0b542a9c3215d79a766a88ddebd2c44d7730865549c8711e010
+PASS NavigationTest#dashboardCardsOpenCorrectDestination
+PASS EliteSportsDashboardTest#activePlayerBackAndDock
+PASS EliteSportsDashboardTest#shortcutsAndChannelsRestoreTheirCaller
+ROUTE tv command dock, Game Day, listings browser and both Fight Night routes passed
+PASS DashboardRoutes#globalShortcuts
+
+Shield  /  Package checks
+ScoreCinema-Shield-1.1.1.apk  82e7813a756a2a7e4136f6ff0387b7b4de72e60b4efa3d5e438ed540845edcdc
+manifest platinum_owl 0x7f0b0001 3
+manifest platinum_round 0x7f0b0002 2
+manifest platinum_tv 0x7f06009f 2
+unchanged assets 99 native libraries 4
+NAV DEX PlayerActivity navigateSection PlayerActivity openSection$default
+NAV DEX PlayerActivity navigateSection SportsCenter goToLanding$app_tvRelease
+NAV DEX SportsCenter channels$app_tvRelease SportsCenter open$default
+NAV DEX SportsCenter dashboardRoute$app_tvRelease SportsCenter goToLanding$app_tvRelease
+NAV DEX SportsCenter configure EliteSportsDashboard <init>
+NAV DEX PlayerActivity onStart PlayerActivity restoreBrowser
+NAV DEX MainActivity enter SportsCenter$Companion launch
+NAV DEX SportsCenter configure$lambda$26 View requestFocusFromTouch
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer$switchRows$rows$1 invokeSuspend EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+661 resource IDs preserved 418 resource configurations unchanged
+Shield signed manifests 464 -> 465, three launcher resources unchanged, in-app gate accepted upgrade and rejected older/equal versions
+OK (1 test)
+
+Phone  /  Robolectric
+1.1 reproduction
+ROUTE mobile live sports -> sports flags=0
+OK (1 test)
+1.1.1 navigation
+ROUTE mobile live sports -> sports-center flags=0
+ROUTE mobile dashboard + dedicated browser + browser Sports + directory Back passed
+ROUTE mobile Back -> Live, channel and category retained, focus=null
+ROUTE mobile Menu + nested Menu + Favorites + Home tile and fallback passed
+OK (1 test)
+Live screen before and after Back matched, SHA-256  cb51aa231d794a3495e0e898e9c2f7cd6184ac21819dd0d2b52b6dd302b342e9
+PASS NavigationTest#dashboardCardsOpenCorrectDestination
+PASS EliteSportsDashboardTest#activePlayerBackAndDock
+PASS EliteSportsDashboardTest#shortcutsAndChannelsRestoreTheirCaller
+ROUTE mobile command dock, Game Day, listings browser and both Fight Night routes passed
+PASS DashboardRoutes#globalShortcuts
+
+Phone  /  Package checks
+ScoreCinema-Phone-1.1.1.apk  e18075f52ed7c733b177011fe093971284b91ac1656178e1e2cc1e6a4063652a
+manifest platinum_owl 0x7f0d0001 3
+manifest platinum_round 0x7f0d0002 2
+manifest platinum_tv 0x7f070225 2
+unchanged assets 97 native libraries 4
+NAV DEX PlayerActivity navigateSection PlayerActivity openSection$default
+NAV DEX PlayerActivity navigateSection SportsCenter goToLanding$app_mobileRelease
+NAV DEX SportsCenter channels$app_mobileRelease SportsCenter open$default
+NAV DEX SportsCenter dashboardRoute$app_mobileRelease SportsCenter goToLanding$app_mobileRelease
+NAV DEX SportsCenter configure EliteSportsDashboard <init>
+NAV DEX PlayerActivity onStart PlayerActivity restoreBrowser
+NAV DEX MainActivity enter SportsCenter$Companion launch
+NAV DEX SportsCenter configure$lambda$26 View requestFocusFromTouch
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer$switchRows$rows$1 invokeSuspend EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+2563 resource IDs preserved 1608 resource configurations unchanged
+Phone signed manifests 464 -> 465, three launcher resources unchanged, in-app gate accepted upgrade and rejected older/equal versions
+OK (1 test)
+
+Native library archive checks
+tv 210 class files matched AAR
+mobile 210 class files matched AAR
+tv New player classes 1523 Room classes verified byte-for-byte 6 unchanged 1313 other changes 0
+mobile New player classes 1523 Room classes verified byte-for-byte 6 unchanged 1313 other changes 0
+Combined installer SHA-256  8143abcb1a4e622ca1c3a4fe97d94731b11c01da726bcfb0e52bc73b7c846b04
+
+Compiled input SHA-256
+07589297cc6aebc5f05294bca159eaff6d45af5c82b0ca3ea3055ed5e14f8193  GameDay.kt
+60c7cac60bff876368b5c19aaad51803d86d004e5ff258fc8092c42da8fc585b  SportsCenter.kt
+d66dc239649f6465881f329bec445563ef8320e2d1ce9e21c8d3df0d9150c008  NetworkScreen.kt
+dbab7253a3f1e9901b0985a7475c921250033426ea5372a91f5998914111aa88  PlayerActivity.kt
+e4978f3071742041ec9e92297fc58a3dee5fec2d5653d235eea80f5a9827debf  HomeActivity.kt

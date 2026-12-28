@@ -1,0 +1,267 @@
+'use strict';
+
+// Shared On Demand presentation. Native flavor selects remote or touch interaction.
+const tvRemote = (() => {
+ const touchLayout = !Owl.tv();
+ document.body.classList.add('odBrowser');
+ if(touchLayout)document.body.classList.add('odPhone');
+ const menu = by('menu');
+ const selector = 'button,input,textarea,select,[tabindex="0"]';
+ let previousContent = null, drawerReturn = null, picker = null, pickerTrigger = null;
+ let lastControl = null, lastScope = null;
+
+ function visible(node) {
+  return node && node.isConnected && !node.disabled && node.tabIndex >= 0 && node.getClientRects().length > 0;
+ }
+ function controls(scope) {
+  return Array.from(scope.querySelectorAll(selector)).filter(node => visible(node) &&
+   !node.matches('.featureDot,.featureArrow') &&
+   !(node.closest('.releaseCard') && node !== node.closest('.releaseCard') &&
+     node.closest('.releaseCard').getAttribute('aria-expanded') !== 'true'));
+ }
+ function focus(node) {
+  if (!visible(node)) return false;
+  okFocus(node);
+  const strip = node.closest('.strip');
+  if (strip) {
+   const box=node.getBoundingClientRect(), view=strip.getBoundingClientRect();
+   if(box.left < view.left+5) strip.scrollLeft += box.left-view.left-5;
+   else if(box.right > view.right-5) strip.scrollLeft += box.right-view.right+5;
+  }
+  const scroller = picker || (rail.contains(node)?rail:dialog.contains(node)?dialog:main.contains(node)?main:null);
+  if(scroller) {
+   const item=node.getBoundingClientRect(), bounds=scroller.getBoundingClientRect();
+   if(item.top < bounds.top+5) scroller.scrollTop += item.top-bounds.top-5;
+   else if(item.bottom > bounds.bottom-5) scroller.scrollTop += item.bottom-bounds.bottom+5;
+  }
+  return true;
+ }
+ function first(scope) { return focus(controls(scope)[0]); }
+ function drawer(open) {
+  if(open===document.body.classList.contains('drawer')) return;
+  if(open) drawerReturn = main.contains(document.activeElement)?document.activeElement:previousContent;
+  document.body.classList.toggle('drawer',open);
+  menu.setAttribute('aria-expanded',String(open)); browsingRail=false;
+  if(open && touchLayout) {notifyNavigation();return}
+  if(open) focus(nav.querySelector('.current') || nav.querySelector('button'));
+  else if(!touchLayout && !focus(drawerReturn)) focus(menu);
+  notifyNavigation();
+ }
+ function pageReady(page) {
+  previousContent=null;
+  if(touchLayout)return;
+  if(!first(page)) focus(menu);
+ }
+ function activeScope() {
+  return picker || (!shade.hidden ? dialog : navigationOpen() ? rail : main);
+ }
+ function restoreTrigger(trigger) {
+  if(focus(trigger))return;
+  if(!trigger)return;
+  const label=trigger.getAttribute('aria-label');
+  const match=controls(activeScope()).find(node=>label && node.getAttribute('aria-label')===label);
+  if(!focus(match))first(activeScope()) || focus(menu);
+ }
+ function closePicker() {
+  if(!picker)return false;
+  const anchor=pickerTrigger;picker.parentElement.remove();picker=null;pickerTrigger=null;
+  anchor.setAttribute('aria-expanded','false');restoreTrigger(anchor);notifyNavigation();return true;
+ }
+ function openPicker(anchor,title) {
+  const veil=el('div','tvPickerShade');picker=el('section','tvPicker');
+  picker.setAttribute('role','dialog');picker.setAttribute('aria-modal','true');picker.setAttribute('aria-label',title);
+  add(picker,el('h2','',title));add(veil,picker);add(document.body,veil);
+  pickerTrigger=anchor;anchor.setAttribute('aria-expanded','true');
+  veil.onclick=e=>{if(e.target===veil)closePicker()};notifyNavigation();return picker;
+ }
+ function trigger(label,action) {
+  const node=btn('',action,'act tvChoice');node.setAttribute('aria-label',label);
+  node.setAttribute('aria-haspopup','dialog');node.setAttribute('aria-expanded','false');return node;
+ }
+ function select(values,current,change,label) {
+  const options=values.map(v=>Array.isArray(v)?v:[v,v]);
+  const name=label||'Select';
+  const node=trigger(name,()=>{
+   const panel=openPicker(node,name);let selected=null;
+   options.forEach(([id,text])=>{
+    const option=btn(text,()=>{
+     const changed=node.value!==String(id);set(id);closePicker();
+     if(changed){const result=change(node.value);restoreTrigger(node);return result}
+    },'tvOption');
+    if(String(id)===node.value){option.setAttribute('aria-current','true');selected=option}
+    add(panel,option);
+   });focus(selected)||first(panel);
+  });
+  function set(id){const match=options.find(v=>String(v[0])===String(id))||options[0];node.value=match?String(match[0]):'';node.textContent=match?match[1]:name}
+  set(current);return node;
+ }
+ function date(label,initial) {
+  const node=trigger(label,()=>{
+   const panel=openPicker(node,label), base=node.value||pacificDay();
+   let month=base.slice(0,7)+'-01';
+   function pick(day){node.value=day;closePicker();if(node.onchange)node.onchange();restoreTrigger(node)}
+   function draw(selected){
+    clear(panel);add(panel,el('h2','',dateLabel(month,{month:'long',year:'numeric'})));
+    const tools=el('div','actions');add(panel,tools);
+    for(const [caption,delta] of [['Previous month',-1],['Next month',1]])add(tools,btn(caption,()=>{month=adjacentMonth(month,delta).slice(0,7)+'-01';draw(delta<0?'prev':'next')}));
+    add(tools,btn('Today',()=>pick(pacificDay())));
+    const days=el('div','monthGrid');add(panel,days);
+    for(let i=0;i<dayDate(month).getUTCDay();i++)add(days,el('span'));
+    const end=addDays(adjacentMonth(month,1),-1);
+    for(let d=month;d<=end;d=addDays(d,1)){const day=d,b=btn(String(+day.slice(-2)),()=>pick(day),'monthDay');b.dataset.day=day;add(days,b)}
+    const dest=selected==='prev'?tools.children[0]:selected==='next'?tools.children[1]:days.querySelector('[data-day="'+base+'"]');
+    focus(dest)||first(days);
+   }draw();
+  });
+  let value='';Object.defineProperty(node,'value',{get:()=>value,set:x=>{value=x||'';node.textContent=value||label}});
+  node.value=initial;return node;
+ }
+ function prepareCard(card,name) {
+  card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label',name);
+  card.setAttribute('aria-expanded','false');
+  card.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
+  card.addEventListener('click',e=>{
+   if(card.getAttribute('aria-expanded')==='true')return;
+   e.preventDefault();e.stopPropagation();restoreCard(card,0);
+  },true);
+ }
+ function restoreCard(card,index) {
+  const buttons=Array.from(card.querySelectorAll('button'));
+  if(touchLayout && index>=0){
+   const other=main.querySelector('.releaseCard[aria-expanded="true"]');
+   if(other&&other!==card){other.setAttribute('aria-expanded','false');other.querySelectorAll('button').forEach(b=>b.tabIndex=-1)}
+  }
+  const expanded=index>=0;card.setAttribute('aria-expanded',String(expanded));
+  buttons.forEach(b=>b.tabIndex=expanded?0:-1);
+  focus(expanded?(buttons[index]||buttons[0]):card);
+ }
+ function back() {
+  if(closePicker())return true;
+  if(!shade.hidden)return false;
+  const card=document.activeElement.closest('.releaseCard[aria-expanded="true"]') || (touchLayout&&main.querySelector('.releaseCard[aria-expanded="true"]'));
+  if(card){restoreCard(card,-1);return true}
+  return false;
+ }
+ document.addEventListener('focusin',e=>{
+  if(main.contains(e.target))previousContent=e.target;
+  lastControl=e.target;lastScope=activeScope();
+ });
+ // Calendar/filter updates can replace the active element while the page stays open.
+ new MutationObserver(()=>{
+  if(document.activeElement!==document.body || !lastControl || lastControl.isConnected)return;
+  if(lastScope!==activeScope())return;
+  const lost=lastControl,scope=lastScope,page=root;
+  if(!Owl.tv())return;
+  function restore(attempt){
+   if(document.activeElement!==document.body||lastControl!==lost||root!==page||scope!==activeScope())return;
+   const label=lost.getAttribute('aria-label'),day=lost.dataset.day,targets=controls(scope);
+   const match=targets.find(b=>day?b.dataset.day===day:label?b.getAttribute('aria-label')===label:b.textContent===lost.textContent);
+   if(focus(match))return;
+   if(attempt<3)requestAnimationFrame(()=>restore(attempt+1));else focus(targets[0])||focus(menu);
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>restore(0)));
+ }).observe(document.body,{childList:true,subtree:true});
+
+ function step(current,scope,dx,dy) {
+  const a=current.getBoundingClientRect(),cx=(a.left+a.right)/2,cy=(a.top+a.bottom)/2;
+  const group='.strip,.grid,.virtualGrid,.netGrid,.monthGrid,.releaseList,.filters,.actions,.services,.providerGrid,.profileGrid,.releaseCommands';
+  const row=current.closest(group);
+  let best=null,bestBand=Infinity,bestCross=Infinity;
+  for(const node of controls(scope)) {
+   if(node===current || node.contains(current) || current.contains(node))continue;
+   const r=node.getBoundingClientRect(),x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
+   if(dx) {
+    // Both centers must belong to the same visual row. Stop at its ends.
+    if(row!==node.closest(group)|| (x-cx)*dx<=1 || cy<r.top-1 || cy>r.bottom+1 || y<a.top-1 || y>a.bottom+1)continue;
+   }else {
+    if(dy>0 ? r.top<a.bottom-3 : r.bottom>a.top+3)continue;
+    const strip=node.closest('.strip');
+    if(strip){const view=strip.getBoundingClientRect();if(x<view.left||x>view.right)continue}
+   }
+   const band=dx?Math.abs(x-cx):dy>0?r.top-a.bottom:a.top-r.bottom;
+   const cross=dx?Math.abs(y-cy):Math.abs(x-cx);
+   if(band<bestBand-3 || Math.abs(band-bestBand)<=3&&cross<bestCross){best=node;bestBand=band;bestCross=cross}
+  }
+  return focus(best);
+ }
+ function keys(e) {
+  const key=e.key,cur=document.activeElement;
+  function consume(){e.preventDefault();e.stopImmediatePropagation()}
+  if(key==='Escape'||key==='BrowserBack'){if(back()||window.goBack())consume();return}
+  if((key==='ContextMenu'||e.keyCode===82)&&!picker&&shade.hidden&&!profileGate){consume();drawer(!navigationOpen());return}
+  const card=cur.closest('.releaseCard');
+  if(key==='Enter'&&cur.matches('.featuredCarousel')){consume();if(!e.repeat)first(cur.querySelector('.featureActions'));return}
+  if(key==='Enter'&&cur===card&&card){consume();if(!e.repeat)restoreCard(card,0);return}
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key))return;
+  const dx=key==='ArrowLeft'?-1:key==='ArrowRight'?1:0,dy=key==='ArrowUp'?-1:key==='ArrowDown'?1:0;
+  if(dx && cur.matches('input,textarea')){e.stopImmediatePropagation();return}
+  consume();
+  const scope=activeScope();
+  if(scope===rail){
+   if(dx>0){drawer(false);return}
+   if(dy)step(cur,rail,0,dy);
+   return;
+  }
+  if(cur===menu){if(dy>0||dx>0)focus(previousContent)||first(main);return}
+  if(!scope.contains(cur)){first(scope)||focus(menu);return}
+  const hero=cur.closest('.featuredCarousel');
+  if(hero&&scope===main){
+   if(cur===hero){
+    if(dx){const arrow=hero.querySelector(dx<0?'.prev':'.next');if(arrow&&!arrow.hidden)arrow.click();return}
+    if(dy>0&&first(hero.querySelector('.featureActions')))return;
+   }else if(cur.closest('.featureActions')){
+    if(dy<0){focus(hero);return}
+    if(dx){step(cur,hero.querySelector('.featureActions'),dx,0);return}
+    if(dy>0){step(hero,main,0,1);return}
+   }
+  }
+  if(scope===main&&card&&card.getAttribute('aria-expanded')==='true'){step(cur,card,dx,dy);return}
+  if(!step(cur,scope,dx,dy)&&dy<0&&scope===main&&!profileGate)focus(menu);
+ }
+ document.addEventListener('keydown',keys,true);
+
+ const sizes = {Compact:104,Dense:112,Standard:120,Balanced:126,Comfort:134,Large:140};
+ let posterSize=pref('tvPosterSize','Compact');
+ if(!Object.prototype.hasOwnProperty.call(sizes,posterSize))posterSize='Compact';
+ function posterWidth(){
+  return sizes[posterSize];
+ }
+ function applySize(){
+  document.documentElement.style.setProperty('--tv-poster-width',posterWidth()+'px');
+ }
+ function posterSettings(page){
+  const row=el('div','settingLine'),label=el('span','','Poster size');
+  const choice=select(Object.keys(sizes),posterSize,size=>{
+   Owl.set('tvPosterSize',size);posterSize=size;applySize();window.dispatchEvent(new Event('resize'));
+  },'Poster size');
+  add(row,label,choice);add(page,row);
+ }
+ window.addEventListener('resize',applySize);
+ applySize();
+
+ function resumeCard(item){
+  // Preserve the existing Details / resume flow and the original progress record.
+  const button=card(item);button.classList.add('tvResume');
+  const photo=button.querySelector('.photo'),image=photo.querySelector('img');
+  const landscape=url(item.background||item.banner||item.landscapePoster);
+  if(landscape){
+   const wide=img(landscape,'','tvBackdrop');
+   wide.onerror=()=>wide.remove();photo.insertBefore(wide,photo.firstChild);
+   if(image)image.classList.add('tvFallback');
+  }
+  const duration=Number(item.duration),position=Number(item.position);
+  if(duration>position&&position>0){
+   const minutes=Math.ceil((duration-position)/60000),hours=Math.floor(minutes/60);
+   const time=hours?hours+'h'+(minutes%60?' '+(minutes%60)+'m':''):minutes+'m';
+   add(button,el('small','tvRemaining',time+' left'));
+  }
+  return button;
+ }
+ function posterDetails(button,item){
+  const year=String(item.releaseInfo||item.releaseDate||'').match(/^(?:19|20)\d{2}/);
+  if(year&&!item.episodeLabel)button.querySelector('small').textContent=year[0];
+  const metadata=[(item.genres||[])[0],Number(item.imdbRating)>0?'★ '+item.imdbRating:''].filter(Boolean);
+  if(metadata.length)add(button.querySelector('.photo'),el('small','tvPosterMeta',metadata.join(' · ')));
+ }
+ return {posterDetails,resumeCard,drawer,pageReady,first,back,prepareCard,restoreCard,select,date,posterWidth,posterSettings};
+})();

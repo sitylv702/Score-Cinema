@@ -1,0 +1,36 @@
+app/src/main/java/com/niteowltv/player/HighlightFreshness.kt:30:38: warning: parameter 'description' is never used
+    fun mayNeedSchedule(title:String,description:String,recorded:String):Boolean =
+                                     ^
+app/src/main/java/com/niteowltv/player/HighlightFreshness.kt:30:57: warning: parameter 'recorded' is never used
+    fun mayNeedSchedule(title:String,description:String,recorded:String):Boolean =
+                                                        ^
+PASS fractional Atom timestamp
+PASS missing seconds Atom timestamp
+PASS undated title uses matching recent schedule
+PASS official description after promotional line supplies participants
+PASS unmatched title rejected
+PASS old event title rejected
+PASS upload date alone rejected
+PASS archived clip rejected even with fresh recorded date
+PASS ambiguous same-team schedule rejected
+PASS 72-hour boundary excluded
+PASS one millisecond inside 72 hours included
+PASS future event excluded
+PASS missing repeated channel ID accepted from authenticated feed with explicit event proof
+PASS conflicting channel ID rejected
+PASS missing published date allowed with independent recorded event time
+PASS missing published date and no independently dated identity rejected
+PASS recorded-date freshness supersedes upload freshness
+PASS numbered UFC card resolves several verified bout times
+PASS old UFC number cannot match new rematch
+PASS Pacific today and recent grouping
+PASS sports filter excludes other league
+PASS valid official portrait URL accepted
+PASS placeholder and generic logos rejected
+PASS insecure and non-host URLs rejected
+PASS full name identity does not match just surname
+PASS poster must be tied to exact event title
+PASS Quick Switch preserves order and deduplicates streams
+PASS Quick Switch preserves empty favorites
+PASS Quick Switch swipe rules unchanged
+29 standalone fixture assertions passed

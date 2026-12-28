@@ -1,0 +1,396 @@
+Testing mobile-trakt-movie
+Opening trakt movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening trakt movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening trakt movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-trakt-movie passed [ 0, 0 ]
+Testing mobile-trakt-series
+Opening trakt series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening trakt series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening trakt series auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-trakt-series passed [ 0, 0 ]
+Testing mobile-myList-movie
+Opening myList movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening myList movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening myList movie manual
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-myList-movie passed [ 3723456, 0 ]
+Testing mobile-myList-series
+Opening myList series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening myList series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening myList series manual
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-myList-series passed [ 765432, 0 ]
+Testing mobile-native-movie
+Opening native movie auto
+Document loaded
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening native movie auto
+Document loaded
+Waiting on modal
+Resume
+Waiting on playback call
+Opening native movie auto
+Document loaded
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-native-movie passed [ 3723456, 0 ]
+Testing mobile-native-series
+Opening native series auto
+Document loaded
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening native series auto
+Document loaded
+Waiting on modal
+Resume
+Waiting on playback call
+Opening native series auto
+Document loaded
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-native-series passed [ 765432, 0 ]
+Testing mobile-rail-movie
+Opening rail movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening rail movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening rail movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-rail-movie passed [ 3723456, 0 ]
+Testing mobile-rail-series
+Opening rail series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening rail series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening rail series auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-rail-series passed [ 765432, 0 ]
+Testing mobile-library-movie
+Opening library movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening library movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening library movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-library-movie passed [ 3723456, 0 ]
+Testing mobile-library-series
+Opening library series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening library series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening library series auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+mobile-library-series passed [ 765432, 0 ]
+Testing tv-trakt-movie
+Opening trakt movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening trakt movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening trakt movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-trakt-movie passed [ 0, 0 ]
+Testing tv-trakt-series
+Opening trakt series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening trakt series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening trakt series auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-trakt-series passed [ 0, 0 ]
+Testing tv-myList-movie
+Opening myList movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening myList movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening myList movie manual
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-myList-movie passed [ 3723456, 0 ]
+Testing tv-myList-series
+Opening myList series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening myList series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening myList series manual
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-myList-series passed [ 765432, 0 ]
+Testing tv-native-movie
+Opening native movie auto
+Document loaded
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening native movie auto
+Document loaded
+Waiting on modal
+Resume
+Waiting on playback call
+Opening native movie auto
+Document loaded
+Waiting on modal
+Restart
+Waiting on playback call
+tv-native-movie passed [ 3723456, 0 ]
+Testing tv-native-series
+Opening native series auto
+Document loaded
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening native series auto
+Document loaded
+Waiting on modal
+Resume
+Waiting on playback call
+Opening native series auto
+Document loaded
+Waiting on modal
+Restart
+Waiting on playback call
+tv-native-series passed [ 765432, 0 ]
+Testing tv-rail-movie
+Opening rail movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening rail movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening rail movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-rail-movie passed [ 3723456, 0 ]
+Testing tv-rail-series
+Opening rail series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening rail series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening rail series auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-rail-series passed [ 765432, 0 ]
+Testing tv-library-movie
+Opening library movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening library movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening library movie auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-library-movie passed [ 3723456, 0 ]
+Testing tv-library-series
+Opening library series auto
+Document loaded
+page.evaluate: Target crashed
+    at run (verification/m0843/Resume/CheckResume.cjs:243:37)
+    at async verification/m0843/Resume/CheckResume.cjs:252:41 {
+  log: [],
+  name: 'Error'
+}

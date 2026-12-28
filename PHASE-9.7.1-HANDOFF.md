@@ -1,0 +1,5 @@
+# Phase 9.7.1 — stacked scaling correction
+Baseline: delivered 1.9.7 Development ZIP. User approved all other features. Version 26 / 1.9.7.1.
+Both displayTile and quality now use shared scaling policy: FIT default, optional FILL (zoom) and STRETCH (Media3 fill). Other layouts and expanded playback always FIT. Open an assigned stacked pane's menu > Video scaling; choice applies to both panes and persists in player preferences. No player recreation is requested by the scaling action.
+Standalone Kotlin policy matrix: 70 checks passed (7 layouts, 2 expansion states, 5 saved values). Build script syntax passed. Android compilation and physical playback not tested here.
+Work: compile both variants, correct only necessary errors, verify original signing, run targeted tests, deliver APKs and updated source. Check full picture in Fit, explicit cropping in Fill, distortion in Stretch, persistence, fullscreen/restore, other layouts, audio and recovery. Stop for approval before 9.8. Existing historical 9.7 handoff is superseded for this correction.

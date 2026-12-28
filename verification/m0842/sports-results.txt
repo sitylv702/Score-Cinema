@@ -1,0 +1,50 @@
+M08.4.2 · Game Day and Game of the Week
+
+Tests ran against compiled release classes using JUnit and Robolectric API 35. The D-pad and mobile cases used Android views and native graphics. The schedule and odds came from local fixtures or fixed examples. A test playback adapter recorded stream opens and stops. The results do not measure real provider availability, hardware decoding or Shield remote timing.
+
+The TV run contains 18 checks
+  DayInsightsTest (7) and DayPregameTest (4)
+  GameDayRemoteTest (1)
+  WeekFilterTest (2)
+  EliteGameDayTest (4), listed below
+
+The Phone run contains 6 checks
+  WeekFilterTest (2)
+  EliteGameDayTest (4)
+
+The four selected EliteGameDayTest methods
+  directionalCenterOrTouchSelectsWithoutRestart
+  dashboardCycleAndBorderlessBack
+  emptyAndStale
+  samePacificDayNoPregamePlaybackAndLivePriority
+
+Visual inspection after the first run revealed clipped text in the TV market strip. The final correction measures each caption and value together. A focused rerun of samePacificDayNoPregamePlaybackAndLivePriority on each variant adds rendered line count, line end, ellipsis and width checks. It also verifies the same cell widths and market values before and after kickoff.
+
+To reproduce, compile the tests with the corresponding release module as a Kotlin friend path and include the app test resources, RefineReplay, GameDayRemoteTest.kt and WeekFilterTest.kt. Run JUnit from the app directory with its test resources and Android resource package. The two files in this verification directory are test inputs only.
+
+test-day-tv
+Game Day TV: D-pad, native gold outlines, explicit OK, scroll + score refresh, matching feeds, Back, fullscreen and focus return passed
+TOTAL 18 FAILED 0 ignored 0
+
+test-day-mobile
+TOTAL 6 FAILED 0 ignored 0
+
+fit-tv
+Caption GAME INSIGHTS width 270.0 of 346
+Caption Pregame close · Draft Kings width 232.0 of 354
+Caption Matchup: TOR at CHA width 278.0 of 349
+Caption Spread: TOR -1.5   |   CHA +1.5 width 283.0 of 296
+Caption Moneyline: TOR -110   |   CHA -108 width 352.0 of 363
+Caption Over/Under: 211.5 width 162.0 of 176
+Caption Pregame win: TOR 72%  ·  CHA 28% width 266.0 of 292
+TOTAL 1 FAILED 0 ignored 0
+
+fit-mobile
+Caption GAME INSIGHTS width 208.0 of 298
+Caption Pregame close · Draft Kings width 232.0 of 306
+Caption Matchup: TOR at CHA width 227.0 of 500
+Caption Spread: -1.5  /  +1.5 width 184.0 of 197
+Caption Moneyline: -110  /  -108 width 236.0 of 244
+Caption O/U: 211.5 width 104.0 of 115
+Caption Pregame win: 72%  /  28% width 184.0 of 196
+TOTAL 1 FAILED 0 ignored 0

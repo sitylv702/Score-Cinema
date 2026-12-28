@@ -1,0 +1,139 @@
+NITEOWL TV M08.4.3
+Robolectric 4 / Android API 35 / native graphics
+Compiled release resources and simulated local data. No physical devices.
+
+tv-offline-false
+FIRST scenario=offline screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[false, false] networkBlocked=185
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=83 range=3..759
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+OK (1 test)
+Screenshot SHA-256   155452f37be3ca56d5a27bc2ea70aa00ead7c6c90d650cdb6ea10c2f3f0b1dfc
+
+tv-offline-true
+FIRST scenario=offline screen=3840x2160 layers=[3024x480, 3840x384, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[false, false] networkBlocked=652
+PIXELS Masthead Rect(0, 0 - 3840, 384) bins=85 range=3..765
+PIXELS Live TV Rect(60, 512 - 966, 1021) bins=163 range=0..748
+PIXELS Sports Center Rect(998, 512 - 1904, 1021) bins=346 range=0..755
+PIXELS MultiView Pro Rect(1936, 512 - 2842, 1021) bins=118 range=0..739
+PIXELS On Demand Rect(2874, 512 - 3780, 1021) bins=145 range=0..754
+PIXELS Ribbon-left Rect(0, 0 - 640, 384) bins=73 range=6..712
+PIXELS Ribbon-right Rect(3200, 0 - 3840, 384) bins=151 range=9..765
+OK (1 test)
+Screenshot SHA-256   093d74b3b671dd38275c61146fe30e2e637ad90808e3aa7fce5938fba3208c25
+
+mobile-offline-false
+FIRST scenario=offline screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[false, false] networkBlocked=3
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=79 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=83 range=3..762
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=158 range=9..762
+OK (1 test)
+Screenshot SHA-256   67e3e851cd8ac27d2e9f0b094f077b865bc7cb880ae3a10e4c2d49ca3cbd62b5
+
+tv-instant-false
+FIRST scenario=instant screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[true, true] networkBlocked=141
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=83 range=3..759
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+OK (1 test)
+Screenshot SHA-256   155452f37be3ca56d5a27bc2ea70aa00ead7c6c90d650cdb6ea10c2f3f0b1dfc
+
+brand-tv
+HOME origin restored cinema:movie|id0 at 1234567 ms
+HOME origin restored cinema:series|id8 at 1234575 ms
+BRAND MultiView 0 Rect(14, 12 - 98, 46) silver=346 purple=0
+BRAND MultiView 1 Rect(14, 552 - 98, 586) silver=346 purple=0
+BRAND LiveTV owl Rect(7, 0 - 123, 95) silver=746 purple=0
+BRAND LiveTV wordmark Rect(125, 0 - 313, 95) silver=1002 purple=0
+BRAND CommandCenter Rect(28, 26 - 294, 130) silver=2250 purple=0
+BRAND MyTeams Rect(28, 12 - 294, 116) silver=2250 purple=0
+BRAND Standings Rect(26, 6 - 368, 94) silver=2150 purple=0
+BRAND Scoreboard Rect(26, 6 - 368, 94) silver=2150 purple=0
+BRAND SportsAlerts Rect(28, 26 - 294, 130) silver=2250 purple=0
+BRAND SportsCenter owl Rect(7, 0 - 114, 88) silver=614 purple=0
+BRAND SportsCenter wordmark Rect(116, 0 - 290, 88) silver=794 purple=0
+BRAND GameDay owl Rect(0, 0 - 126, 76) silver=628 purple=0
+BRAND GameDay wordmark Rect(126, 0 - 428, 76) silver=1927 purple=0
+BRAND Menu 0 Rect(73, 14 - 145, 50) silver=258 purple=0
+BRAND Guide Rect(0, 0 - 384, 132) silver=3503 purple=0
+BRAND SportsHighlights owl Rect(133, 0 - 245, 92) silver=705 purple=0
+BRAND SportsHighlights wordmark Rect(247, 0 - 429, 92) silver=911 purple=0
+BRAND FightNight Rect(24, 13 - 310, 125) silver=2643 purple=0
+BRAND PayPerView Rect(24, 13 - 310, 125) silver=2643 purple=0
+BRAND Settings 0 Rect(818, 46 - 1102, 134) silver=2747 purple=0
+BRAND Launcher Rect(0, 0 - 216, 216) silver=1432 purple=0
+BRAND TVBanner Rect(0, 0 - 640, 360) silver=20070 purple=0
+BRAND Splash Rect(0, 0 - 576, 576) silver=7231 purple=0
+BRAND Notification Rect(0, 0 - 48, 48) silver=412 purple=0
+OK (12 tests)
+
+brand-tv4k
+BRAND MultiView 0 Rect(28, 24 - 196, 92) silver=1462 purple=0
+BRAND MultiView 1 Rect(28, 1104 - 196, 1172) silver=1462 purple=0
+BRAND LiveTV owl Rect(14, 0 - 247, 190) silver=3003 purple=0
+BRAND LiveTV wordmark Rect(250, 0 - 625, 190) silver=3939 purple=0
+BRAND CommandCenter Rect(56, 52 - 588, 260) silver=9711 purple=0
+BRAND MyTeams Rect(56, 24 - 588, 232) silver=9710 purple=0
+BRAND Standings Rect(52, 12 - 736, 188) silver=9387 purple=0
+BRAND Scoreboard Rect(52, 12 - 736, 188) silver=9387 purple=0
+BRAND SportsAlerts Rect(56, 52 - 588, 260) silver=9711 purple=0
+BRAND SportsCenter owl Rect(13, 0 - 228, 176) silver=2580 purple=0
+BRAND SportsCenter wordmark Rect(232, 0 - 579, 176) silver=3443 purple=0
+BRAND GameDay owl Rect(0, 0 - 252, 152) silver=2478 purple=0
+BRAND GameDay wordmark Rect(252, 0 - 856, 152) silver=8089 purple=0
+BRAND Menu 0 Rect(146, 28 - 290, 100) silver=1091 purple=0
+BRAND Guide Rect(0, 0 - 768, 264) silver=14666 purple=0
+BRAND SportsHighlights owl Rect(266, 0 - 491, 184) silver=2773 purple=0
+BRAND SportsHighlights wordmark Rect(494, 0 - 858, 184) silver=3674 purple=0
+BRAND FightNight Rect(48, 27 - 620, 251) silver=11109 purple=0
+BRAND PayPerView Rect(48, 26 - 620, 250) silver=11109 purple=0
+BRAND Settings 0 Rect(1636, 92 - 2204, 268) silver=11197 purple=0
+BRAND Launcher Rect(0, 0 - 432, 432) silver=6795 purple=0
+BRAND TVBanner Rect(0, 0 - 1280, 720) silver=81142 purple=0
+BRAND Splash Rect(0, 0 - 1152, 1152) silver=28862 purple=0
+BRAND Notification Rect(0, 0 - 96, 96) silver=1648 purple=0
+OK (11 tests)
+
+brand-mobile
+HOME origin restored cinema:movie|id0 at 1234567 ms
+HOME origin restored cinema:series|id8 at 1234575 ms
+BRAND MultiView 0 Rect(21, 18 - 147, 69) silver=799 purple=0
+BRAND MultiView 1 Rect(21, 1422 - 147, 1473) silver=799 purple=0
+BRAND LiveTV owl Rect(12, 0 - 204, 157) silver=2032 purple=0
+BRAND LiveTV wordmark Rect(207, 0 - 517, 157) silver=2702 purple=0
+BRAND CommandCenter Rect(27, 21 - 294, 150) silver=2229 purple=0
+BRAND MyTeams Rect(27, 21 - 294, 150) silver=2229 purple=0
+BRAND Standings Rect(21, 9 - 252, 126) silver=1746 purple=0
+BRAND Scoreboard Rect(21, 9 - 252, 126) silver=1746 purple=0
+BRAND SportsAlerts Rect(27, 21 - 294, 150) silver=2229 purple=0
+BRAND SportsCenter owl Rect(10, 0 - 170, 131) silver=1420 purple=0
+BRAND SportsCenter wordmark Rect(172, 0 - 431, 131) silver=1915 purple=0
+BRAND GameDay owl Rect(0, 0 - 162, 114) silver=956 purple=0
+BRAND GameDay wordmark Rect(162, 0 - 444, 114) silver=1766 purple=0
+BRAND Menu 0 Rect(86, 28 - 206, 91) silver=748 purple=0
+BRAND Guide Rect(0, 0 - 259, 148) silver=2568 purple=0
+BRAND SportsHighlights owl Rect(166, 0 - 332, 150) silver=1516 purple=0
+BRAND SportsHighlights wordmark Rect(335, 0 - 603, 150) silver=1981 purple=0
+BRAND FightNight Rect(21, 20 - 324, 155) silver=2880 purple=0
+BRAND PayPerView Rect(21, 20 - 324, 155) silver=2880 purple=0
+BRAND Settings 0 Rect(435, 69 - 861, 201) silver=7156 purple=0
+BRAND Launcher Rect(0, 0 - 324, 324) silver=3637 purple=0
+BRAND TVBanner Rect(0, 0 - 960, 540) silver=45334 purple=0
+BRAND Splash Rect(0, 0 - 864, 864) silver=16229 purple=0
+BRAND Notification Rect(0, 0 - 72, 72) silver=926 purple=0
+OK (12 tests)
+
+The instant catalog fixture was restored from M08.4.2 before the successful run.
+Android emitted Invalid ID 0x00000000 messages in the test environment. The measured views and pixel checks above completed.

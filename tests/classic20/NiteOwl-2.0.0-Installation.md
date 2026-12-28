@@ -1,0 +1,9 @@
+# Install or upgrade NITEOWL TV Classic
+1. Use the TV APK on NVIDIA Shield and the mobile APK on your phone. Both variants share a package name. Installing the other variant on the same device can replace the installed one.
+2. If upgrading, leave 1.9.9.1 installed. For an additional recovery option, export the encrypted backup using the existing app control and keep its password private. Record your favorite order, ZIP and one saved layout for comparison. Recordings and external files should be backed up separately.
+3. Transfer the APK to the device. In the existing app, open Settings → Application Updates → Choose APK, select the correct file and continue after reviewing it. Alternatively open the downloaded APK with the system installer. Allow that source to install apps only if Android prompts, and revoke the permission afterward if desired.
+4. Choose Update over the existing installation. If Android reports a conflicting certificate or offers an unexpected fresh installation, stop and check the installed app and the APK. Uninstalling or clearing storage can erase settings and keys.
+5. Open the dashboard and verify your playlist, Favorites, reminders and MultiView layout. A clean installation starts with no IPTV credentials. Add only your own authorized provider.
+6. To install through ADB on a device you control, run `adb install -r NiteOwl-TV-2.0.0.apk` or `adb install -r NiteOwl-Mobile-2.0.0.apk`. Do not include downgrade or uninstall flags. To verify the downloaded bytes on a computer, compare their SHA-256 with the testing report.
+
+The minimum Android API level is 24 (Android 7.0). Selecting Check for updates queries the existing GitHub releases feed. This delivery does not publish a GitHub or app-store release. Devices built with another signing key need a separate migration decision.

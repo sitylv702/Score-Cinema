@@ -1,0 +1,12 @@
+assets/masthead/platinum.webp
+M08.4.5 3024x480 423664 bytes median 18.721 ms p90 29.764 ms
+1.0 3024x480 429994 bytes median 17.297 ms p90 30.117 ms
+res/drawable-nodpi-v31/premium_mast.webp
+M08.4.5 1440x1440 200050 bytes median 16.608 ms p90 24.780 ms
+1.0 1440x1440 143450 bytes median 16.901 ms p90 24.319 ms
+res/drawable-nodpi/premium_mast.webp
+M08.4.5 1280x1280 240072 bytes median 18.633 ms p90 34.864 ms
+1.0 1280x1280 190296 bytes median 16.687 ms p90 33.450 ms
+assets/NITEOWL-TV-Elite-Platinum.webp
+M08.4.5 1536x512 183358 bytes median 26.067 ms p90 52.965 ms
+1.0 1536x512 159720 bytes median 21.999 ms p90 45.549 ms

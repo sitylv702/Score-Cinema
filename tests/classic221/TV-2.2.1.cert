@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=NiteOwl Fresh Debug
+Signer #1 certificate SHA-256 digest: 9c1c7f2e58d47fa67f38029e317c2c234c40203049a4b263e439c0b2bcd73837
+Signer #1 certificate SHA-1 digest: f5f5943ba5f115a4295d835d31bcf6ff95eb7be2
+Signer #1 certificate MD5 digest: 934b24d6c2da2ceea1c0e1409371750e
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 79446be7ab7c5ec6d9b2262dfd93732da8ca3dd7edb02a9ea271bacaeb18299a
+Signer #1 public key SHA-1 digest: e2549e9677d8bc2d76184d1061a4240114009ec6
+Signer #1 public key MD5 digest: 90b94cea88ea2302465d9613cc10f36a

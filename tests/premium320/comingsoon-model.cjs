@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const path=require('path'),root=path.resolve(__dirname,'../..');
+const context={};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'unified/app/src/main/assets/coming-soon.js'),'utf8')+'\nthis.model=ComingSoonModel;',context);
+const m=context.model,today='2026-12-08';
+const event=(id,type='movie',day='2026-12-15')=>({eventId:id,item:{id,type,name:id,upcomingRelease:{day}},day,verifiedUs:true,region:'US',firstUsRelease:true,season:1,number:1,kinds:[type==='movie'?'Theatrical release':'Series premiere']});
+assert(m.qualifying(event('a'),today));assert(m.qualifying(event('s','series'),today));
+assert(!m.qualifying({...event('a'),region:'GB'},today));assert(!m.qualifying({...event('a'),verifiedUs:false},today));assert(!m.qualifying({...event('a'),firstUsRelease:false},today));
+assert(!m.qualifying(event('a','movie',today),today));assert(!m.qualifying({...event('s','series'),season:2},today));assert(!m.qualifying({...event('s','series'),number:2},today));
+const a=event('tmdb:1'),b=event('tt2','movie','2026-12-14'),c=event('tmdb:1','movie','2026-12-13');c.item.playId='tt2';c.item.trailerId='abcdefghijk';
+const original=JSON.stringify([a,b,c]);const merged=m.merge([[a,b],[c]],today);
+assert.equal(merged.length,1,'Transitive IMDb/TMDB aliases merge');assert.equal(merged[0].day,'2026-12-13');assert.equal(merged[0].item.upcomingRelease.day,'2026-12-13');assert.equal(merged[0].item.trailerId,'abcdefghijk');assert.equal(JSON.stringify([a,b,c]),original,'Provider snapshots remain immutable');
+assert.equal(m.merge([[event('same')],[event('same','series')]],today).length,2,'Movie and series namespaces remain separate');
+assert(m.compare(event('early','movie','2026-12-10'),event('late','movie','2026-12-18'),false)<0);
+const ranked={...event('rank','series'),rankSource:'Trakt anticipation',anticipation:200},unranked=event('plain','series','2026-12-09');assert(m.compare(ranked,unranked,true)<0);
+assert.equal(m.cursor({page:1}),m.cursor({page:1,offset:0,catalog:0}));assert.notEqual(m.cursor({page:1,offset:4}),m.cursor({page:2,offset:0}));
+console.log('PASS Coming Soon UI model checks: qualification, expired/returning exclusions, transitive identity, immutable cache, confirmed dates, ranking and cursor identity');

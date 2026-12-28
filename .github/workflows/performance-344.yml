@@ -1,0 +1,167 @@
+name: NITEOWL TV 3.0.37 focused performance and loading
+on:
+  push:
+    branches: [niteowl-ultra-3.0.37]
+permissions:
+  contents: read
+concurrency:
+  group: niteowl-performance-350
+  cancel-in-progress: false
+jobs:
+  performance:
+    if: github.event.created == false && !contains(github.event.head_commit.message, '[reference only]') && !contains(github.event.head_commit.message, '[device checks]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: NEXUS integration source and protection checks
+        run: python3 tests/nexus-integration/verify.py
+      - name: NEXUS Cinema Pro player preservation and integration checks
+        run: python3 tests/cinema-pro/verify.py
+      - name: Verify device master shutdown and Live TV protection
+        run: python3 tests/nexus-guard/verify.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-35 platforms;android-36 build-tools;35.0.0
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify shared schedules, playback and event switching on mobile
+        run: |
+          set -euo pipefail
+          chmod +x gradlew unified/gradlew
+          ./gradlew --max-workers=2 :app:testMobileReleaseUnitTest \
+            --tests 'com.niteowltv.player.EventPriority348Test' \
+            --tests 'com.niteowltv.player.Live345Test' \
+            --tests 'com.niteowltv.player.Rapid344Test'
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Playback-350-tests
+          path: app/build/test-results/test*ReleaseUnitTest/TEST-*.xml
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Package both variants
+        run: bash scripts/build-unified.sh
+      - name: Verify signing and upgrade identity
+        env:
+          KEY_B64: ${{ secrets.NITEOWL_KEYSTORE_BASE64 }}
+          NITEOWL_KEY_ALIAS: ${{ secrets.NITEOWL_KEY_ALIAS }}
+          NITEOWL_STORE_PASSWORD: ${{ secrets.NITEOWL_STORE_PASSWORD }}
+          NITEOWL_KEY_PASSWORD: ${{ secrets.NITEOWL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEY_B64:?Missing configured NITEOWL signing key secret}"
+          export NITEOWL_KEYSTORE="$RUNNER_TEMP/niteowl-team-release-key"
+          trap 'rm -f "$NITEOWL_KEYSTORE"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$NITEOWL_KEYSTORE"
+          export NITEOWL_OUTPUT="$GITHUB_WORKSPACE/release350"
+          bash scripts/sign-nexus-experimental.sh
+      - name: Preserve the exact source checkpoint with the private build
+        run: git archive --format=zip --prefix=NiteOwl-3.0.37/ --output=release350/NiteOwl-3.0.37-Source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NiteOwl-3.0.37
+          path: |
+            release350/*.apk
+            release350/NiteOwl-3.0.37-Source.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  providers:
+    if: github.event.created && contains(github.event.head_commit.message, '[providers]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/performance
+      - name: Check current public score feed contracts
+        run: python3 tests/performance/score-contract.py
+
+  startup:
+    needs: performance
+    permissions:
+      contents: read
+      actions: read
+    if: always() && !cancelled() && (needs.performance.result == 'success' || contains(github.event.head_commit.message, '[device checks]'))
+    env:
+      CHECK_VARIANCE: ${{ contains(github.event.head_commit.message, '[variance]') }}
+      PAIRED_SAMPLES: ${{ contains(github.event.head_commit.message, '[paired samples]') }}
+      DEVICE_CHECKS: ${{ contains(github.event.head_commit.message, '[device checks]') }}
+      REFERENCE_ONLY: ${{ contains(github.event.head_commit.message, '[reference only]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests/performance
+            app/src/androidTest/assets
+      - uses: actions/download-artifact@v4
+        if: needs.performance.result == 'success'
+        with:
+          name: NiteOwl-3.0.37
+      - name: Select an existing signed build for additional device checks
+        if: env.DEVICE_CHECKS == 'true'
+        env:
+          NOTE: ${{ github.event.head_commit.message }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$NOTE" =~ \[device\ checks\]\ ([0-9]+) ]]
+          run="${BASH_REMATCH[1]}"
+          source="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '. | select(.head_branch=="niteowl-ultra-3.0.37" and .event=="push" and .path==".github/workflows/performance-344.yml") | .head_sha')"
+          [[ "$source" =~ ^[a-f0-9]{40}$ ]]
+          echo "Testing the existing 350 pair from $source"
+          gh run download "$run" --name NiteOwl-3.0.37
+      - name: Reuse approved 3.0.36 APKs for the paired test
+        uses: actions/download-artifact@v4
+        with:
+          name: NiteOwl-3.0.36
+          github-token: ${{ github.token }}
+          run-id: 49187465383
+          path: prior
+      - name: Verify reference APK and prepare emulator
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" || ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35"
+          fi
+          if [[ "$DEVICE_CHECKS" == true ]]; then
+            for file in NiteOwl-{Shield,Phone}-3.0.37.apk; do
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$file" | grep -Fi "Signer #1 certificate SHA-256 digest: 9c1c7f2e58d47fa67f38029e317c2c234c40203049a4b263e439c0b2bcd73837"
+              sha256sum "$file"
+            done
+          fi
+          cp prior/*.apk .
+          echo "90058177e3697dcec6db35cf024985251cd0648e1493b6369d9a0b68d453d36e  NiteOwl-Shield-3.0.36.apk" | sha256sum -c -
+          echo "5c3bd7c401a2234f07784d4eaca29541011e8c338450473961aea5e0421f594a  NiteOwl-Phone-3.0.36.apk" | sha256sum -c -
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          disable-animations: true
+          script: |
+            FOCUSED_350=true bash scripts/probe-344.sh > playback.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Controls-350
+          path: |
+            playback.txt
+            bar-*.png
+          retention-days: 14

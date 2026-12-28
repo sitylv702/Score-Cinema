@@ -1,0 +1,30 @@
+/* Scoped Coming Soon styling; approved mobile banner rules are untouched. */
+.comingSoonPage .comingHeader{padding:18px 0 12px;border-bottom:1px solid rgba(202,181,138,.13)}
+.comingSoonPage .comingHeader h1{font-size:clamp(24px,2.4vw,40px);line-height:1.12;margin:4px 0 7px;letter-spacing:-.025em}
+.comingSoonPage .comingHeader .over{font-size:10px;letter-spacing:.19em;color:#ac9ab6}
+.comingSoonPage .comingControls{display:flex;align-items:center;gap:6px;padding:10px 0 2px}
+.comingSoonPage .comingFilters{display:flex;gap:4px;margin-right:auto}
+.comingSoonPage .comingControls .textAction,.comingSoonPage .comingFoot .textAction{font-size:13px;padding:7px 12px;min-height:34px;background:transparent;border:1px solid transparent;border-radius:8px;color:#d6ccdd}
+.comingSoonPage .comingFilters [aria-pressed=true]{color:#fff;background:rgba(117,83,153,.18);border-bottom-color:#997ba9}
+.comingSoonPage .comingStatus{font-size:12px;min-height:0;margin:4px 0 8px;color:#a99db5}
+.comingSoonPage .comingStatus:empty{display:none}
+.comingSoonPage .section{margin-top:14px}
+.comingSoonPage .sectionHead{gap:10px;align-items:baseline;margin-bottom:9px}
+.comingSoonPage .sectionHead h2{font-size:clamp(17px,1.65vw,25px);margin:0}
+.comingSoonPage .sectionHead>small{font-size:11px;color:#a597b1;flex:1}
+.comingSoonPage .viewAll{margin-left:auto;font-size:12px;background:transparent;border:0;padding:6px;color:#d9cfdf;white-space:nowrap}
+.comingSoonPage .comingStrip{gap:12px;padding-bottom:5px}
+.comingSoonPage .comingPoster{flex:0 0 auto;width:clamp(115px,10.2vw,190px)}
+.comingSoonPage .comingPoster .tile{width:100%;min-width:0;display:block}
+.comingSoonPage .comingPoster .photo{aspect-ratio:2/3;height:auto;padding:0;overflow:hidden}
+.comingSoonPage .comingPoster .photo img{width:100%;height:100%;object-fit:cover}
+.comingSoonPage .comingPoster .caption{font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comingSoonPage .comingPosterMeta{display:flex;align-items:center;gap:3px;padding:0 3px}
+.comingSoonPage .comingDate{font-size:11px;color:#c2b4cd;white-space:nowrap}
+.comingSoonPage .comingOptions{margin-left:auto;min-width:28px;padding:0 6px;background:transparent;border:0;color:#d5cadd;line-height:25px}
+.comingSoonPage .comingChannel{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#93869e;padding:0 3px}
+.comingSoonPage .comingFoot{min-height:16px;display:flex;gap:8px;align-items:center;margin-bottom:20px}
+.comingSoonPage .comingFoot .pageContinuation{display:block;min-height:1px;width:100%}
+.comingSoonPage .comingContent .virtualGrid .tile>small{font-size:11px;color:#c2b4cd}
+body.tv .comingSoonPage button:focus{outline:2px solid #c5aa68;outline-offset:2px;box-shadow:none;background:rgba(120,92,151,.24)}
+@media(max-width:700px){.comingSoonPage .sectionHead{flex-wrap:wrap;gap:4px}.comingSoonPage .sectionHead>small{order:3;flex-basis:100%}.comingSoonPage .comingPoster{width:118px}.comingSoonPage .comingControls .textAction{padding:6px 10px}.comingSoonPage .comingHeader{padding-top:11px}}

@@ -1,0 +1,35 @@
+{
+  "release": "3.0.22-beta",
+  "version_code": 322,
+  "modified": [
+    ".github/workflows/banner-release.yml",
+    "scripts/sign-classic-release.sh",
+    "tests/tv-remote/Routes.java",
+    "tests/tv-remote/web_fixture.py",
+    "unified/app/build.gradle",
+    "unified/app/src/main/assets/premium.js",
+    "unified/app/src/main/assets/shell.js",
+    "unified/app/src/main/java/com/niteowltv/ondemand/Providers.kt",
+    "unified/app/src/main/java/com/niteowltv/ondemand/Trakt.kt",
+    "unified/app/src/mobile/assets/index.html",
+    "unified/app/src/mobile/java/com/niteowltv/ondemand/MainActivity.kt",
+    "unified/app/src/tv/assets/index.html",
+    "unified/app/src/tv/assets/premium.js",
+    "unified/app/src/tv/assets/shell.js",
+    "unified/app/src/tv/java/com/niteowltv/ondemand/MainActivity.kt"
+  ],
+  "added": [
+    "scripts/release-metadata-322.py",
+    "scripts/validate-322.py",
+    "tests/navigation322/browser.py",
+    "tests/navigation322/check.cjs",
+    "tests/navigation322/prepare-toolchain.py",
+    "tests/navigation322/scope.json",
+    "tests/navigation322/trakt-calendar-android-fixture.kt",
+    "tests/navigation322/trakt-calendar-fixture.kt",
+    "tests/navigation322/trakt-calendar-native.py",
+    "unified/app/src/main/assets/trakt-calendar.css",
+    "unified/app/src/main/assets/trakt-calendar.js",
+    "unified/app/src/main/java/com/niteowltv/ondemand/TraktCalendar.kt"
+  ]
+}

@@ -1,0 +1,779 @@
+{
+  "chromium": "131.0.6778.0",
+  "results": [
+    {
+      "tag": "tv-1920x1080",
+      "choose": false,
+      "observations": [
+        {
+          "location": "On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.143359375,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Foreground On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.143359375,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Reload On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.143359375,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Menu header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            205,
+            32.53125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.135546875,
+          "actualAspect": 6.301633045148895
+        },
+        {
+          "location": "Menu profile",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            24,
+            58.796875
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.04,
+          "actualAspect": 0.40818495880946054
+        },
+        {
+          "location": "Settings header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.143359375,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "My List header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.143359375,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Retained ranking header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.143359375,
+          "actualAspect": 6.510445049954587
+        }
+      ],
+      "assets": {
+        "art/compact-owl.webp": "97fa8ebf6cf0dd324ea0a0be4bf66ed856c8f7f22ceedc4898b14d7aebd53c2f",
+        "art/profiles/owl.webp": "3678bf2571af9822d045ab37f874a354485779156f690fce267a81380f7a518b"
+      }
+    },
+    {
+      "tag": "tv-1920x1080",
+      "choose": true,
+      "observations": [
+        {
+          "location": "Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            510,
+            80.9375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.3372395833333333,
+          "actualAspect": 6.301158301158301
+        },
+        {
+          "location": "Foreground Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            510,
+            80.9375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.3372395833333333,
+          "actualAspect": 6.301158301158301
+        },
+        {
+          "location": "Reload Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            510,
+            80.9375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.3372395833333333,
+          "actualAspect": 6.301158301158301
+        },
+        {
+          "location": "Primary profile",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            257.1875,
+            182.59375
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.30432291666666667,
+          "actualAspect": 1.4085230189970905
+        },
+        {
+          "location": "Preserved alternate profile",
+          "alt": "Silver crescent moon",
+          "file": "art/profiles/moon.webp",
+          "natural": [
+            512,
+            512
+          ],
+          "box": [
+            257.1875,
+            182.59375
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.35662841796875,
+          "actualAspect": 1.4085230189970905
+        },
+        {
+          "location": "New profile selection",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            87.703125,
+            87.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.146171875,
+          "actualAspect": 1
+        }
+      ],
+      "assets": {
+        "art/compact-owl.webp": "97fa8ebf6cf0dd324ea0a0be4bf66ed856c8f7f22ceedc4898b14d7aebd53c2f",
+        "art/profiles/owl.webp": "3678bf2571af9822d045ab37f874a354485779156f690fce267a81380f7a518b"
+      }
+    },
+    {
+      "tag": "tv-3840x2160",
+      "choose": false,
+      "observations": [
+        {
+          "location": "On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.28671875,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Foreground On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.28671875,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Reload On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.28671875,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Menu header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            205,
+            32.53125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.27109375,
+          "actualAspect": 6.301633045148895
+        },
+        {
+          "location": "Menu profile",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            24,
+            58.796875
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.08,
+          "actualAspect": 0.40818495880946054
+        },
+        {
+          "location": "Settings header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.28671875,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "My List header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.28671875,
+          "actualAspect": 6.510445049954587
+        },
+        {
+          "location": "Retained ranking header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            224,
+            34.40625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.28671875,
+          "actualAspect": 6.510445049954587
+        }
+      ],
+      "assets": {
+        "art/compact-owl.webp": "97fa8ebf6cf0dd324ea0a0be4bf66ed856c8f7f22ceedc4898b14d7aebd53c2f",
+        "art/profiles/owl.webp": "3678bf2571af9822d045ab37f874a354485779156f690fce267a81380f7a518b"
+      }
+    },
+    {
+      "tag": "tv-3840x2160",
+      "choose": true,
+      "observations": [
+        {
+          "location": "Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            510,
+            80.9375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.6744791666666666,
+          "actualAspect": 6.301158301158301
+        },
+        {
+          "location": "Foreground Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            510,
+            80.9375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.6744791666666666,
+          "actualAspect": 6.301158301158301
+        },
+        {
+          "location": "Reload Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            510,
+            80.9375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.6744791666666666,
+          "actualAspect": 6.301158301158301
+        },
+        {
+          "location": "Primary profile",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            257.1875,
+            182.59375
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.6086458333333333,
+          "actualAspect": 1.4085230189970905
+        },
+        {
+          "location": "Preserved alternate profile",
+          "alt": "Silver crescent moon",
+          "file": "art/profiles/moon.webp",
+          "natural": [
+            512,
+            512
+          ],
+          "box": [
+            257.1875,
+            182.59375
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.7132568359375,
+          "actualAspect": 1.4085230189970905
+        },
+        {
+          "location": "New profile selection",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            87.703125,
+            87.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.29234375,
+          "actualAspect": 1
+        }
+      ],
+      "assets": {
+        "art/compact-owl.webp": "97fa8ebf6cf0dd324ea0a0be4bf66ed856c8f7f22ceedc4898b14d7aebd53c2f",
+        "art/profiles/owl.webp": "3678bf2571af9822d045ab37f874a354485779156f690fce267a81380f7a518b"
+      }
+    },
+    {
+      "tag": "mobile-1296x2808",
+      "choose": false,
+      "observations": [
+        {
+          "location": "On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            198.71875,
+            43.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.39428323412698413,
+          "actualAspect": 4.547014658562746
+        },
+        {
+          "location": "Foreground On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            198.71875,
+            43.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.39428323412698413,
+          "actualAspect": 4.547014658562746
+        },
+        {
+          "location": "Reload On Demand header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            198.71875,
+            43.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.39428323412698413,
+          "actualAspect": 4.547014658562746
+        },
+        {
+          "location": "Menu header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            205,
+            32.53125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.40664062500000003,
+          "actualAspect": 6.301633045148895
+        },
+        {
+          "location": "Menu profile",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            24,
+            58.796875
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.12,
+          "actualAspect": 0.40818495880946054
+        },
+        {
+          "location": "Settings header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            198.71875,
+            43.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.39428323412698413,
+          "actualAspect": 4.547014658562746
+        },
+        {
+          "location": "My List header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            198.71875,
+            43.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.39428323412698413,
+          "actualAspect": 4.547014658562746
+        },
+        {
+          "location": "Retained ranking header",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            198.71875,
+            43.703125
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.39428323412698413,
+          "actualAspect": 4.547014658562746
+        }
+      ],
+      "assets": {
+        "art/compact-owl.webp": "97fa8ebf6cf0dd324ea0a0be4bf66ed856c8f7f22ceedc4898b14d7aebd53c2f",
+        "art/profiles/owl.webp": "3678bf2571af9822d045ab37f874a354485779156f690fce267a81380f7a518b"
+      }
+    },
+    {
+      "tag": "mobile-1296x2808",
+      "choose": true,
+      "observations": [
+        {
+          "location": "Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            218,
+            34.59375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.43242187499999996,
+          "actualAspect": 6.3017163504968385
+        },
+        {
+          "location": "Foreground Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            218,
+            34.59375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.43242187499999996,
+          "actualAspect": 6.3017163504968385
+        },
+        {
+          "location": "Reload Chooser heading",
+          "alt": "Score Cinema",
+          "file": "art/compact-owl.webp",
+          "natural": [
+            1512,
+            240
+          ],
+          "box": [
+            218,
+            34.59375
+          ],
+          "fit": "fill",
+          "clipped": false,
+          "physicalScale": 0.43242187499999996,
+          "actualAspect": 6.3017163504968385
+        },
+        {
+          "location": "Primary profile",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            152,
+            107.90625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.53953125,
+          "actualAspect": 1.4086301766579785
+        },
+        {
+          "location": "Preserved alternate profile",
+          "alt": "Silver crescent moon",
+          "file": "art/profiles/moon.webp",
+          "natural": [
+            512,
+            512
+          ],
+          "box": [
+            152,
+            107.90625
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.63226318359375,
+          "actualAspect": 1.4086301766579785
+        },
+        {
+          "location": "New profile selection",
+          "alt": "Platinum SC",
+          "file": "art/profiles/owl.webp",
+          "natural": [
+            600,
+            600
+          ],
+          "box": [
+            81.25,
+            81.25
+          ],
+          "fit": "contain",
+          "clipped": false,
+          "physicalScale": 0.40625,
+          "actualAspect": 1
+        }
+      ],
+      "assets": {
+        "art/compact-owl.webp": "97fa8ebf6cf0dd324ea0a0be4bf66ed856c8f7f22ceedc4898b14d7aebd53c2f",
+        "art/profiles/owl.webp": "3678bf2571af9822d045ab37f874a354485779156f690fce267a81380f7a518b"
+      }
+    }
+  ]
+}

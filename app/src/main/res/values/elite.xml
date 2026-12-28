@@ -1,0 +1,28 @@
+<resources>
+    <style name="EliteApp" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#d9b57f</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:colorBackground">#000000</item>
+        <item name="android:colorControlHighlight">#5Ad9b57f</item>
+        <item name="android:alertDialogTheme">@style/ElitePopup</item>
+        <item name="android:datePickerDialogTheme">@style/ElitePopup</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="ElitePopup" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/elite_surface</item>
+        <item name="android:colorBackground">#0a0a09</item>
+        <item name="android:colorAccent">#d9b57f</item>
+        <item name="android:colorControlActivated">#d9b57f</item>
+        <item name="android:colorControlHighlight">#50d9b57f</item>
+        <item name="android:textColorPrimary">#f5f4f2</item>
+        <item name="android:textColorSecondary">#c0bdb7</item>
+        <item name="android:buttonBarButtonStyle">@style/EliteButton</item>
+    </style>
+    <style name="EliteButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">#f5f4f2</item>
+        <item name="android:background">@drawable/elite_control</item>
+    </style>
+</resources>

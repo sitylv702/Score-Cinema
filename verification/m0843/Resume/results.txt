@@ -1,0 +1,22 @@
+Testing tv-library-series
+Opening library series auto
+Document loaded
+Finding entry
+Waiting on modal
+Focus containment
+Testing backdrop
+Testing Back
+Opening library series auto
+Document loaded
+Finding entry
+Waiting on modal
+Resume
+Waiting on playback call
+Opening library series auto
+Document loaded
+Finding entry
+Waiting on modal
+Restart
+Waiting on playback call
+tv-library-series passed [ 765432, 0 ]
+Resume verification passed 1 routes, 3 selections.

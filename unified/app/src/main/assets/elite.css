@@ -1,0 +1,195 @@
+/* Retain the existing catalog and detail geometry. */
+:root{--ink:#000000;--surface:#0b0b0a;--raised:#2b2620;--accent:#e0bd82;--white:#f5f4f2;--quiet:#c8c5bf;--line:#766446;--gold:var(--accent)}
+html,body,body.cinematicUI,body.tv.cinematicUI #main,body #main {background-color:var(--ink)!important;color:var(--white)}
+body #rail,body.tv #rail,body.cinematicUI #rail,body #mobile{background:linear-gradient(110deg,#0b0b0a,#000000fa)!important;border-color:var(--line)!important;box-shadow:none!important}
+body #rail .mark img{width:min(100%,205px);height:auto;object-fit:contain;filter:none}
+body #rail .mark strong,body .over,body #mobile em,body .rating {color:var(--accent)!important}
+body #rail .navitem{color:var(--quiet)!important;box-shadow:none!important;background:transparent!important;border-color:transparent!important}
+body #rail .navitem.current{color:var(--white)!important;background:var(--raised)!important}
+body #rail .navitem i{color:inherit!important}
+body.cinematicUI #rail .navitem:focus{color:var(--white)!important;background:var(--raised)!important;box-shadow:inset 3px 0 var(--accent)!important}
+body .muted,body small,body .hero small,body .tile small,body .detailFacts{color:var(--quiet)!important}
+body #dialog,body #toast,body .settings,body .profileCard,body .profile,body .panel,body .settingsGroup,body .settingsCard,body .nexusCard,body .calendarDay,body .episode,body .season,body .episodeCard,body .empty,body .error,body .setrow,body .card,body .filters select,body input,body select,body option,body textarea,body .avatar,body .chip,body .act,body .code{background:var(--surface)!important;color:var(--white)!important;border-color:var(--line)!important;box-shadow:none!important}
+body.cinematicUI .act.primary,body .act.primary,body #dialog .primary,body .filters button.selected,body .choice.selected{background:linear-gradient(180deg,#e4c999,#ba9762)!important;color:var(--ink)!important}
+body .gauge,body .indicator.active,body .dot.active{background:var(--accent)!important}
+body .photo,body .episodeThumb,body .placeholder{background-color:var(--raised)!important}
+body.cinematicUI button:focus,body.cinematicUI input:focus,body.cinematicUI select:focus,body.cinematicUI [tabindex="0"]:focus{outline:2px solid var(--accent)!important;outline-offset:1px;box-shadow:none!important}
+body.cinematicUI .tile:focus .photo,body.cinematicUI .hero:focus,body.cinematicUI #rail .navitem:focus{outline:none!important;box-shadow:none!important}
+body.cinematicUI #rail .navitem:focus{box-shadow:inset 3px 0 var(--accent)!important}
+body.cinematicUI .act.primary:focus{background:var(--accent)!important}
+body.cinematicUI #main:focus{outline:none!important}
+body .hero,body .featuredCarousel,body .detailBanner{background-color:var(--ink)!important}
+@media(pointer:coarse){body:not(.tv) button:focus:not(:focus-visible){outline:0!important}}
+
+/* Keep Up/Down routing in the existing menu, anchored above the bottom edge. */
+body.tv.drawer #rail,body.drawer #rail,body.cinematicUI.drawer #rail{
+ position:fixed!important;top:auto!important;bottom:4vh!important;left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;width:86vw!important;max-width:620px!important;height:auto!important;
+ max-height:78vh!important;overflow-y:auto;border:1px solid #a88b5e!important;
+ background:linear-gradient(150deg,#24221ffa,#080807fc 65%)!important;
+ border-radius:6px!important;box-shadow:0 15px 52px #000b!important}
+body.tv.drawer #rail #nav,body.drawer #rail #nav{display:flex;flex-direction:column;gap:2px}
+body.tv.drawer #rail .navitem,body.drawer #rail .navitem{border-radius:4px!important;flex-shrink:0}
+body #dialog,body .profileCard,body .nexusCard,body .episodeCard,body .settingsCard,body .season,body .setrow,body .calendarDay{
+ background:linear-gradient(143deg,#221f1ded,#070706f5)!important;border:1px solid #786343!important;border-radius:5px!important}
+body.cinematicUI .act,body .chip,body .filters button,body .filters select,body .choice{border-radius:4px!important}
+body.cinematicUI .hero .act,body .detailFacts{border-color:#806a49!important}
+body.cinematicUI .act.primary:focus{color:#100e0b!important}
+
+body .toast,body #toast{background:#151412f7!important;color:#f5f4f2!important;border-radius:5px}
+body.cinematicUI .hero:not(.hasBackdrop),body.tv.cinematicUI .titlePage .detailHero:not(.hasBackdrop) {
+ background-color:#000!important;
+ background-image:none!important;
+ background-position:center!important;background-size:cover!important;
+ background-repeat:no-repeat!important;background-blend-mode:normal,luminosity!important
+}
+body.cinematicUI .hero.hasBackdrop {background-image:none!important}
+body.cinematicUI .detailHero .synopsisMore,body.cinematicUI .sectionHead .act,
+body.cinematicUI .sectionHead button,body .num,body #menu {color:var(--quiet)!important}
+body.cinematicUI .act:not(.primary):not(:focus),
+body.tv.cinematicUI .detailHero .detailActions .act:not(.primary):not(:focus),
+body.cinematicUI input,body.cinematicUI select {
+ background:linear-gradient(140deg,#292723eb,#0b0a09f5)!important;
+ border-color:var(--line)!important;color:var(--white)!important
+}
+body.cinematicUI .sectionHead button:not(:focus),body.cinematicUI .sectionHead .act:not(:focus) {
+ color:var(--quiet)!important;background:transparent!important
+}
+body.cinematicUI .sectionHead button:focus,body.cinematicUI .sectionHead .act:focus {
+ color:var(--white)!important;background:var(--raised)!important
+}
+
+
+/* The original metallic logo and unlettered ribbon share one packaged Home asset. */
+:root {
+ --glass:linear-gradient(175deg,#2b2a27f5,#161615f7 24%,#080808fa 75%,#171613fa);
+ --trim:linear-gradient(103deg,#433824,#b49a6e 24%,#ddd4c6 40%,#685539 64%,#b69a6d 88%,#463822);
+ --recess:inset 0 1px #ffffff14,inset 0 -1px #020202,0 3px 9px #0005;
+ color-scheme:dark
+}
+/* Compact WebView masthead. The logo has its own transparent alpha plane. */
+body.cinematicUI #mobile {
+ background:linear-gradient(115deg,#020202 0%,#090907 43%,#191813 60%,#483f30 60.15%,#100e0c 60.4%,#030303 75%,#171613),
+            #030303!important;
+ border-bottom:1px solid var(--line);box-shadow:inset 0 -1px #ffffff0a!important;
+}
+body.cinematicUI #mobile #menu {background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+body.cinematicUI #mobile #menu:focus-visible{outline:1px solid var(--accent)!important}
+body #mobile b {display:flex;align-items:center;gap:clamp(8px,1vw,18px);height:100%;min-width:0}
+body #mobile .odWordmark{display:block;width:clamp(162px,18vw,224px);height:93%;object-fit:contain;object-position:left center;min-width:0}
+body #mobile b em {font-size:clamp(11px,1.1vw,16px);letter-spacing:.15em;white-space:nowrap;font-style:normal;border-left:1px solid #88714d;padding-left:clamp(8px,1vw,18px)}
+@media(max-width:500px){body #mobile .odWordmark{width:46vw}body #mobile b em{font-size:10px;letter-spacing:.085em}}
+body #mobile::after{
+ content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--trim);pointer-events:none
+}
+body.cinematicUI #main,body.cinematicUI .page {background:#000!important}
+body.cinematicUI .hero:not(.hasBackdrop):not(.featuredCarousel):not(.titleBackdrop)::before {
+ content:"";position:absolute;inset:0 0 0 39%;pointer-events:none;
+ background:linear-gradient(90deg,#000,#0006 49%,#0002),url("NITEOWL-TV-Elite-Platinum.webp") right center / 332% auto no-repeat,#000;
+}
+body.cinematicUI .hero:not(.hasBackdrop) .heroVeil{
+ background:linear-gradient(90deg,#000c,transparent 75%),linear-gradient(0deg,#0006,transparent 50%)
+}
+body #shade,body.cinematicUI .tvPickerShade{background:#000a!important}
+body.cinematicUI :is(#dialog,.tvPicker,.profileCard,.settingsGroup,.settingsCard,.nexusCard,.panel,.season,.setrow,.calendarDay,.episodeCard,.episode,.empty,.code,.error,.infoPanel,.releaseCard,.comingCard,.calendarCard,.nexusPanel),
+body.cinematicUI.drawer #rail,body.cinematicUI #toast {
+ background:var(--glass)!important; color:var(--white)!important;
+ border:1px solid var(--line)!important;border-radius:5px!important;box-shadow:var(--recess)!important
+}
+body.cinematicUI :is(button:not(.tile):not(.hero),.photo,.tile,.episodeThumb,.hero,.card,.choice,.detailBanner,.filters,.profile,select,textarea,input,[role="option"]) {
+ border-radius:4px!important
+}
+body.cinematicUI :is(.tvOption,.tvSelect,.tvDate,.monthDay,.filter,.chip,.choice,.tab,.settings button,.calendarControls button,.nexusCard button,#menu,.profile,textarea),
+body.cinematicUI #dialog button:not(.primary) {
+ background:var(--glass)!important;color:var(--white)!important;border-color:var(--line)!important;box-shadow:var(--recess)!important
+}
+body.cinematicUI :is(input,select,textarea) {caret-color:var(--accent);accent-color:var(--accent)}
+body.cinematicUI :is(.tvOption[aria-selected="true"],.choice.selected,.tvOption.selected,.chip.active,.tab.active,.tvDate.active,.current,.navitem.current) {
+ color:var(--accent)!important;background:#211d18!important;border-color:var(--line)!important
+}
+body.cinematicUI :is(.tvPicker h2,.settings h2,.rating,.over,.setrow strong,.nexusCard h3,.calendarDay h3,#dialog h2,.detailFacts strong){color:var(--accent)!important}
+body.cinematicUI :is(button,input,select,textarea,[tabindex="0"]):focus-visible{
+ outline:2px solid var(--accent)!important;outline-offset:0!important;box-shadow:none!important
+}
+body.cinematicUI :is(.tvOption,.choice,.tab,.chip,#menu,.tvDate,.tvSelect):focus,
+body.cinematicUI #dialog button:not(.primary):focus {background:#31291d!important;color:var(--white)!important}
+body.cinematicUI #toast {left:1.8vw!important;right:auto!important;bottom:3.8vh!important;max-width:90vw;pointer-events:none}
+body.tv.cinematicUI #toast {width:35vw;max-height:15vh;overflow:auto}
+
+/* Keep the original carousel box and hit targets. The photograph has no ambient copy. */
+body.cinematicUI .hero.featuredCarousel::before,body.cinematicUI .hero.titleBackdrop::before,body.cinematicUI .hero.titleBackdrop::after,
+body.cinematicUI .hero.featuredCarousel.hasBackdrop::after{display:none!important;content:none!important}
+body.cinematicUI .hero.titleBackdrop.hasBackdrop .heroArt,body.cinematicUI .hero.featuredCarousel.hasBackdrop .heroArt{
+ position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;
+ object-fit:cover!important;filter:none!important;transform:none!important;mask-image:none!important;-webkit-mask-image:none!important;
+}
+body.cinematicUI .hero.titleBackdrop.hasBackdrop .heroVeil,body.cinematicUI .hero.featuredCarousel.hasBackdrop .heroVeil{
+ background:linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.65) 27%,rgba(0,0,0,.19) 56%,transparent 82%),
+ linear-gradient(0deg,rgba(0,0,0,.42),transparent 38%)!important;
+}
+@media (orientation:portrait){
+ body.odPhone.cinematicUI .hero.titleBackdrop.hasBackdrop .heroVeil,body.odPhone.cinematicUI .hero.featuredCarousel.hasBackdrop .heroVeil{
+ background:linear-gradient(90deg,#0009,transparent 85%),linear-gradient(0deg,#000e,#0006 48%,transparent 85%)!important;
+ }
+}
+
+/* Only the On Demand viewer picker and its editor. */
+body.cinematicUI #main .profilePage {padding:clamp(12px,5vh,66px) 0 20px;text-align:center}
+.profileHeading {display:flex;flex-direction:column;align-items:center;gap:3.2vh;margin-bottom:4vh}
+.profileHeading .profileBrand{width:clamp(218px,29vw,510px);max-width:80vw;height:auto}
+body.cinematicUI .profileHeading h1{font-size:clamp(24px,2.9vw,74px);letter-spacing:.012em;color:#f2f1ee;margin:0}
+body.cinematicUI .profileGrid{
+ display:flex;justify-content:center;flex-wrap:wrap;max-width:none;gap:clamp(10px,1.3vw,36px);padding:4px;
+ --card:clamp(104px,13.5vw,360px)
+}
+body.cinematicUI .profileGrid button.profileCard,body.cinematicUI #dialog.profileEditor button.avatarChoice{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
+ width:var(--card);height:var(--card);min-height:0;padding:0;overflow:hidden;
+ border:1px solid transparent!important;border-radius:6px!important;
+ box-shadow:0 2px 5px #0006!important;background:linear-gradient(155deg,#161615,#020202 68%,#171510) padding-box,var(--trim) border-box!important;
+ color:var(--white)!important;transform:none!important
+}
+body.cinematicUI .profileGrid button.profileCard:focus,body.cinematicUI #dialog.profileEditor .avatarChoices button.avatarChoice:focus{
+ outline:2px solid #efc987!important;outline-offset:2px!important
+}
+body.cinematicUI .avatarBadge{display:flex;align-items:center;justify-content:center;background:none;width:100%;height:71%;border-radius:0;overflow:hidden}
+body.cinematicUI .avatarPortrait{display:block;object-fit:contain;height:100%;width:100%}
+body.cinematicUI #rail .avatarBadge{width:1.4em;height:1.4em;display:inline-flex;vertical-align:middle}
+body.cinematicUI .profileCard>b{width:96%;margin:1% 0 0;font-size:clamp(13px,1.1vw,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.cinematicUI .profileCard>small{margin:0;font-size:clamp(10px,.84vw,24px);color:var(--accent)!important}
+body.cinematicUI .profileCard.addProfile .avatarBadge{font:300 calc(var(--card) * .46) sans-serif;color:var(--accent)}
+body.cinematicUI .profileTools{gap:12px;justify-content:center;margin-top:4vh}
+body.cinematicUI .profileTools .actions{margin:0}
+body.cinematicUI #dialog.profileEditor{width:min(92vw,750px);max-width:94vw;max-height:91vh;overflow:auto;padding:clamp(14px,2.5vw,32px);background:linear-gradient(155deg,#1c1b1a,#060605 53%,#11100d)!important;border:1px solid var(--line)!important}
+body.cinematicUI #dialog.profileEditor h2{margin:0 0 12px;color:var(--white)}
+body.cinematicUI #dialog.profileEditor .avatarChoices{grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:18px 1px}
+body.cinematicUI #dialog.profileEditor button.avatarChoice{width:100%;height:auto;aspect-ratio:1;min-width:0}
+body.cinematicUI #dialog.profileEditor .avatarChoice .avatarBadge{height:100%}
+body.cinematicUI #dialog.profileEditor .avatarChoice[aria-pressed=true]::after{
+ content:'✓';position:absolute;bottom:0;right:0;font-size:14px;color:#14110c;background:#ebca8d;padding:1px 4px
+}
+body.cinematicUI #dialog.profileEditor .actions{display:flex;flex-wrap:wrap;gap:9px}
+body.cinematicUI #dialog.profileEditor .muted:empty{display:none}
+@media(max-width:680px){
+ body.cinematicUI .profileGrid{--card:clamp(108px,36vw,154px)}
+ body.cinematicUI #dialog.profileEditor .avatarChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.cinematicUI .profileTools{flex-direction:column}
+}
+
+/* Only the selected action is gold, including when the remote moves off Return. */
+body #shade #dialog.resumePrompt .actions button.act {
+ background:#171510!important;color:#f4eee0!important;border-color:#806e50!important;
+ box-shadow:none!important;outline:none!important;transition:none!important
+}
+body #shade #dialog.resumePrompt .actions button.act:focus {
+ background:linear-gradient(180deg,#f8e5c0,#d4ae71)!important;color:#100d08!important;
+ border-color:#fff1cd!important;outline:3px solid #f4d69b!important;outline-offset:3px!important;
+ box-shadow:0 0 14px #e2bc7166!important
+}
+
+/* More Info is normally gold even while unfocused. During a resume choice
+   reserve the focus treatment for the active dialog button. */
+body.cinematicUI #main[inert] .featureActions .act.primary {
+ background:var(--surface)!important;color:var(--white)!important;
+ outline:none!important;box-shadow:none!important
+}

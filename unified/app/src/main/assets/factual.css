@@ -1,0 +1,15 @@
+.factualPage .sectionHero { min-height:0; height:auto; padding:12px 0; margin:0 0 10px }
+.factualPage .sectionHero .heroText { position:relative; inset:auto; padding:0; max-width:none; width:100% }
+.factualPage .sectionHero h1 { margin:4px 0; font-size:clamp(26px,3.7vw,52px) }
+.factualPage .sectionHero p { margin:0; font-size:clamp(13px,1.2vw,18px) }
+.factualPage .factualFilters,.factualPage .factualTools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 8px }
+.factualPage .factualTools { grid-template-columns: minmax(0,1fr) auto auto }
+.factualPage .factualTools input,.factualPage .factualFilters>* { width:100%; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:0 }
+.factualPage .factualStatus { font-size:14px; margin:12px 0; line-height:1.35 }
+.factualPage .actions [hidden] { display:none!important }
+.factualPage .tile small { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; display:block }
+@media(min-width:1060px){.factualPage .factualFilters {grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:630px){
+ .factualPage .factualFilters {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .factualPage .factualFilters>*,.factualPage .factualTools>* {min-height:42px;padding:8px 10px;font-size:14px}
+}

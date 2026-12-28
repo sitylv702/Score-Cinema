@@ -1,0 +1,6 @@
+<resources>
+    <!-- Keep historical resource names resolving to the new launcher artwork. -->
+    <item name="ic_launcher" type="mipmap">@mipmap/platinum_owl</item>
+    <item name="banner" type="drawable">@drawable/platinum_tv</item>
+    <item name="tv_banner" type="drawable">@drawable/platinum_tv</item>
+</resources>

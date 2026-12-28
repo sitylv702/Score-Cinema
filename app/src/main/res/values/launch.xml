@@ -1,0 +1,5 @@
+<resources>
+    <style name="OwlLaunch" parent="@style/EliteApp">
+        <item name="android:windowBackground">@drawable/launch_owl</item>
+    </style>
+</resources>

@@ -1,0 +1,536 @@
+after-mobile-auto
+
+AUTO home_ms=17527 cacheChannels=600 history=3 movie=4 series=4 artReads=6
+AUTO scoreboard=600 mode=sports-center preview=true
+Time: 71.511
+OK (1 test)
+
+after-mobile-bench
+
+SCENARIO path=new auto=4096 home_us=2420436 first_us=18823663 first_rows=4096 full_us=18824106 rows=4096 requests=1 mode=live
+SCENARIO path=slow auto=4096 home_us=217108 first_us=2778139 first_rows=4096 full_us=2778160 rows=4096 requests=1 mode=live
+SCENARIO path=join auto=0 home_us=41956 first_us=1648391 first_rows=512 full_us=1814710 rows=4096 requests=1 mode=live
+SWITCH submit_us p50=10313 p95=28693 max=49966
+DAY warm_us=8240 rows=4096
+SCENARIO path=retry auto=4096 home_us=693169 first_us=2667850 first_rows=4096 full_us=2667854 rows=4096 requests=2 mode=live
+SCENARIO path=down auto=0 home_us=1804761 first_us=-1 first_rows=0 full_us=4350988 rows=0 requests=2 mode=live
+MEASURE parse us=[30487, 44543, 115322, 237370, 273912, 192961, 234489, 146735, 61313] median=146735
+MEASURE encrypted_disk us=[8422, 9388, 7174, 6480, 7024, 7513, 7545, 7122, 9818] median=7513
+MEASURE memory us=[25, 1, 1, 1, 0, 1, 1, 1, 0] median=1
+MEASURE index us=[72256, 4920, 4374, 4326, 2571, 2301, 1799, 1873, 1578] median=2571
+MEASURE history us=[642660, 297154, 335970, 306926, 154889, 21942, 41824, 23068, 29388] median=154889
+MEASURE local_movie us=[30686, 11587, 15305, 173404, 48351, 73536, 90839, 90853, 162292] median=73536
+MEASURE local_series us=[101092, 10361, 14032, 3416, 5441, 36782, 24369, 7728, 7677] median=10361
+SOAK refresh50_us=6050567 before_KiB=132843 after_KiB=128791 running=0
+Time: 75.748
+OK (1 test)
+
+after-mobile-cache
+
+XTREAM parse+transport_us=[765297, 446096, 264831, 223296, 403687, 442779, 327374] median=403687
+Time: 37.162
+OK (7 tests)
+
+after-mobile-cinema
+
+OUTPUT mobile-2340x1080-episode neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA mobile-2340x1080-episode buttons=9 logoSilver=1443 timelineGold=5368 playGold=0 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT mobile-2340x1080-movie neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA mobile-2340x1080-movie buttons=7 logoSilver=1443 timelineGold=5368 playGold=0 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+Time: 59.587
+OK (2 tests)
+
+after-mobile-home
+
+DRAW cold 1296 wall_us=18272292
+HOME cold offline=true screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=7 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=107 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=121 range=3..760
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=164 range=9..762
+DRAW warm 1296 wall_us=1523125
+HOME warm offline=true screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=117 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=107 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=121 range=3..760
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=164 range=9..762
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 59.84
+OK (1 test)
+
+after-mobile-safety
+
+SWITCH mobile day=true Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+SWITCH mobile day=false Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+BOUNDS mobile passive 824x1784 left=24 bottom=67 panel=774x274
+BOUNDS mobile dismiss 824x1784 left=24 bottom=67 panel=774x274
+BOUNDS mobile watch 824x1784 left=24 bottom=67 panel=774x274
+SWEEP mobile API35 codes=319 named=319 range=0..318 passiveFallthrough=318 focusedNonConfirm=316 heldOrOrphanActions=0 explicitWatch=3 explicitDismiss=3
+Time: 76.446
+OK (6 tests)
+
+after-mobile-timing
+
+SPORTS simulated labels=56 stale_cancelled=112 switches=56 recoveries=56 exhausted=56 [NFL, NBA, MLB, NHL, NCAA Football, NCAA Men, NCAA Women, Premier League, MLS, Champions League, UFC, WNBA, UFL, CFL, EuroLeague, FIBA World Cup, NCAA Baseball, World Baseball Classic, NCAA Hockey, Europa League, La Liga, Bundesliga, Serie A, Ligue 1, Liga MX, FIFA World Cup, International Friendlies, NWSL, F1, NASCAR Cup, IndyCar, ATP, WTA, PGA Tour, LPGA, NCAA Softball, NCAA Volleyball, NCAA Lacrosse, Six Nations, IPL, NCAA Women’s Hockey, Boxing, MMA, WWE, AEW, PFL, RIZIN, Bellator, BKFC, GLORY, ONE Championship, MotoGP, Wrestling, Swimming, Cycling, Track and Field]
+SPORTS NFL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS NBA channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NBA League Pass/Basketball East
+SPORTS NHL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=Sports/Arena 8K
+SPORTS NCAA Football channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAAF PPV/College East
+SPORTS NCAA Men channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAA PPV/College East
+SPORTS MLB channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS host_us mobile HomeCold n=6 median=49778 p95=154705 max=154705 samples=154705,48803,44060,80818,50753,44976
+SPORTS host_us mobile HomeWarm n=18 median=1310 p95=7674 max=7674 samples=5061,6990,4376,867,997,1037,1179,2118,982,7674,3502,1442,4188,979,1086,601,1803,371
+SPORTS host_us mobile DayCold n=6 median=55535 p95=147137 max=147137 samples=147137,59599,45034,38180,105171,51470
+SPORTS host_us mobile DayWarm n=18 median=1692 p95=9253 max=9253 samples=9253,3154,2041,1293,362,305,875,2231,1444,1037,508,1290,1940,2625,2800,3481,965,2220
+SPORTS host_us mobile SelectorFirst n=6 median=20681 p95=34392 max=34392 samples=34392,6186,19164,22522,19709,21652
+SPORTS host_us mobile SelectorExact n=6 median=85438 p95=202498 max=202498 samples=202498,30628,90319,80557,60453,134779
+SPORTS host_us mobile SelectorFull n=6 median=502656 p95=1796794 max=1796794 samples=1796794,508836,496476,479881,460434,1700475
+SPORTS host_us mobile SelectorCached n=24 median=142 p95=698 max=12139 samples=12139,653,698,292,538,149,122,144,159,140,137,140,105,105,90,88,99,88,107,123,171,222,312,147
+SPORTS host_us mobile DpadDownUpPair n=23 median=1275 p95=4179 max=6970 samples=6970,3826,2398,1535,779,896,1010,1275,1688,1742,1830,1168,1107,873,968,619,1128,795,1994,721,4179,1326,2215
+SPORTS fallback resolved before pending higher-priority short guide
+SPORTS empty/partial guide, manual eligibility, replacement guide and withdrawn channels passed
+Time: 63.994
+OK (5 tests)
+
+after-tv-auto
+
+AUTO home_ms=28157 cacheChannels=600 history=3 movie=7 series=7 artReads=10
+AUTO scoreboard=600 mode=sports-center preview=true
+Time: 75.131
+OK (1 test)
+
+after-tv-bench
+
+SCENARIO path=new auto=4096 home_us=958961 first_us=23869998 first_rows=4096 full_us=23870152 rows=4096 requests=1 mode=live
+SCENARIO path=slow auto=0 home_us=150483 first_us=5829983 first_rows=4096 full_us=5830001 rows=4096 requests=1 mode=live
+SCENARIO path=join auto=0 home_us=36447 first_us=4650365 first_rows=512 full_us=5008852 rows=4096 requests=1 mode=live
+SWITCH submit_us p50=9907 p95=101834 max=125616
+DAY warm_us=27427 rows=4096
+SCENARIO path=retry auto=4096 home_us=749636 first_us=1274656 first_rows=4096 full_us=1274661 rows=4096 requests=2 mode=live
+SCENARIO path=down auto=0 home_us=1809006 first_us=-1 first_rows=0 full_us=3908217 rows=0 requests=2 mode=live
+MEASURE parse us=[50212, 170125, 135762, 96790, 76270, 97107, 106480, 166901, 238859] median=106480
+MEASURE encrypted_disk us=[19774, 12171, 16328, 6946, 11863, 13129, 7423, 13254, 8994] median=12171
+MEASURE memory us=[108, 2, 0, 1, 0, 1, 1, 1, 0] median=1
+MEASURE index us=[966172, 22498, 1092942, 52920, 7009, 5858, 5236, 7554, 6644] median=7554
+MEASURE history us=[1239515, 366972, 47651, 41576, 25127, 23803, 24633, 32448, 186866] median=41576
+MEASURE local_movie us=[86558, 26868, 29050, 104578, 745082, 13139, 287915, 43284, 22324] median=43284
+MEASURE local_series us=[21499, 17891, 17014, 13070, 12397, 14630, 31601, 23321, 6272] median=17014
+SOAK refresh50_us=8277167 before_KiB=125936 after_KiB=125150 running=0
+Time: 92.457
+OK (1 test)
+
+after-tv-cache
+
+XTREAM parse+transport_us=[666316, 299744, 192625, 346810, 223658, 168992, 248046] median=248046
+Time: 40.743
+OK (7 tests)
+
+after-tv-cinema
+
+OUTPUT tv-1920x1080-episode neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA tv-1920x1080-episode buttons=9 logoSilver=1440 timelineGold=3633 playGold=1242 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT tv-1920x1080-movie neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA tv-1920x1080-movie buttons=7 logoSilver=1440 timelineGold=3633 playGold=1242 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+Time: 48.196
+OK (2 tests)
+
+after-tv-held
+
+HELD old=600 updated=710 home=true live=true persisted=true refreshes=1 input=0
+Time: 40.611
+OK (1 test)
+
+after-tv-home
+
+DRAW cold 1920 wall_us=17053806
+HOME cold offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=291 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+DRAW warm 1920 wall_us=898077
+HOME warm offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=630 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 43.952
+OK (1 test)
+
+after-tv-pair
+
+PAIR tv WATCH original item, player, focus, volume, resize and one lease intact
+PAIR tv LIMIT original item, player, focus, volume, resize and one lease intact
+PAIR tv PAUSED original item, player, focus, volume, resize and one lease intact
+PAIR tv DISMISS original item, player, focus, volume, resize and one lease intact
+PAIRFULL tv BACK_SECOND first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+PAIRFULL tv SECOND_FAILED first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+PAIRFULL tv BACK_FIRST first-frame gate, repeat protection, fullscreen Left/Right, OK to tiles, original lease retained
+RESUME Android TV WebView owns focus, matched OK, arrows, Back, regain, stale release and held key passed
+Time: 75.347
+OK (8 tests)
+
+after-tv-policy
+
+Time: 17.339
+OK (37 tests)
+
+after-tv-safety
+
+SWITCH tv day=true Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+SWITCH tv day=false Media3=[failing.m3u8, initial.m3u8, next.m3u8] leases=1 pre-frame simulated 503 rollback, simulated commit
+BOUNDS tv passive 1920x1080 left=34 bottom=41 panel=806x194
+BOUNDS tv dismiss 1920x1080 left=34 bottom=41 panel=806x194
+BOUNDS tv watch 1920x1080 left=34 bottom=41 panel=806x194
+SWEEP tv API35 codes=319 named=319 range=0..318 passiveFallthrough=318 focusedNonConfirm=316 heldOrOrphanActions=0 explicitWatch=3 explicitDismiss=3
+Time: 63.936
+OK (6 tests)
+
+after-tv-timing
+
+SPORTS simulated labels=56 stale_cancelled=112 switches=56 recoveries=56 exhausted=56 [NFL, NBA, MLB, NHL, NCAA Football, NCAA Men, NCAA Women, Premier League, MLS, Champions League, UFC, WNBA, UFL, CFL, EuroLeague, FIBA World Cup, NCAA Baseball, World Baseball Classic, NCAA Hockey, Europa League, La Liga, Bundesliga, Serie A, Ligue 1, Liga MX, FIFA World Cup, International Friendlies, NWSL, F1, NASCAR Cup, IndyCar, ATP, WTA, PGA Tour, LPGA, NCAA Softball, NCAA Volleyball, NCAA Lacrosse, Six Nations, IPL, NCAA Women’s Hockey, Boxing, MMA, WWE, AEW, PFL, RIZIN, Bellator, BKFC, GLORY, ONE Championship, MotoGP, Wrestling, Swimming, Cycling, Track and Field]
+SPORTS NFL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS NBA channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NBA League Pass/Basketball East
+SPORTS NHL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=Sports/Arena 8K
+SPORTS NCAA Football channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAAF PPV/College East
+SPORTS NCAA Men channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAA PPV/College East
+SPORTS MLB channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS host_us tv HomeCold n=6 median=80405 p95=156893 max=156893 samples=156893,63068,71257,121033,89553,71214
+SPORTS host_us tv HomeWarm n=18 median=1654 p95=9061 max=9061 samples=9061,1465,1750,789,1989,2380,1391,3253,811,6348,5305,1552,1557,4645,1032,751,2121,633
+SPORTS host_us tv DayCold n=6 median=83381 p95=140781 max=140781 samples=71938,115239,140781,69585,94824,54966
+SPORTS host_us tv DayWarm n=18 median=2599 p95=13734 max=13734 samples=1523,1380,1844,2783,2416,2133,7181,5310,4821,1404,3971,3650,5249,3099,13734,1778,831,382
+SPORTS host_us tv SelectorFirst n=6 median=21660 p95=51979 max=51979 samples=51979,25106,13948,21427,14770,21894
+SPORTS host_us tv SelectorExact n=6 median=97563 p95=172754 max=172754 samples=172754,96343,80235,70831,111657,98783
+SPORTS host_us tv SelectorFull n=6 median=831930 p95=942499 max=942499 samples=756624,629837,942499,772363,891498,942090
+SPORTS host_us tv SelectorCached n=24 median=222 p95=10955 max=27272 samples=27272,2395,3734,551,397,147,162,137,243,135,415,269,10955,722,159,139,287,155,537,139,201,151,141,140
+SPORTS host_us tv DpadDownUpPair n=23 median=6199 p95=24834 max=26249 samples=17961,24834,26249,6055,2294,4284,3398,3115,15760,10385,6851,10072,3852,5193,4009,9391,7654,3340,4986,6199,11023,4898,20204
+SPORTS fallback resolved before pending higher-priority short guide
+SPORTS empty/partial guide, manual eligibility, replacement guide and withdrawn channels passed
+Time: 59.979
+OK (5 tests)
+
+after-tv-uhd
+
+DRAW cold 3840 wall_us=14943246
+HOME cold offline=true screen=3840x2160 layers=[3024x480, 3840x384, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=488 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 3840, 384) bins=107 range=3..765
+PIXELS Live TV Rect(60, 512 - 966, 1021) bins=163 range=0..748
+PIXELS Sports Center Rect(998, 512 - 1904, 1021) bins=346 range=0..755
+PIXELS MultiView Pro Rect(1936, 512 - 2842, 1021) bins=118 range=0..739
+PIXELS On Demand Rect(2874, 512 - 3780, 1021) bins=145 range=0..754
+PIXELS Ribbon-left Rect(0, 0 - 640, 384) bins=73 range=6..712
+PIXELS Ribbon-right Rect(3200, 0 - 3840, 384) bins=151 range=9..765
+DRAW warm 3840 wall_us=1748661
+HOME warm offline=true screen=3840x2160 layers=[3024x480, 3840x384, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=1660 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 3840, 384) bins=107 range=3..765
+PIXELS Live TV Rect(60, 512 - 966, 1021) bins=163 range=0..748
+PIXELS Sports Center Rect(998, 512 - 1904, 1021) bins=346 range=0..755
+PIXELS MultiView Pro Rect(1936, 512 - 2842, 1021) bins=118 range=0..739
+PIXELS On Demand Rect(2874, 512 - 3780, 1021) bins=145 range=0..754
+PIXELS Ribbon-left Rect(0, 0 - 640, 384) bins=73 range=6..712
+PIXELS Ribbon-right Rect(3200, 0 - 3840, 384) bins=151 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 41.155
+OK (1 test)
+
+before-mobile-bench
+
+SCENARIO path=new auto=0 home_us=2703158 first_us=31648212 first_rows=512 full_us=32154731 rows=4096 requests=1 mode=live
+SCENARIO path=slow auto=0 home_us=292757 first_us=4982056 first_rows=4096 full_us=4982079 rows=4096 requests=1 mode=live
+SCENARIO path=join auto=0 home_us=131261 first_us=3250073 first_rows=512 full_us=3706447 rows=4096 requests=1 mode=live
+SWITCH submit_us p50=17554 p95=131707 max=178873
+DAY warm_us=62799 rows=4096
+SCENARIO path=retry auto=0 home_us=2704498 first_us=-1 first_rows=0 full_us=3057995 rows=0 requests=1 mode=settings
+SCENARIO path=down auto=0 home_us=1814979 first_us=-1 first_rows=0 full_us=3505518 rows=0 requests=1 mode=settings
+MEASURE parse us=[78946, 137819, 300275, 99906, 351687, 296072, 208302, 201661, 185088] median=201661
+MEASURE encrypted_disk us=[21652, 39812, 191964, 82795, 76126, 97229, 71667, 75483, 64099] median=75483
+MEASURE memory us=[25, 2, 1, 1, 0, 0, 1, 1, 0] median=1
+MEASURE index us=[472715, 4258, 5567, 64550, 7328, 2440, 5918, 2969, 3652] median=5567
+MEASURE history us=[1318863, 522894, 960367, 339207, 1682908, 275726, 118310, 129099, 176635] median=339207
+MEASURE local_movie us=[100519, 21503, 23046, 17632, 26795, 16146, 110409, 66128, 111654] median=26795
+MEASURE local_series us=[31549, 90727, 103348, 21926, 35887, 52801, 6211, 7897, 7233] median=31549
+SOAK refresh50_us=10654973 before_KiB=122337 after_KiB=122187 running=0
+Time: 101.293
+OK (1 test)
+
+before-mobile-home
+
+DRAW cold 1296 wall_us=25519350
+HOME cold offline=true screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=21 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=107 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=121 range=3..760
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=164 range=9..762
+DRAW warm 1296 wall_us=1992875
+HOME warm offline=true screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=207 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=107 range=3..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=121 range=3..760
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=164 range=9..762
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 64.894
+OK (1 test)
+
+before-mobile-timing
+
+SPORTS simulated labels=56 stale_cancelled=112 switches=56 recoveries=56 exhausted=56 [NFL, NBA, MLB, NHL, NCAA Football, NCAA Men, NCAA Women, Premier League, MLS, Champions League, UFC, WNBA, UFL, CFL, EuroLeague, FIBA World Cup, NCAA Baseball, World Baseball Classic, NCAA Hockey, Europa League, La Liga, Bundesliga, Serie A, Ligue 1, Liga MX, FIFA World Cup, International Friendlies, NWSL, F1, NASCAR Cup, IndyCar, ATP, WTA, PGA Tour, LPGA, NCAA Softball, NCAA Volleyball, NCAA Lacrosse, Six Nations, IPL, NCAA Women’s Hockey, Boxing, MMA, WWE, AEW, PFL, RIZIN, Bellator, BKFC, GLORY, ONE Championship, MotoGP, Wrestling, Swimming, Cycling, Track and Field]
+SPORTS NFL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS NBA channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NBA League Pass/Basketball East
+SPORTS NHL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=Sports/Arena 8K
+SPORTS NCAA Football channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAAF PPV/College East
+SPORTS NCAA Men channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAA PPV/College East
+SPORTS MLB channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS host_us mobile HomeCold n=6 median=98560 p95=149239 max=149239 samples=117112,91142,91435,78894,105686,149239
+SPORTS host_us mobile HomeWarm n=18 median=1376 p95=21643 max=21643 samples=1238,1986,1513,1768,485,761,627,1141,286,2328,605,6835,6471,10425,1617,1159,21643,932
+SPORTS host_us mobile DayCold n=6 median=75336 p95=310372 max=310372 samples=41955,85539,70522,25702,310372,80149
+SPORTS host_us mobile DayWarm n=18 median=3373 p95=11988 max=11988 samples=3069,11988,7998,1717,1759,8153,2915,2862,3677,825,1832,1216,6156,4945,7671,5326,1548,3852
+SPORTS host_us mobile SelectorFirst n=6 median=17372 p95=304661 max=304661 samples=93537,5930,5597,21042,304661,13701
+SPORTS host_us mobile SelectorExact n=6 median=184666 p95=506146 max=506146 samples=240653,42821,48781,197249,506146,172083
+SPORTS host_us mobile SelectorFull n=6 median=1224807 p95=2289216 max=2289216 samples=2289216,656941,370714,1147228,1427446,1302386
+SPORTS host_us mobile SelectorCached n=24 median=110 p95=16873 max=27576 samples=27576,12281,16873,911,78,66,65,719,128,67,126,197,106,97,114,82,200,103,134,4894,76,65,64,63
+SPORTS host_us mobile DpadDownUpPair n=23 median=10231 p95=58682 max=215634 samples=7108,34769,10526,3291,1800,4032,4122,2639,9324,7849,11450,10231,5035,9045,6870,16626,50927,11124,58682,27056,54785,18720,215634
+SPORTS fallback resolved before pending higher-priority short guide
+SPORTS empty/partial guide, manual eligibility, replacement guide and withdrawn channels passed
+Time: 76.46
+OK (5 tests)
+
+before-tv-auto
+
+AUTO home_ms=24703 cacheChannels=0 history=3 movie=3 series=2 artReads=7
+AUTO scoreboard=600 mode=sports-center preview=true
+Time: 55.439
+OK (1 test)
+
+before-tv-bench
+
+SCENARIO path=new auto=0 home_us=2704292 first_us=10129477 first_rows=4096 full_us=10129813 rows=4096 requests=1 mode=live
+SCENARIO path=slow auto=0 home_us=133822 first_us=2008721 first_rows=4096 full_us=2008744 rows=4096 requests=1 mode=live
+SCENARIO path=join auto=0 home_us=132862 first_us=1614399 first_rows=512 full_us=1772696 rows=4096 requests=1 mode=live
+SWITCH submit_us p50=11123 p95=35056 max=83051
+DAY warm_us=61489 rows=4096
+SCENARIO path=retry auto=0 home_us=2701415 first_us=-1 first_rows=0 full_us=1101528 rows=0 requests=1 mode=settings
+SCENARIO path=down auto=0 home_us=1800478 first_us=-1 first_rows=0 full_us=410278 rows=0 requests=1 mode=settings
+MEASURE parse us=[54949, 42547, 43072, 47826, 34426, 32791, 34448, 42506, 76691] median=42547
+MEASURE encrypted_disk us=[6882, 6082, 8161, 7511, 5634, 5127, 23227, 7748, 5355] median=6882
+MEASURE memory us=[41, 1, 1, 1, 0, 1, 1, 0, 1] median=1
+MEASURE index us=[45760, 7280, 1549, 3589, 4993, 2120, 6150, 6251, 1020] median=4993
+MEASURE history us=[497009, 242631, 304905, 156954, 98029, 60258, 463554, 158298, 38245] median=158298
+MEASURE local_movie us=[43764, 8583, 22454, 14436, 11157, 15651, 23664, 32805, 12833] median=15651
+MEASURE local_series us=[25589, 2366, 12589, 23806, 7394, 16817, 7748, 8093, 13630] median=12589
+SOAK refresh50_us=2781595 before_KiB=129205 after_KiB=129268 running=0
+Time: 42.393
+OK (1 test)
+
+before-tv-home
+
+DRAW cold 1920 wall_us=11154688
+HOME cold offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=193 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+DRAW warm 1920 wall_us=1138269
+HOME warm offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=457 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 28.906
+OK (1 test)
+
+before-tv-timing
+
+SPORTS simulated labels=56 stale_cancelled=112 switches=56 recoveries=56 exhausted=56 [NFL, NBA, MLB, NHL, NCAA Football, NCAA Men, NCAA Women, Premier League, MLS, Champions League, UFC, WNBA, UFL, CFL, EuroLeague, FIBA World Cup, NCAA Baseball, World Baseball Classic, NCAA Hockey, Europa League, La Liga, Bundesliga, Serie A, Ligue 1, Liga MX, FIFA World Cup, International Friendlies, NWSL, F1, NASCAR Cup, IndyCar, ATP, WTA, PGA Tour, LPGA, NCAA Softball, NCAA Volleyball, NCAA Lacrosse, Six Nations, IPL, NCAA Women’s Hockey, Boxing, MMA, WWE, AEW, PFL, RIZIN, Bellator, BKFC, GLORY, ONE Championship, MotoGP, Wrestling, Swimming, Cycling, Track and Field]
+SPORTS NFL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS NBA channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NBA League Pass/Basketball East
+SPORTS NHL channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=Sports/Arena 8K
+SPORTS NCAA Football channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAAF PPV/College East
+SPORTS NCAA Men channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=NCAA PPV/College East
+SPORTS MLB channels=4000 listings=502 shared_playlist_reads=4000 shared_guide_reads=504 options=402 preferred=PPV 8K/Arena East
+SPORTS host_us tv HomeCold n=6 median=64685 p95=110886 max=110886 samples=53171,39095,59992,87688,110886,69379
+SPORTS host_us tv HomeWarm n=18 median=1126 p95=7170 max=7170 samples=2823,1288,706,4307,1165,608,997,3733,3404,1205,1087,412,891,469,378,723,7170,4620
+SPORTS host_us tv DayCold n=6 median=45780 p95=77836 max=77836 samples=40179,45604,38210,45956,57081,77836
+SPORTS host_us tv DayWarm n=18 median=1834 p95=8014 max=8014 samples=1802,2621,1053,3890,1345,2533,970,1078,3826,1865,844,1638,4070,8014,4214,3051,1244,1698
+SPORTS host_us tv SelectorFirst n=6 median=19180 p95=59476 max=59476 samples=14112,10511,18709,59476,19651,27515
+SPORTS host_us tv SelectorExact n=6 median=96092 p95=177432 max=177432 samples=50374,47813,158641,177432,100643,91541
+SPORTS host_us tv SelectorFull n=6 median=785105 p95=1048620 max=1048620 samples=605472,904103,728892,834306,735904,1048620
+SPORTS host_us tv SelectorCached n=24 median=180 p95=1454 max=4957 samples=1454,1046,946,4957,389,94,92,77,940,193,81,74,516,359,147,109,167,277,125,115,198,219,112,106
+SPORTS host_us tv DpadDownUpPair n=23 median=8192 p95=24007 max=64586 samples=24007,14233,10996,64586,18521,12966,9255,13868,21951,9830,7604,7449,3992,1987,8192,4833,8620,1586,1321,7905,4037,6261,6355
+SPORTS fallback resolved before pending higher-priority short guide
+SPORTS empty/partial guide, manual eligibility, replacement guide and withdrawn channels passed
+Time: 57.639
+OK (5 tests)
+
+before-tv-xtream
+
+XTREAM parse+transport_us=[520383, 359183, 1118202, 701739, 611627, 851429, 306757] median=611627
+Time: 29.902
+OK (1 test)
+
+paired-after-tv-bench
+
+SCENARIO path=new auto=4096 home_us=932489 first_us=12611427 first_rows=4096 full_us=12611575 rows=4096 requests=1 mode=live
+SCENARIO path=slow auto=0 home_us=49435 first_us=1833100 first_rows=4096 full_us=1833113 rows=4096 requests=1 mode=live
+SCENARIO path=join auto=0 home_us=28718 first_us=1458215 first_rows=512 full_us=1684844 rows=4096 requests=1 mode=live
+SWITCH submit_us p50=5996 p95=22075 max=30581
+DAY warm_us=9377 rows=4096
+SCENARIO path=retry auto=4096 home_us=673447 first_us=2810021 first_rows=4096 full_us=2810046 rows=4096 requests=2 mode=live
+SCENARIO path=down auto=0 home_us=1801231 first_us=-1 first_rows=0 full_us=3989059 rows=0 requests=2 mode=live
+MEASURE parse us=[111441, 119603, 122595, 252655, 41191, 101707, 70932, 87908, 116972] median=111441
+MEASURE encrypted_disk us=[10703, 10745, 15817, 19698, 12691, 12946, 21186, 17126, 11624] median=12946
+MEASURE memory us=[25, 0, 0, 0, 1, 1, 0, 1, 1] median=1
+MEASURE index us=[57179, 4005, 451324, 5950, 2587, 1963, 1602, 1730, 1527] median=2587
+MEASURE history us=[291964, 106250, 223661, 264729, 112314, 53833, 233441, 98756, 91923] median=112314
+MEASURE local_movie us=[115062, 45398, 27040, 17404, 43684, 14812, 50005, 40560, 35450] median=40560
+MEASURE local_series us=[36387, 31388, 29339, 26130, 21126, 15894, 26742, 21603, 7633] median=26130
+SOAK refresh50_us=5729133 before_KiB=128748 after_KiB=127967 running=0
+Time: 53.829
+OK (1 test)
+
+paired-after-tv-home
+
+DRAW cold 1920 wall_us=13053741
+HOME cold offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=280 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+DRAW warm 1920 wall_us=1727074
+HOME warm offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=553 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 38.96
+OK (1 test)
+
+paired-before-tv-bench
+
+SCENARIO path=new auto=0 home_us=2703871 first_us=14098549 first_rows=4096 full_us=14098857 rows=4096 requests=1 mode=live
+SCENARIO path=slow auto=0 home_us=144993 first_us=1837906 first_rows=4096 full_us=1837910 rows=4096 requests=1 mode=live
+SCENARIO path=join auto=0 home_us=130923 first_us=3066959 first_rows=512 full_us=3399078 rows=4096 requests=1 mode=live
+SWITCH submit_us p50=18992 p95=57446 max=66304
+DAY warm_us=66994 rows=4096
+SCENARIO path=retry auto=0 home_us=2703129 first_us=-1 first_rows=0 full_us=2030130 rows=0 requests=1 mode=settings
+SCENARIO path=down auto=0 home_us=1810107 first_us=-1 first_rows=0 full_us=1119893 rows=0 requests=1 mode=settings
+MEASURE parse us=[239242, 153535, 145399, 81489, 59700, 50998, 44218, 52825, 50356] median=59700
+MEASURE encrypted_disk us=[11947, 12990, 13929, 8641, 24922, 7319, 8773, 8123, 10676] median=10676
+MEASURE memory us=[19, 1, 0, 1, 1, 0, 1, 0, 1] median=1
+MEASURE index us=[93352, 2203, 2184, 7249, 2300, 1612, 14877, 2925, 3493] median=2925
+MEASURE history us=[544639, 63307, 49523, 80599, 57151, 559680, 98223, 75007, 63595] median=75007
+MEASURE local_movie us=[54651, 26397, 9984, 49679, 38368, 18902, 21087, 25996, 21550] median=25996
+MEASURE local_series us=[22885, 21964, 16813, 7160, 9607, 10478, 18001, 7755, 13167] median=13167
+SOAK refresh50_us=3184398 before_KiB=129044 after_KiB=129106 running=0
+Time: 60.603
+OK (1 test)
+
+paired-before-tv-home
+
+DRAW cold 1920 wall_us=13918717
+HOME cold offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=155 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+DRAW warm 1920 wall_us=1016447
+HOME warm offline=true screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] canceled=0 networkBlocked=472 label=Score Cinema
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=103 range=3..757
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+RESTART six local bindings retained, same bounds, masthead pixels identical
+Time: 33.425
+OK (1 test)
+
+sign-mobile
+
+manifest platinum_owl 0x7f0d0001 3
+manifest platinum_round 0x7f0d0002 2
+manifest platinum_tv 0x7f070225 2
+unchanged assets 97 native libraries 4
+2563 resource IDs preserved 1608 resource configurations unchanged
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer$switchRows$rows$1 invokeSuspend EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+Phone package: name='com.niteowltv.player' versionCode='464' versionName='1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16' 19033 classes, payload, identity, signature, all artwork and scoped asset edits verified. 9c1c7f2e58d47fa67f38029e317c2c234c40203049a4b263e439c0b2bcd73837
+
+sign-tv
+
+manifest platinum_owl 0x7f0b0001 3
+manifest platinum_round 0x7f0b0002 2
+manifest platinum_tv 0x7f06009f 2
+unchanged assets 99 native libraries 4
+661 resource IDs preserved 418 resource configurations unchanged
+APK path EventPlayer$remote$1 invokeSuspend EventTuner switchRows$default
+APK path EventPlayer$remote$1 invokeSuspend GameSwitch start$default
+APK path EliteGameDay commitHighlight DayPreview highlight
+APK path DayPreview$highlight$1$rows$1 invokeSuspend DayPlayer switchRows
+APK path DayPlayer$switchRows$rows$1 invokeSuspend EventTuner switchRows
+APK path DayPlayer switchTo GameSwitch start$default
+APK path EventTuner$switchRows$2 invokeSuspend EventTuner liveRows
+APK path GameSwitch start GameSwitch applyRoute
+APK path GameSwitch rollback GameSwitch applyRoute
+APK path GameSwitch applyRoute PlayerActivity tune$default
+APK path PlayerActivity recoverSingle GameSwitch pendingFailure
+Room implementations present in DEX 6
+Shield package: name='com.niteowltv.player' versionCode='464' versionName='1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16' 15265 classes, payload, identity, signature, all artwork and scoped asset edits verified. 9c1c7f2e58d47fa67f38029e317c2c234c40203049a4b263e439c0b2bcd73837
+
+upgrade-mobile
+
+Phone signed manifests 463 -> 464, three launcher resources unchanged, in-app gate accepted upgrade and rejected older/equal versions
+Time: 13.223
+OK (1 test)
+
+upgrade-tv
+
+Shield signed manifests 463 -> 464, three launcher resources unchanged, in-app gate accepted upgrade and rejected older/equal versions
+Time: 11.722
+OK (1 test)

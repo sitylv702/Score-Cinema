@@ -1,0 +1,70 @@
+prior-60hz
+RACE heldThreads=1 queued=5 feeds=[movie, series] imageResponses=4 rows=[true, true] canceled=0 allowed=1 premature=1
+BASELINE Both remote rows populated while all local bindings remained empty.
+OK (1 test)
+
+tv-race-false
+RACE heldThreads=2 queued=5 feeds=[movie, series] imageResponses=4 rows=[false, false] canceled=1 allowed=0 premature=0
+FIRST scenario=race screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] traversals=9 canceled=8 allowed=1 premature=0 firstRows=[false, false] finalRows=[true, true] networkBlocked=96
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=95 range=6..758
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+OK (1 test)
+SHA-256 of the captured Home area  d2e285f94555ee5c7eb4b06a2974f2a69d4aefe604391c3e8b08581e486d3a2c
+
+tv-instant-false
+FIRST scenario=instant screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] traversals=2 canceled=0 allowed=2 premature=0 firstRows=[false, false] finalRows=[true, true] networkBlocked=162
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=95 range=6..758
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+OK (1 test)
+SHA-256 of the captured Home area  d2e285f94555ee5c7eb4b06a2974f2a69d4aefe604391c3e8b08581e486d3a2c
+
+tv-offline-false
+FIRST scenario=offline screen=1920x1080 layers=[1512x240, 1920x192, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[false, false] networkBlocked=488
+PIXELS Masthead Rect(0, 0 - 1920, 192) bins=95 range=6..758
+PIXELS Live TV Rect(30, 256 - 483, 510) bins=180 range=0..748
+PIXELS Sports Center Rect(499, 256 - 952, 510) bins=332 range=0..755
+PIXELS MultiView Pro Rect(968, 256 - 1421, 510) bins=114 range=0..742
+PIXELS On Demand Rect(1437, 256 - 1890, 510) bins=143 range=0..742
+PIXELS Ribbon-left Rect(0, 0 - 320, 192) bins=70 range=6..662
+PIXELS Ribbon-right Rect(1600, 0 - 1920, 192) bins=147 range=9..765
+OK (1 test)
+SHA-256 of the captured Home area  d2e285f94555ee5c7eb4b06a2974f2a69d4aefe604391c3e8b08581e486d3a2c
+
+tv-offline-true
+FIRST scenario=offline screen=3840x2160 layers=[3024x480, 3840x384, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[false, false] networkBlocked=267
+PIXELS Masthead Rect(0, 0 - 3840, 384) bins=99 range=6..765
+PIXELS Live TV Rect(60, 512 - 966, 1021) bins=163 range=0..748
+PIXELS Sports Center Rect(998, 512 - 1904, 1021) bins=346 range=0..755
+PIXELS MultiView Pro Rect(1936, 512 - 2842, 1021) bins=118 range=0..739
+PIXELS On Demand Rect(2874, 512 - 3780, 1021) bins=145 range=0..754
+PIXELS Ribbon-left Rect(0, 0 - 640, 384) bins=73 range=6..712
+PIXELS Ribbon-right Rect(3200, 0 - 3840, 384) bins=151 range=9..765
+OK (1 test)
+SHA-256 of the captured Home area  720d9859d97beaa3d2b9551e37d86d29e2a1c8b1886c07ca3da2fbc51ca1c7b6
+
+mobile-offline-false
+FIRST scenario=offline screen=1296x2808 layers=[3024x480, 1440x216, 2172x724, 768x512, 768x512, 2172x724] traversals=1 canceled=0 allowed=1 premature=0 firstRows=[false, false] finalRows=[false, false] networkBlocked=1
+PIXELS Masthead Rect(0, 0 - 1296, 194) bins=99 range=0..762
+PIXELS Live TV Rect(42, 359 - 336, 579) bins=161 range=0..743
+PIXELS Sports Center Rect(348, 359 - 642, 579) bins=336 range=0..753
+PIXELS MultiView Pro Rect(654, 359 - 948, 579) bins=120 range=0..749
+PIXELS On Demand Rect(960, 359 - 1254, 579) bins=151 range=0..617
+PIXELS Ribbon-left Rect(0, 0 - 216, 194) bins=127 range=0..759
+PIXELS Ribbon-right Rect(1080, 0 - 1296, 194) bins=153 range=9..762
+OK (1 test)
+SHA-256 of the captured Home area  155a2094b8594084038fb0ab6aa2b232f342fe9aab073c2fa887e10a48d9fb71
+
+Optional memory trim and forced reattachment
+Stopped at the reattachment assertion before the first frame. No pass recorded.
+
+See sports-results.txt for the Game Day and Game of the Week checks.

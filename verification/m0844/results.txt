@@ -1,0 +1,160 @@
+NITEOWL TV M08.4.4
+Targeted verification on 21 December 2026
+
+Selected assertion output from local test runs. Some checks repeat across variants.
+The tests use Robolectric with controlled inputs, Android views and simulated events.
+Stream callbacks do not measure provider coverage or quality on a physical device.
+The signal checks describe test files and extractor output. No HDMI capture was made.
+
+Sports, TV and input formats (native module)
+--------------------------------------------
+DISCOVERY 56 league labels, including 41 scoreboard feeds
+EARLY tv BACK launch six days ahead, no EPG, no automatic tune
+EARLY tv CLOSE launch six days ahead, no EPG, no automatic tune
+EARLY tv PICK launch six days ahead, no EPG, no automatic tune
+Media3 1.5.1 MP4 sdr-full.mp4 video/avc 320x180 ColorInfo(BT709, Full range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)
+Media3 1.5.1 MP4 hdr10.mp4 video/hevc 320x180 ColorInfo(BT2020, Limited range, ST2084 PQ, false, 10bit Luma, 10bit Chroma)
+Media3 1.5.1 MP4 sdr-limited.mp4 video/avc 320x180 ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)
+DAY MEMORY provider isolation, reordered choices and priority tiers: 55 league fixtures
+MATRIX confirmed manual retry, rollback and sole-feed cooldown passed
+MATRIX NFL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NBA  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX MLB  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NHL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Football  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Men  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Women  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Premier League  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX MLS  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Champions League  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX UFC  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX WNBA  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX UFL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX CFL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX EuroLeague  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX FIBA World Cup  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Baseball  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX World Baseball Classic  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Hockey  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Europa League  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX La Liga  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Bundesliga  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Serie A  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Ligue 1  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Liga MX  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX FIFA World Cup  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX International Friendlies  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NWSL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX F1  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NASCAR Cup  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX IndyCar  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX ATP  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX WTA  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX PGA Tour  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX LPGA  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Softball  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Volleyball  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Lacrosse  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Six Nations  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX IPL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX NCAA Women’s Hockey  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Boxing  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX MMA  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX WWE  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX AEW  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX PFL  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX RIZIN  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Bellator  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX BKFC  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX GLORY  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX ONE Championship  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX MotoGP  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Wrestling  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Swimming  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Cycling  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX Track and Field  no guide, pick, stable, rollback, auto, recovery, recalled
+MATRIX TOTAL 56
+AUTO preview up/down, 240 ms dwell, rapid scroll, stale lookup cancellation, score refresh, immediate selector, gold focus, Back and pause passed. Opens=[NFL/401772795, NBA/401836797, NFL/401772905, NFL/401772796, NFL/401772904]
+SELECTOR tv no EPG, unverified options, search across pages, explicit tune, verification and Back passed
+OK (66 tests)
+
+Game Day through Final, TV
+--------------------------
+HOLD pregame pick, delayed start, live, halftime, overtime, final grace, zero playback interruptions
+OK (1 test)
+
+Early access and selector, mobile
+---------------------------------
+EARLY mobile BACK launch six days ahead, no EPG, no automatic tune
+EARLY mobile CLOSE launch six days ahead, no EPG, no automatic tune
+EARLY mobile PICK launch six days ahead, no EPG, no automatic tune
+SELECTOR mobile no EPG, unverified options, search across pages, explicit tune, verification and Back passed
+OK (4 tests)
+
+Cinema Pro, 1080p
+-----------------
+OUTPUT tv-1920x1080-episode neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA tv-1920x1080-episode buttons=9 logoSilver=1561 timelineGold=3633 playGold=1242 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT tv-1920x1080-movie neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA tv-1920x1080-movie buttons=7 logoSilver=1561 timelineGold=3633 playGold=1242 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+OK (2 tests)
+
+Cinema Pro, 4K
+--------------
+OUTPUT tv-3840x2160-episode neutral=128 openRed=20 hiddenRed=128 native surface retained
+CINEMA tv-3840x2160-episode buttons=9 logoSilver=6172 timelineGold=14530 playGold=4773 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT tv-3840x2160-movie neutral=128 openRed=20 hiddenRed=128 native surface retained
+CINEMA tv-3840x2160-movie buttons=7 logoSilver=6172 timelineGold=14530 playGold=4773 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+OK (2 tests)
+
+Cinema Pro, mobile
+------------------
+OUTPUT mobile-2340x1080-episode neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA mobile-2340x1080-episode buttons=9 logoSilver=1565 timelineGold=5368 playGold=0 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, episodes, next, sources, more, skip]
+OUTPUT mobile-2340x1080-movie neutral=128 openRed=19 hiddenRed=128 native surface retained
+CINEMA mobile-2340x1080-movie buttons=7 logoSilver=1565 timelineGold=5368 playGold=0 gradientLevels=225 actions=[rewind, play, forward, audio, subtitles, sources, more, skip]
+OK (2 tests)
+
+M08.4.3 TV callback and unified input formats
+---------------------------------------------
+BUFFER baseline=true hidden -> visible
+Media3 1.8.0 MP4 sdr-full.mp4 video/avc 320x180 ColorInfo(BT709, Full range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)
+Media3 1.8.0 MP4 hdr10.mp4 video/hevc 320x180 ColorInfo(BT2020, Limited range, ST2084 PQ, false, 10bit Luma, 10bit Chroma)
+Media3 1.8.0 MP4 sdr-limited.mp4 video/avc 320x180 ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)
+OK (4 tests)
+
+M08.4.4 TV callback and unified input formats
+---------------------------------------------
+BUFFER baseline=false hidden -> hidden
+Media3 1.8.0 MP4 sdr-full.mp4 video/avc 320x180 ColorInfo(BT709, Full range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)
+Media3 1.8.0 MP4 hdr10.mp4 video/hevc 320x180 ColorInfo(BT2020, Limited range, ST2084 PQ, false, 10bit Luma, 10bit Chroma)
+Media3 1.8.0 MP4 sdr-limited.mp4 video/avc 320x180 ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)
+OK (4 tests)
+
+Simulated Shield launcher update
+--------------------------------
+LAUNCH code=460 parser=archive resolved=[android.intent.category.LAUNCHER, android.intent.category.LEANBACK_LAUNCHER] resources=[ic_launcher, ic_launcher, banner] rendered=[1536, -1956103861]/[1536, -1956103861]/[20917, -135812094]
+LAUNCH code=461 parser=archive resolved=[android.intent.category.LAUNCHER, android.intent.category.LEANBACK_LAUNCHER] resources=[platinum_owl, platinum_round, platinum_tv] rendered=[1363, -1814391352]/[1363, -1814391352]/[19202, 1610401352]
+LAUNCH simulated replacement 460 -> 461, unchanged signer, sentinel retained. No device launcher exercised.
+OK (1 test)
+
+Simulated Phone launcher update
+-------------------------------
+LAUNCH code=460 parser=archive resolved=[android.intent.category.LAUNCHER, android.intent.category.LEANBACK_LAUNCHER] resources=[ic_launcher, ic_launcher, banner] rendered=[1881, -1717344132]/[1881, -1717344132]/[20917, -135812094]
+LAUNCH code=461 parser=archive resolved=[android.intent.category.LAUNCHER, android.intent.category.LEANBACK_LAUNCHER] resources=[platinum_owl, platinum_round, platinum_tv] rendered=[1724, 1305709535]/[1724, 1305709535]/[20112, -611770913]
+LAUNCH simulated replacement 460 -> 461, unchanged signer, sentinel retained. No device launcher exercised.
+OK (1 test)
+
+Source video patches with FFmpeg
+--------------------------------
+hdr10.mp4 6 frames Main 10 yuv420p10le tv [64, 504, 940]
+HEVC frame 1 contains mastering display and content light level metadata
+sdr-full.mp4 6 frames High yuvj420p pc [0, 128, 255]
+sdr-limited.mp4 6 frames High yuv420p tv [16, 125, 235]
+
+Release files
+-------------
+tv 659 class files matched AAR
+mobile 659 class files matched AAR
+Shield 23 launcher variants verified (19 raster files, 4 adaptive XMLs), 3 aliases.
+Phone 23 launcher variants verified (19 raster files, 4 adaptive XMLs), 3 aliases.

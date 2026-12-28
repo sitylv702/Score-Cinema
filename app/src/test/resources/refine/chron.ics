@@ -1,0 +1,647 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Company Chronicle//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fights: UFC\, boxing and MMA · The Company Chronicle
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:fight-one-one-friday-fights-183-the-inner-circle-43@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261218T113000Z
+DTEND:20261218T153000Z
+SUMMARY:ONE: ONE Friday Fights 183 & The Inner Circle 43
+DESCRIPTION:Nico Carrillo vs Nabil Anane\, featherweight Muay Thai\, ONE world title (Carrillo defending)\nLumpinee Stadium\, Bangkok\nhttps://thecompanychronicle.com/fights/one-one-friday-fights-183-the-inner-circle-43
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:ONE: ONE Friday Fights 183 & The Inner Circle 43 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-francesco-de-rosa-vs-abderrahmane-cherragi@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261219T000000Z
+DTEND:20261219T040000Z
+SUMMARY:Boxing: Francesco De Rosa vs Abderrahmane Cherragi
+DESCRIPTION:Francesco De Rosa vs Abderrahmane Cherragi\, 12-round bout\, European junior featherweight championship held by De Rosa\nCalangianus\, Italy\nhttps://thecompanychronicle.com/fights/boxing-francesco-de-rosa-vs-abderrahmane-cherragi
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Francesco De Rosa vs Abderrahmane Cherragi starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-jose-luis-navarro-vs-kamil-kuzdzien@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261219T000000Z
+DTEND:20261219T040000Z
+SUMMARY:Boxing: Jose Luis Navarro vs Kamil Kuzdzien
+DESCRIPTION:Jose Luis Navarro vs Kamil Kuzdzien\, 12-round bout\, European super middleweight championship held by Navarro\nMadrid\, Spain\nhttps://thecompanychronicle.com/fights/boxing-jose-luis-navarro-vs-kamil-kuzdzien
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Jose Luis Navarro vs Kamil Kuzdzien starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-misfits-misfits-boxing-new-blood-demoor-vs-arlovski@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261219T010000Z
+DTEND:20261219T050000Z
+SUMMARY:Misfits: Misfits Boxing: New Blood - DeMoor vs Arlovski
+DESCRIPTION:Chase DeMoor vs Andrei Arlovski\, heavyweight\, Misfits heavyweight title (DeMoor defending)\nMunicipal Auditorium\, Nashville\nhttps://thecompanychronicle.com/fights/misfits-misfits-boxing-new-blood-demoor-vs-arlovski
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Misfits: Misfits Boxing: New Blood - DeMoor vs Arlovski starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-one-one-fight-night-50@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261219T020000Z
+DTEND:20261219T060000Z
+SUMMARY:ONE: ONE Fight Night 50
+DESCRIPTION:Ricardo Bravo vs Bampara Kouyate\, featherweight Muay Thai\; co-main Diogo Reis vs Bebeto Oliveira\, flyweight submission grappling world title\nLumpinee Stadium\, Bangkok\nhttps://thecompanychronicle.com/fights/one-one-fight-night-50
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:ONE: ONE Fight Night 50 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-anthony-cacace-vs-nick-ball@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261219T190000Z
+DTEND:20261219T230000Z
+SUMMARY:Boxing: Anthony Cacace vs Nick Ball
+DESCRIPTION:Anthony Cacace vs Nick Ball\, junior lightweight\, WBA title (Cacace defending)\nThe O2\, Belfast\nhttps://thecompanychronicle.com/fights/boxing-anthony-cacace-vs-nick-ball
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Anthony Cacace vs Nick Ball starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-pfl-pfl-lyon-lapilus-vs-mckee@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261219T190000Z
+DTEND:20261219T230000Z
+SUMMARY:PFL: PFL Lyon: Lapilus vs. McKee
+DESCRIPTION:https://thecompanychronicle.com/fights/pfl-pfl-lyon-lapilus-vs-mckee
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:PFL: PFL Lyon: Lapilus vs. McKee starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-aew-aew-worlds-end@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261220T000000Z
+DTEND:20261220T040000Z
+SUMMARY:AEW: AEW Worlds End
+DESCRIPTION:Kyle Fletcher vs MJF (top-listed match\; scripted show)\nTarget Center\, Minneapolis\nhttps://thecompanychronicle.com/fights/aew-aew-worlds-end
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:AEW: AEW Worlds End starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-jokin-garcia-vs-laid-douadi@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261220T000000Z
+DTEND:20261220T040000Z
+SUMMARY:Boxing: Jokin Garcia vs Laid Douadi
+DESCRIPTION:Jokin Garcia vs Laid Douadi\, 12-round bout\, Euopean lightweight championship held by Garcia\nBilbao\, Spain\nhttps://thecompanychronicle.com/fights/boxing-jokin-garcia-vs-laid-douadi
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Jokin Garcia vs Laid Douadi starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-rohan-polanco-vs-jorge-lugo-cota@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261220T000000Z
+DTEND:20261220T040000Z
+SUMMARY:Boxing: Rohan Polanco vs Jorge Lugo Cota
+DESCRIPTION:Rohan Polanco vs Jorge Lugo Cota\, 12-round bout\, welterweights\nSanto Domingo\, Dominican Republic\nhttps://thecompanychronicle.com/fights/boxing-rohan-polanco-vs-jorge-lugo-cota
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Rohan Polanco vs Jorge Lugo Cota starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-danny-keating-vs-victor-nagbe@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261220T000000Z
+DTEND:20261220T040000Z
+SUMMARY:Boxing: Danny Keating vs Victor Nagbe
+DESCRIPTION:Danny Keating vs Victor Nagbe\, 10-round bout\, welterweights\nBrisbane\, Australia\nhttps://thecompanychronicle.com/fights/boxing-danny-keating-vs-victor-nagbe
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Danny Keating vs Victor Nagbe starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-devin-haney-vs-liam-paro@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261220T030000Z
+DTEND:20261220T070000Z
+SUMMARY:Boxing: Devin Haney vs Liam Paro
+DESCRIPTION:Devin Haney vs Liam Paro\, welterweight\, WBO/IBF title unification\nChase Center\, San Francisco\nhttps://thecompanychronicle.com/fights/boxing-devin-haney-vs-liam-paro
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Devin Haney vs Liam Paro starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-jarrell-miller-vs-tony-yoka@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261221T000000Z
+DTEND:20261221T040000Z
+SUMMARY:Boxing: Jarrell Miller vs Tony Yoka
+DESCRIPTION:Jarrell Miller vs Tony Yoka\, 12-round bout\, heavyweights\nAccra\, Ghana\nhttps://thecompanychronicle.com/fights/boxing-jarrell-miller-vs-tony-yoka
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Jarrell Miller vs Tony Yoka starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-mvp-jake-paul-vs-cedric-doumbe@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261224T140000Z
+DTEND:20261224T180000Z
+SUMMARY:MVP: Jake Paul vs Cedric Doumbe
+DESCRIPTION:Jake Paul vs Cedric Doumbe\, 8x3 pro boxing\; co-main Chantelle Cameron vs Mikaela Mayer\, unified world title\nCoca-Cola Arena\, Dubai\nhttps://thecompanychronicle.com/fights/mvp-jake-paul-vs-cedric-doumbe
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:MVP: Jake Paul vs Cedric Doumbe starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-oktagon-oktagon-100-jotko-vs-muradov@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261229T160000Z
+DTEND:20261229T200000Z
+SUMMARY:Oktagon: OKTAGON 100: Jotko vs Muradov
+DESCRIPTION:Krzysztof Jotko vs Makhmud Muradov\, middleweight\nO2 Arena\, Prague\nhttps://thecompanychronicle.com/fights/oktagon-oktagon-100-jotko-vs-muradov
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Oktagon: OKTAGON 100: Jotko vs Muradov starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-kazuto-ioka-vs-reymart-gaballo@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20261231T100000Z
+DTEND:20261231T140000Z
+SUMMARY:Boxing: Kazuto Ioka vs Reymart Gaballo
+DESCRIPTION:Kazuto Ioka vs Reymart Gaballo\, bantamweight\, IBF eliminator\nEBARA WAVE Arena Ota\, Tokyo\nhttps://thecompanychronicle.com/fights/boxing-kazuto-ioka-vs-reymart-gaballo
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Kazuto Ioka vs Reymart Gaballo starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-ryan-garner-vs-james-jazza-dickens@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270109T190000Z
+DTEND:20270109T230000Z
+SUMMARY:Boxing: Ryan Garner vs James “Jazza” Dickens
+DESCRIPTION:Ryan Garner vs James “Jazza” Dickens\, 12-round bout\, WBC interim junior lightweight championship held by Garner\nBournemouth\, England\nhttps://thecompanychronicle.com/fights/boxing-ryan-garner-vs-james-jazza-dickens
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Ryan Garner vs James “Jazza” Dickens starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-amanda-serrano-vs-skye-falzon@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270110T000000Z
+DTEND:20270110T040000Z
+SUMMARY:Boxing: Amanda Serrano vs Skye Falzon
+DESCRIPTION:Amanda Serrano vs Skye Falzon\, women's featherweight\, unified world titles (12x3)\nColiseo de Puerto Rico\, San Juan\nhttps://thecompanychronicle.com/fights/boxing-amanda-serrano-vs-skye-falzon
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Amanda Serrano vs Skye Falzon starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-john-cantrell-vs-dimar-ortuz@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270110T000000Z
+DTEND:20270110T040000Z
+SUMMARY:Boxing: John Cantrell vs Dimar Ortuz
+DESCRIPTION:John Cantrell vs Dimar Ortuz\, 10-round bout\, heavyweights\nTopeka\, Kansas\nhttps://thecompanychronicle.com/fights/boxing-john-cantrell-vs-dimar-ortuz
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: John Cantrell vs Dimar Ortuz starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-tenshin-nasukawa-vs-antonio-vargas@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270111T100000Z
+DTEND:20270111T140000Z
+SUMMARY:Boxing: Tenshin Nasukawa vs Antonio Vargas
+DESCRIPTION:Tenshin Nasukawa vs Antonio Vargas\, bantamweight\; also Shokichi Iwata vs Rene Santiago\, junior flyweight\, WBC/WBA/WBO titles\nTokyo\nhttps://thecompanychronicle.com/fights/boxing-tenshin-nasukawa-vs-antonio-vargas
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Tenshin Nasukawa vs Antonio Vargas starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-ibjjf-ibjjf-european-jiu-jitsu-championship-starts-jan-13@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270113T093000Z
+DTEND:20270113T133000Z
+SUMMARY:IBJJF: IBJJF European Jiu-Jitsu Championship (starts Jan 13)
+DESCRIPTION:European gi championships (tournament\; no single headliner)\nMultiusos de Odivelas\, Odivelas\nhttps://thecompanychronicle.com/fights/ibjjf-ibjjf-european-jiu-jitsu-championship-starts-jan-13
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:IBJJF: IBJJF European Jiu-Jitsu Championship (starts Jan 13) starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-one-one-samurai-7@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270116T083000Z
+DTEND:20270116T123000Z
+SUMMARY:ONE: ONE SAMURAI 7
+DESCRIPTION:Avazbek Kholmirzaev vs Yuya Wakamatsu\, flyweight MMA\, ONE world title\nEBARA WAVE Arena Ota\, Tokyo\nhttps://thecompanychronicle.com/fights/one-one-samurai-7
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:ONE: ONE SAMURAI 7 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-glory-glory-rivals-7@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270116T170000Z
+DTEND:20270116T210000Z
+SUMMARY:Glory: GLORY Rivals 7
+DESCRIPTION:Headliner not stated\; announced bout Smaili vs Afakir\nTopsportcentrum Almere\, Almere\nhttps://thecompanychronicle.com/fights/glory-glory-rivals-7
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Glory: GLORY Rivals 7 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-one-one-friday-fights-184-the-inner-circle-44@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270122T113000Z
+DTEND:20270122T153000Z
+SUMMARY:ONE: ONE Friday Fights 184 & The Inner Circle 44
+DESCRIPTION:Yod-IQ Or Pimolsri vs Abdulla Dayakaev\, bantamweight Muay Thai\, ONE world title (Yod-IQ defending)\nLumpinee Stadium\, Bangkok\nhttps://thecompanychronicle.com/fights/one-one-friday-fights-184-the-inner-circle-44
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:ONE: ONE Friday Fights 184 & The Inner Circle 44 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-janibek-alimkhanuly-vs-jacob-bank@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270123T180000Z
+DTEND:20270123T220000Z
+SUMMARY:Boxing: Janibek Alimkhanuly vs Jacob Bank
+DESCRIPTION:Janibek Alimkhanuly vs Jacob Bank\, super middleweight\, vacant WBO title\nThe Forum\, Horsens\nhttps://thecompanychronicle.com/fights/boxing-janibek-alimkhanuly-vs-jacob-bank
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Janibek Alimkhanuly vs Jacob Bank starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-misfits-misfits-boxing-angryginge-vs-gymskin@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270123T190000Z
+DTEND:20270123T230000Z
+SUMMARY:Misfits: Misfits Boxing: AngryGinge vs Gymskin
+DESCRIPTION:AngryGinge vs Gymskin\, creator boxing (weight class not stated)\nAO Arena\, Manchester\nhttps://thecompanychronicle.com/fights/misfits-misfits-boxing-angryginge-vs-gymskin
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Misfits: Misfits Boxing: AngryGinge vs Gymskin starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-neeraj-goyat-vs-anthony-pettis@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270124T000000Z
+DTEND:20270124T040000Z
+SUMMARY:Boxing: Neeraj Goyat vs Anthony Pettis
+DESCRIPTION:Neeraj Goyat vs Anthony Pettis\, 6-round bout\, junior middleweights\nTBA\, India\nhttps://thecompanychronicle.com/fights/boxing-neeraj-goyat-vs-anthony-pettis
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Neeraj Goyat vs Anthony Pettis starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-bkfc-bkfsea-bruise-cruise-stewart-vs-duran-2@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270124T020000Z
+DTEND:20270124T060000Z
+SUMMARY:BKFC: BKFSEA Bruise Cruise: Stewart vs Duran 2
+DESCRIPTION:Kai Stewart vs Bryan Duran\, featherweight championship\nNorwegian Jewel\, Bahamas\nhttps://thecompanychronicle.com/fights/bkfc-bkfsea-bruise-cruise-stewart-vs-duran-2
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:BKFC: BKFSEA Bruise Cruise: Stewart vs Duran 2 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-arnold-barboza-jr-vs-oscar-duarte@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270124T030000Z
+DTEND:20270124T070000Z
+SUMMARY:Boxing: Arnold Barboza Jr. vs Oscar Duarte
+DESCRIPTION:Arnold Barboza Jr. vs Oscar Duarte\, welterweight\, 12 rounds\nHonda Center\, Anaheim\nhttps://thecompanychronicle.com/fights/boxing-arnold-barboza-jr-vs-oscar-duarte
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Arnold Barboza Jr. vs Oscar Duarte starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-imam-khataev-vs-manuel-gallegos@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270129T000000Z
+DTEND:20270129T040000Z
+SUMMARY:Boxing: Imam Khataev vs Manuel Gallegos
+DESCRIPTION:Imam Khataev vs Manuel Gallegos\, 10-round bout\, light heavyweights\nMontreal\nhttps://thecompanychronicle.com/fights/boxing-imam-khataev-vs-manuel-gallegos
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Imam Khataev vs Manuel Gallegos starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-one-one-fight-night-51@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270130T020000Z
+DTEND:20270130T060000Z
+SUMMARY:ONE: ONE Fight Night 51
+DESCRIPTION:Headliner not yet named\; announced bout Helena Crevar vs Kendall Reusing\, openweight submission grappling world title\nLumpinee Stadium\, Bangkok\nhttps://thecompanychronicle.com/fights/one-one-fight-night-51
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:ONE: ONE Fight Night 51 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-daniel-dubois-vs-joseph-parker@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270130T170000Z
+DTEND:20270130T210000Z
+SUMMARY:Boxing: Daniel Dubois vs Joseph Parker
+DESCRIPTION:Daniel Dubois vs Joseph Parker\, heavyweight\, WBO title (Dubois defending)\nCo-op Live\, Manchester\nhttps://thecompanychronicle.com/fights/boxing-daniel-dubois-vs-joseph-parker
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Daniel Dubois vs Joseph Parker starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-lindolfo-delgado-vs-arthur-biyarslanov@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270131T000000Z
+DTEND:20270131T040000Z
+SUMMARY:Boxing: Lindolfo Delgado vs Arthur Biyarslanov
+DESCRIPTION:Lindolfo Delgado vs Arthur Biyarslanov\, 12-round bout\, vacant IBF junior welterweight championship at stake\nLas Vegas\nhttps://thecompanychronicle.com/fights/boxing-lindolfo-delgado-vs-arthur-biyarslanov
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Lindolfo Delgado vs Arthur Biyarslanov starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-harlem-eubank-vs-greg-outlaw@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270205T190000Z
+DTEND:20270205T230000Z
+SUMMARY:Boxing: Harlem Eubank vs Greg Outlaw
+DESCRIPTION:Harlem Eubank vs Greg Outlaw\, 10-round bout\, welterweights\nBrighton\, England\nhttps://thecompanychronicle.com/fights/boxing-harlem-eubank-vs-greg-outlaw
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Harlem Eubank vs Greg Outlaw starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-richardson-hitchins-vs-julian-rodriguez@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270206T000000Z
+DTEND:20270206T040000Z
+SUMMARY:Boxing: Richardson Hitchins vs Julian Rodriguez
+DESCRIPTION:Richardson Hitchins vs Julian Rodriguez\, 10-round bout\, welterweights\nTBA\nhttps://thecompanychronicle.com/fights/boxing-richardson-hitchins-vs-julian-rodriguez
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Richardson Hitchins vs Julian Rodriguez starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-bkfc-bkfc-fight-night-palm-desert-kurdanov-vs-peralta@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270206T020000Z
+DTEND:20270206T060000Z
+SUMMARY:BKFC: BKFC Fight Night Palm Desert: Kurdanov vs Peralta
+DESCRIPTION:Evgenii Kurdanov vs Robbie Peralta\nAcrisure Arena\, Palm Desert\, CA\nhttps://thecompanychronicle.com/fights/bkfc-bkfc-fight-night-palm-desert-kurdanov-vs-peralta
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:BKFC: BKFC Fight Night Palm Desert: Kurdanov vs Peralta starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-glory-glory-111@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270206T170000Z
+DTEND:20270206T210000Z
+SUMMARY:Glory: GLORY 111
+DESCRIPTION:Headliner not yet announced\; announced bout Demirkapu vs Peposhi\nRTM Stage\, Rotterdam\nhttps://thecompanychronicle.com/fights/glory-glory-111
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Glory: GLORY 111 starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-moses-itauma-vs-arslanbek-makhmudov@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270206T190000Z
+DTEND:20270206T230000Z
+SUMMARY:Boxing: Moses Itauma vs Arslanbek Makhmudov
+DESCRIPTION:Moses Itauma vs Arslanbek Makhmudov\, heavyweight (Queensberry Magnificent 7)\nThe O2\, London\nhttps://thecompanychronicle.com/fights/boxing-moses-itauma-vs-arslanbek-makhmudov
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Moses Itauma vs Arslanbek Makhmudov starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-wwe-wwe-royal-rumble@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270206T223000Z
+DTEND:20270207T023000Z
+SUMMARY:WWE: WWE Royal Rumble
+DESCRIPTION:Main event not yet announced on wwe.com (scripted show)\nState Farm Stadium\, Glendale\, AZ\nhttps://thecompanychronicle.com/fights/wwe-wwe-royal-rumble
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:WWE: WWE Royal Rumble starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-ryan-garcia-vs-teofimo-lopez@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270207T030000Z
+DTEND:20270207T070000Z
+SUMMARY:Boxing: Ryan Garcia vs Teofimo Lopez
+DESCRIPTION:Ryan Garcia vs Teofimo Lopez\, welterweight\, WBC (Garcia) and WBA (Lopez) titles\nMGM Grand Garden Arena\, Las Vegas\nhttps://thecompanychronicle.com/fights/boxing-ryan-garcia-vs-teofimo-lopez
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Ryan Garcia vs Teofimo Lopez starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-aew-aew-dynasty@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270207T170000Z
+DTEND:20270207T210000Z
+SUMMARY:AEW: AEW Dynasty
+DESCRIPTION:Main event not yet advertised (scripted show)\nM&S Bank Arena\, Liverpool\nhttps://thecompanychronicle.com/fights/aew-aew-dynasty
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:AEW: AEW Dynasty starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-bkfc-bkfc-99-sheffield-bonner-vs-franco@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270213T200000Z
+DTEND:20270214T000000Z
+SUMMARY:BKFC: BKFC 99 Sheffield: Bonner vs Franco
+DESCRIPTION:Ben Bonner vs Rico Franco\, lightweight championship\nUtilita Arena\, Sheffield\nhttps://thecompanychronicle.com/fights/bkfc-bkfc-99-sheffield-bonner-vs-franco
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:BKFC: BKFC 99 Sheffield: Bonner vs Franco starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-vasiliy-lomachenko-vs-charly-suarez@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270214T000000Z
+DTEND:20270214T040000Z
+SUMMARY:Boxing: Vasiliy Lomachenko vs Charly Suarez
+DESCRIPTION:Vasiliy Lomachenko vs Charly Suarez\, 12-round bout\, junior lightweights\nTBA\nhttps://thecompanychronicle.com/fights/boxing-vasiliy-lomachenko-vs-charly-suarez
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Vasiliy Lomachenko vs Charly Suarez starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-junto-nakatani-vs-ramon-cardenas@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270214T100000Z
+DTEND:20270214T140000Z
+SUMMARY:Boxing: Junto Nakatani vs Ramon Cardenas
+DESCRIPTION:Junto Nakatani vs Ramon Cardenas\, junior featherweight\, vacant WBC interim title\nKokugikan Arena\, Tokyo\nhttps://thecompanychronicle.com/fights/boxing-junto-nakatani-vs-ramon-cardenas
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Junto Nakatani vs Ramon Cardenas starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-caroline-dubois-vs-stephanie-han@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270221T020000Z
+DTEND:20270221T060000Z
+SUMMARY:Boxing: Caroline Dubois vs Stephanie Han
+DESCRIPTION:Caroline Dubois vs Stephanie Han\, women's lightweight\, unified world titles (MVPW 09)\nGECU Arena at the Don Haskins Center\, El Paso\nhttps://thecompanychronicle.com/fights/boxing-caroline-dubois-vs-stephanie-han
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Caroline Dubois vs Stephanie Han starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-wwe-wwe-elimination-chamber-newark@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270227T223000Z
+DTEND:20270228T023000Z
+SUMMARY:WWE: WWE Elimination Chamber: Newark
+DESCRIPTION:Main event not yet announced on wwe.com (scripted show)\nPrudential Center\, Newark\, NJ\nhttps://thecompanychronicle.com/fights/wwe-wwe-elimination-chamber-newark
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:WWE: WWE Elimination Chamber: Newark starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-jaron-ennis-vs-josh-kelly@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270228T000000Z
+DTEND:20270228T040000Z
+SUMMARY:Boxing: Jaron Ennis vs Josh Kelly
+DESCRIPTION:Jaron Ennis vs Josh Kelly\, junior middleweight\, WBA/WBO (Ennis) and IBF (Kelly) title unification\nState Farm Arena\, Atlanta\nhttps://thecompanychronicle.com/fights/boxing-jaron-ennis-vs-josh-kelly
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: Jaron Ennis vs Josh Kelly starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-bkfc-knucklemania-vii@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270228T000000Z
+DTEND:20270228T040000Z
+SUMMARY:BKFC: KnuckleMania VII
+DESCRIPTION:Headliner not yet announced (fights TBA on bkfc.com)\nKaseya Center\, Miami\nhttps://thecompanychronicle.com/fights/bkfc-knucklemania-vii
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:BKFC: KnuckleMania VII starts in 30 minutes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fight-boxing-william-zepeda-vs-jadier-herrera@thecompanychronicle.com
+DTSTAMP:20261214T224339Z
+DTSTART:20270314T000000Z
+DTEND:20270314T040000Z
+SUMMARY:Boxing: William Zepeda vs Jadier Herrera
+DESCRIPTION:William Zepeda vs Jadier Herrera\, 12-round bout\, WBC lightweight championship held by Zepeda\nTBA\nhttps://thecompanychronicle.com/fights/boxing-william-zepeda-vs-jadier-herrera
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Boxing: William Zepeda vs Jadier Herrera starts in 30 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR

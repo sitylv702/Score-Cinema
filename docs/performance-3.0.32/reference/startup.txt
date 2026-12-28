@@ -1,0 +1,60 @@
+Testing 3.0.31
+Performing Streamed Install
+Success
+    versionName=3.0.31
+Status: ok
+LaunchState: COLD
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 2500
+WaitTime: 2502
+COLD 1
+Status: ok
+LaunchState: COLD
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 2388
+WaitTime: 2392
+RESUME 1
+Status: ok
+LaunchState: HOT
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 164
+WaitTime: 167
+COLD 2
+Status: ok
+LaunchState: COLD
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 2197
+WaitTime: 2201
+RESUME 2
+Status: ok
+LaunchState: HOT
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 169
+WaitTime: 178
+COLD 3
+Status: ok
+LaunchState: COLD
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 713
+WaitTime: 716
+RESUME 3
+Status: ok
+LaunchState: HOT
+Activity: com.niteowltv.player/.MainActivity
+TotalTime: 132
+WaitTime: 145
+Total frames rendered: 8
+Janky frames: 2 (25.00%)
+50th percentile: 8ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+50th gpu percentile: 11ms
+90th gpu percentile: 15ms
+95th gpu percentile: 15ms
+99th gpu percentile: 15ms
+        TOTAL    60039    41024    11388        0    60039    47106    37303     5527
+           Java Heap:     6612                          29720
+            Graphics:        0                              0
+           TOTAL PSS:    60039            TOTAL RSS:   185372      TOTAL SWAP (KB):        0
+2650

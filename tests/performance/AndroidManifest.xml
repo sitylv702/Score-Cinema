@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.niteowl.bench">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="28"/>
+  <application android:label="NiteOwl controlled measurements"/>
+  <instrumentation android:name=".ReleaseProbe" android:targetPackage="com.niteowltv.player"/>
+</manifest>

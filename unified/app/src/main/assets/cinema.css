@@ -1,0 +1,130 @@
+/* One photographic plane with a localized scrim under the title. */
+.cinematicUI .hero {
+ height:auto; min-height:42vh; max-height:none;
+ background:#000;
+}
+.cinematicUI .hero .heroArt {
+ position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; max-height:none;
+ object-fit:cover; object-position:center; pointer-events:none;
+ opacity:1; filter:none; transform:none;
+}
+.cinematicUI .hero .heroArt[hidden] { display:none; }
+.cinematicUI .hero .heroVeil { display:block; pointer-events:none;
+ background:linear-gradient(90deg,rgba(8,6,11,.62),rgba(8,6,11,.11) 46%,transparent 68%),
+ linear-gradient(0deg,rgba(8,6,11,.54),transparent 46%);
+}
+.cinematicUI .hero .heroText { width:67%; max-width:760px; padding:8px 32px 16px; text-shadow:0 1px 4px #000; }
+.cinematicUI .featuredCarousel .heroText { padding-bottom:18px; }
+.cinematicUI .ratingRow { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:6px 0; }
+.cinematicUI .ratingScore { display:inline-flex; align-items:center; gap:5px; font-size:13px; color:#eee9ef; }
+.cinematicUI .ratingScore img { width:31px; height:26px; object-fit:contain; }
+.cinematicUI .ratingScore strong { white-space:nowrap; }
+.cinematicUI .ratingRow:empty { display:none; }
+.cinematicUI .detailFacts { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cinematicUI .titleSynopsis { margin:6px 0; }
+.cinematicUI .titleSynopsis[hidden],.cinematicUI .titleSynopsis button[hidden] { display:none; }
+.cinematicUI .titleSynopsis p,.cinematicUI .episodeSummary {
+ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+ font-size:13px; line-height:1.35;
+}
+.cinematicUI .titleSynopsis.expanded p { display:block; }
+.cinematicUI .titleSynopsis button { margin-top:4px; }
+.cinematicUI .episodes .episodeRow { display:flex; align-items:center; flex-wrap:nowrap; margin:4px 0; gap:6px; }
+.cinematicUI .episodeRow .itemline { flex:1; min-width:0; margin:0; }
+.cinematicUI .episodeCopy { min-width:0; }
+.cinematicUI .episodeRow .episodeSummary { margin:3px 0 0; color:#e4dfe8; }
+.cinematicUI .episodeThumb { flex:none; display:block; width:100px; overflow:hidden; border-radius:5px; }
+.cinematicUI .episodeThumb img { display:block; width:100%; height:56px; object-fit:cover; margin:0; }
+.cinematicUI .spoilerToggle { flex:none; }
+.cinematicUI .spoilersHidden .episodeSummary,.cinematicUI .spoilersHidden .episodeThumb img {
+ -webkit-filter:blur(9px); filter:blur(9px); user-select:none; pointer-events:none;
+}
+
+.cinematicUI .titlePage .detailHero {
+ margin:-8px -2.2vw 0; width:100vw; border-radius:0; box-shadow:none;
+ display:flex; flex-direction:column; justify-content:flex-end; align-items:stretch;
+}
+.cinematicUI .detailHero .heroVeil {background:linear-gradient(90deg,#08050dd9,rgba(10,7,14,.60) 33%,transparent 69%),
+ linear-gradient(0deg,#0e0916 0%,rgba(12,8,19,.49) 14%,transparent 46%);}
+.cinematicUI .detailHero .heroText { width:56%; max-width:none; padding:12px 0 8px 3.3vw; }
+.cinematicUI .detailHero .titleArt { max-height:9vh; max-width:90%; width:auto; object-fit:contain; object-position:left; }
+.cinematicUI .detailHero .heroText h1 {font-size:clamp(24px,3.2vw,58px);}
+.cinematicUI .detailHero .detailFacts {font-size:clamp(11px,1.3vw,20px);}
+.cinematicUI .detailHero .ratingRow {margin:.6vw 0;gap:4px 1vw;}
+.cinematicUI .detailHero .titleSynopsis {display:flex;align-items:flex-end;margin:2px 0;}
+.cinematicUI .detailHero .titleSynopsis[hidden]{display:none;}
+.cinematicUI .detailHero .titleSynopsis p {line-height:1.3;-webkit-line-clamp:2;font-size:clamp(12px,1.32vw,21px);}
+.cinematicUI .detailHero .synopsisMore {flex:none;color:#f2ce78;background:transparent;border:0;margin:0 0 0 3px;padding:1px 4px;min-height:20px;}
+.cinematicUI .detailActions {position:relative;z-index:1;padding:4px 2.9vw 8px;display:flex;flex-wrap:wrap;align-items:center;}
+.cinematicUI .detailActions .act { background:linear-gradient(160deg,#47215e,#24132e);border-color:#825398; }
+.cinematicUI .titlePage > .section:empty {display:none;}
+.cinematicUI .episodeRail {display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:5px 4px;scrollbar-width:none;}
+.cinematicUI .episodeRail::-webkit-scrollbar{display:none;}
+.cinematicUI .episodeRail .episodeRow {flex:0 0 47%;min-width:0;margin:0 8px 0 0;padding:4px;background:linear-gradient(140deg,#33203f,#1d132a);border-radius:8px;}
+.cinematicUI .episodeRail .itemline {display:flex;align-items:center;padding:3px;background:transparent;border:0;}
+.cinematicUI .episodeThumb {position:relative;width:29%;min-width:55px;max-width:160px;}
+.cinematicUI .episodeThumb img {width:100%;height:auto;aspect-ratio:16/9;max-height:12vh;}
+.cinematicUI .episodeCopy {padding-left:6px;flex:1;}
+.cinematicUI .episodeCopy b,.cinematicUI .episodeCopy small {display:block;}
+.cinematicUI .episodeCopy b {font-size:clamp(12px,1.2vw,21px);}
+.cinematicUI .episodeCopy small,.cinematicUI .episodeRow .episodeSummary {font-size:clamp(11px,1.05vw,18px);}
+.cinematicUI .episodeRow .episodeSummary {-webkit-line-clamp:2;}
+.cinematicUI .episodeRow .spoilerToggle {font-size:clamp(10px,.9vw,16px);padding:3px 5px;}
+.cinematicUI .spoilersHidden .episodeThumb:after {content:'🔒';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;}
+.cinematicUI .titleRelated .strip .tile {width:calc(var(--tv-poster-width) * 1.75);}
+.cinematicUI .titleRelated .tile .photo {padding-top:56.25%;}
+.cinematicUI .titleRelated .tile .photo img {object-position:center 30%;}
+
+/* Adapted from NuvioTV HeroCarousel's left and bottom overdraw gradients. */
+.cinematicUI {--page-inset:2.2vw;}
+.cinematicUI .hero {margin:0 calc(0px - var(--page-inset));width:100vw;border:0;border-radius:0;box-shadow:none;
+ isolation:isolate;background-color:#100b17;}
+.cinematicUI .hero .heroVeil {background:linear-gradient(90deg,rgba(10,6,16,.88),rgba(10,6,16,.67) 24%,rgba(10,6,16,.21) 49%,transparent 70%),
+ linear-gradient(0deg,#100b17,rgba(16,11,23,.36) 15%,transparent 38%);}
+.cinematicUI .hero.hasBackdrop {background-image:none;}
+.cinematicUI .hero .heroText {max-width:none;}
+.cinematicUI .sectionHero {height:18vh;max-height:154px;min-height:83px;}
+.cinematicUI .hero .titleArt {max-width:72%;max-height:9vh;}
+.cinematicUI #main > .page > .hero:first-child {margin-top:-8px;}
+.cinematicUI .detailActions {z-index:1;}
+body.odPhone {--page-inset:12px;}
+body.odPhone .hero,body.odPhone .featuredCarousel {height:auto;min-height:42vh;max-height:none;}
+body.odPhone .hero .heroText {width:83%;padding:8px 16px;max-width:690px;}
+body.odPhone .featuredCarousel .heroText {padding:5px 29px 16px;}
+body.odPhone .detailActions {padding:2px 12px 6px;}
+body.odPhone .titlePage .detailHero {margin:0 -12px;}
+body.odPhone .sectionHero {height:17vh;min-height:82px;max-height:126px;}
+body.odPhone .ratingScore {font-size:12px;}
+body.odPhone .ratingScore img {width:22px;height:20px;}
+body.odPhone .episodeRail .episodeRow {flex-basis:85%;max-width:450px;}
+@media (orientation:portrait) {
+ body.odPhone .hero .heroText {width:100%;}
+ body.odPhone .hero .titleArt {max-height:44px;}
+ body.odPhone .sectionHero {min-height:84px;}
+ body.odPhone .detailHero .detailActions {padding:3px 12px 7px;}
+ body.odPhone .detailActions .act,body.odPhone .featureActions .act {font-size:12px;min-height:36px;}
+ body.odPhone .detailHero .heroText {padding:14px 12px 4px;}
+}
+
+.titleDetailsList {display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;max-width:52rem;font-size:0.92em;}
+.titleDetailsList dt,.titleDetailsList dd {margin:0;padding:0.36em 0;border-bottom:1px solid rgba(192,161,209,.18);}
+.titleDetailsList dt {color:#cbbcd7;padding-right:1em;}
+.titleDetailsList dd {text-align:right;color:#f4edf8;overflow-wrap:break-word;}
+
+/* Compact banner: retain the entire original photograph; blend its edges into
+   a full-bleed ambient extension of the same artwork. No separate poster. */
+.cinematicUI .hero.hasBackdrop::before {
+ content:''; position:absolute; inset:-24px; pointer-events:none;
+ background:var(--hero-image) center / cover no-repeat;
+ filter:blur(14px) brightness(.65);
+}
+.cinematicUI .hero.hasBackdrop .heroArt {
+ left:auto; right:0; width:auto; height:100%; max-width:100%;
+ object-fit:contain; object-position:right center;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 96%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 18%,#000 96%,transparent);
+}
+@media (orientation:portrait) {
+ body.odPhone .hero.hasBackdrop .heroArt {width:100%;height:auto;max-height:100%;object-position:center top;
+ -webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent);}
+}

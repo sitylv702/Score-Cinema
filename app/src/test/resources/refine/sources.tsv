@@ -1,0 +1,17 @@
+chron	https://thecompanychronicle.com/feed/fights.ics
+wba	https://www.wbaboxing.com/wba-fights-schedule
+combat	https://www.combatcalendar.com/events/?ical=1
+espn	https://www.espn.com/espn/rss/boxing/news
+aew	https://www.allelitewrestling.com/aew-on-ppv
+nfl	https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261214&limit=500
+nba	https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214&limit=500
+nflsum	https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123
+nbasum	https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910104
+card2	https://thecompanychronicle.com/fights/boxing-anthony-cacace-vs-nick-ball
+story2	https://www.espn.com/boxing/story/_/id/50756246/tyson-fury-anthony-joshua-cardiff-fight-boxing
+story0	https://www.espn.com/boxing/story/_/id/50757601/anthony-joshua-tyson-fury-cardiff-boxing-worth-it
+story1	https://www.espn.com/boxing/story/_/id/50757572/joshua-fury-whats-next-rematch
+queen	https://queensberry.co.uk/pages/events
+q0	https://queensberry.co.uk/pages/daniel-dubois-vs-joseph-parker-new-years-retribution
+q2	https://queensberry.co.uk/pages/anthony-cacace-vs-nick-ball-weight-for-it
+q1	https://queensberry.co.uk/pages/moses-vs-makhmudov-magnificent-7

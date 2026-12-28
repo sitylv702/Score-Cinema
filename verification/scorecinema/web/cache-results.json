@@ -1,0 +1,72 @@
+{
+  "chromium": "131.0.6778.0",
+  "model": "local HTTP, same paths, no response validators or cache directives",
+  "requests": [
+    [
+      0,
+      "/art/compact-owl.webp"
+    ],
+    [
+      0,
+      "/art/profiles/owl.webp"
+    ],
+    [
+      0,
+      "/NITEOWL-TV-Elite-Platinum.webp"
+    ],
+    [
+      0,
+      "/art/mark.webp"
+    ],
+    [
+      1,
+      "/art/compact-owl.webp"
+    ],
+    [
+      1,
+      "/art/profiles/owl.webp"
+    ],
+    [
+      1,
+      "/NITEOWL-TV-Elite-Platinum.webp"
+    ],
+    [
+      1,
+      "/art/mark.webp"
+    ],
+    [
+      1,
+      "/art/compact-owl.webp"
+    ],
+    [
+      1,
+      "/art/profiles/owl.webp"
+    ],
+    [
+      1,
+      "/NITEOWL-TV-Elite-Platinum.webp"
+    ],
+    [
+      1,
+      "/art/mark.webp"
+    ]
+  ],
+  "previous": {
+    "/art/compact-owl.webp": "768ff595ca1b1e61a97ad0b4007e882a52bd7f2946e23b5557bb38b85108b936",
+    "/art/profiles/owl.webp": "196e73ed0fb70647457917ce37c129afda6c526a9cf8a1305bc9967c92e5a2ce",
+    "/NITEOWL-TV-Elite-Platinum.webp": "0276f872f1868dc8092ea7328cc41029b364849f2de8b87c7e5070fa9486f245",
+    "/art/mark.webp": "0b027743c9641fd6567208a51d7d560999f61633bd028c6eb0cbac14bc283670"
+  },
+  "upgraded": {
+    "/art/compact-owl.webp": "9f15e6e13e27324cf31ddbee80c5ccfb49cda9e91c923d874347669750b464e4",
+    "/art/profiles/owl.webp": "1e42a490c4b774320bb3bb541d945906bc3cb1f43c329534de57b551630912e3",
+    "/NITEOWL-TV-Elite-Platinum.webp": "26eef80204e956e5b5ef5d64b0ae8691f79c8055f3e298bef2cf154f287e39cc",
+    "/art/mark.webp": "61ac367db5b3b6c24b1f275e8178489ca6bf702492b3a8fffc36b55415923fca"
+  },
+  "fresh": {
+    "/art/compact-owl.webp": "9f15e6e13e27324cf31ddbee80c5ccfb49cda9e91c923d874347669750b464e4",
+    "/art/profiles/owl.webp": "1e42a490c4b774320bb3bb541d945906bc3cb1f43c329534de57b551630912e3",
+    "/NITEOWL-TV-Elite-Platinum.webp": "26eef80204e956e5b5ef5d64b0ae8691f79c8055f3e298bef2cf154f287e39cc",
+    "/art/mark.webp": "61ac367db5b3b6c24b1f275e8178489ca6bf702492b3a8fffc36b55415923fca"
+  }
+}

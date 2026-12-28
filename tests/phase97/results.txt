@@ -1,0 +1,3 @@
+20,000 synthetic stations: old digest median 4.828962 ms; new digest median 3.086691 ms; identical SHA-256
+28 layout geometry checks passed
+Independent recovery, retry exhaustion and sustained reset checks passed

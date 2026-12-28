@@ -1,0 +1,40 @@
+.traktCalendar {max-width:1400px;margin:0 auto;padding-bottom:20px;}
+.traktCalendarHeading {margin:10px 0 16px;}
+.traktCalendarHeading h1 {font-size:clamp(24px,3vw,42px);line-height:1.12;}
+.traktCalendarHeading p {margin-top:7px;}
+.traktCalendarTabs,.traktCalendarToolbar {gap:7px;margin:8px 0;}
+.traktCalendarTabs .act,.traktCalendarToolbar .act {margin:0;border-color:#65556f;background:#261d31;color:#f4eef8;}
+.traktCalendarTabs .act[aria-pressed=true] {background:#4b365c;border-color:#b5a0c5;color:#fff;}
+.traktCalendarToolbar .traktCalendarDate {width:auto;max-width:230px;margin:0;min-height:37px;}
+.traktCalendarToolbar .act[aria-busy=true] {opacity:.7;}
+.traktCalendarStatus {min-height:1.4em;font-size:13px;color:#c9bed2;margin:9px 0;}
+.traktCalendarRange {font-size:20px;margin:13px 0 5px;}
+.traktCalendarDay {font-size:15px;color:#cdbfd7;margin:17px 0 8px;}
+.traktCalendarEntry {display:flex;align-items:center;gap:15px;width:100%;padding:10px;margin:0 0 8px;
+ border:1px solid #55455f;border-radius:8px;background:#211929;color:#f5f0f8;text-align:left;}
+.traktCalendarEntry:focus {background:#35263f;}
+.traktCalendarArt {display:flex;flex:0 0 66px;align-items:center;justify-content:center;width:66px;height:99px;
+ overflow:hidden;border-radius:4px;background:#34263e;}
+.traktCalendarArt img {display:block;width:100%;height:100%;object-fit:cover;}
+.traktCalendarArtFallback {font-size:18px;color:#b6a6c2;}
+.traktCalendarCopy {display:flex;flex:1;min-width:0;flex-direction:column;gap:5px;}
+.traktCalendarName {font-size:18px;line-height:1.2;}
+.traktCalendarEpisode {font-size:14px;color:#e0d5e8;}
+.traktCalendarWhen,.traktCalendarWatched {font-size:12px;color:#bdafc8;line-height:1.3;}
+.traktCalendarWatched[data-state=watched] {color:#b6d2c7;}
+body.tv .traktCalendar {max-width:none;}
+body.tv .traktCalendarHeading {margin:6px 0 12px;}
+body.tv .traktCalendarHeading h1 {font-size:26px;}
+body.tv .traktCalendarTabs .act,body.tv .traktCalendarToolbar .act {min-height:34px;padding:6px 11px;font-size:13px;}
+body.tv .traktCalendarToolbar .traktCalendarDate {min-height:34px;}
+body.tv .traktCalendarEntry {padding:8px 12px;}
+body.tv .traktCalendarArt {flex-basis:54px;width:54px;height:81px;}
+body.tv .traktCalendarName {font-size:17px;}
+@media(max-width:600px) {
+ .traktCalendarToolbar {gap:6px;}
+ .traktCalendarToolbar .act {padding:7px 9px;font-size:13px;}
+ .traktCalendarToolbar .traktCalendarDate {max-width:165px;}
+ .traktCalendarArt {flex-basis:56px;width:56px;height:84px;}
+ .traktCalendarEntry {gap:11px;}
+ .traktCalendarName {font-size:16px;}
+}

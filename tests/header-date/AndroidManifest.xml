@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.niteowl.headerdate.qa">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
+    <application android:label="NITEOWL dashboard verification"/>
+    <instrumentation android:name=".DashboardProbe" android:targetPackage="com.niteowltv.player"/>
+</manifest>

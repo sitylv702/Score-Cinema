@@ -1,0 +1,12 @@
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+ <yt:channelId>DVYQ4Zhbm3S2dlz7P1GBDg</yt:channelId>
+ <entry>
+  <yt:videoId>sQO1lJJYIYc</yt:videoId>
+  <yt:channelId>UCDVYQ4Zhbm3S2dlz7P1GBDg</yt:channelId>
+  <title>Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14</title>
+  <published>2026-12-14T05:08:04+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i4.ytimg.com/vi/sQO1lJJYIYc/hqdefault.jpg" width="480" height="360" />
+   </media:group>
+ </entry>
+ </feed>

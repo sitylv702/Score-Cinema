@@ -1,0 +1,10 @@
+.nexusCenter{display:flex;flex-direction:column;gap:18px;max-width:1050px}
+.nexusCenter .nexusToggle{text-align:left;display:block;width:100%;margin:5px 0;padding:12px 16px;background:#21172a;color:#f5eef9;border:1px solid #51405c;border-radius:10px}
+.nexusCenter .nexusToggle:focus-visible,.nexusCenter .nexusNotice button:focus-visible{outline:2px solid #dbb86e;outline-offset:2px}
+.nexusNotices{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.nexusNotice{background:#1a1422;border:1px solid #56465d;border-radius:12px;padding:10px}
+.nexusNoticeHeading{display:flex;align-items:start;gap:10px;margin-bottom:8px}
+.nexusNoticeHeading strong{display:block;color:#fff;font-size:1rem}
+.nexusNoticeHeading small{display:block;color:#c7bbd0;margin-top:4px}
+.nexusNoticeArt{width:65px;height:91px;object-fit:cover;border-radius:5px;flex-shrink:0}
+.nexusSeries{flex:1;color:#f5f1f7;padding:7px}

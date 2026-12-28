@@ -1,0 +1,73 @@
+/* TV-only final cascade: shared cinema.css remains the approved mobile layout. */
+body.tv.cinematicUI .hero,
+body.tv.cinematicUI .featuredCarousel,
+body.tv.cinematicUI .titlePage .detailHero {
+ box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;
+ width:100vw;max-width:none;height:34vh;min-height:0;max-height:34vh;
+ margin-left:calc(0px - var(--page-inset));margin-right:calc(0px - var(--page-inset));
+ padding:0;border:0;border-radius:0;box-shadow:none;
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
+}
+body.tv.cinematicUI .hero.hasBackdrop::before,
+body.tv.cinematicUI .hero.hasBackdrop::after {content:none;display:none;}
+body.tv.cinematicUI .hero.hasBackdrop .heroArt {
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:cover;object-position:var(--tv-art-x,50%) var(--tv-art-y,0%);
+ mask-image:none;-webkit-mask-image:none;filter:none;transform:none;opacity:1;
+}
+/* Severe crops use the complete image over a quiet continuation of its colors.
+   The host stays full width and 34vh; only the photograph's fit changes. */
+body.tv.cinematicUI .hero.hasBackdrop.tvFitArtwork::before {
+ content:'';display:block;position:absolute;inset:-24px;pointer-events:none;
+ background:var(--tv-hero-image) center top / cover no-repeat;
+ filter:blur(14px) brightness(.66);opacity:.7;
+}
+body.tv.cinematicUI .hero.hasBackdrop.tvFitArtwork .heroArt {
+ inset:auto;top:0;right:0;
+ width:var(--tv-art-width,100%);height:var(--tv-art-height,100%);
+ max-width:100%;max-height:100%;object-fit:contain;object-position:right top;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent);
+}
+body.tv.cinematicUI .hero .heroVeil {
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(8,6,12,.73),rgba(8,6,12,.36) 28%,rgba(8,6,12,.08) 53%,transparent 72%),
+ linear-gradient(0deg,rgba(12,8,18,.55),transparent 28%);
+}
+body.tv.cinematicUI .hero .heroText {
+ position:relative;z-index:1;width:61%;max-width:none;min-width:0;flex:0 1 auto;
+ padding:1vh 3.3vw 1.5vh;text-shadow:0 1px 4px #000c;
+}
+body.tv.cinematicUI .hero .heroText h1 {font-size:clamp(21px,2.5vw,48px);line-height:1.05;margin:0 0 .6vh;}
+body.tv.cinematicUI .hero .heroText .over {font-size:clamp(9px,.85vw,16px);margin:0 0 .55vh;}
+body.tv.cinematicUI .hero .heroText small,
+body.tv.cinematicUI .hero .detailFacts {display:block;font-size:clamp(10px,.95vw,18px);line-height:1.25;}
+body.tv.cinematicUI .hero .heroText p {font-size:clamp(11px,1vw,19px);line-height:1.3;margin:.7vh 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+body.tv.cinematicUI .hero .titleArt,
+body.tv.cinematicUI .hero .featuredTitle {display:block;width:auto;height:auto;max-width:32vw;max-height:6.2vh;object-fit:contain;object-position:left center;margin:0 0 .7vh;}
+body.tv.cinematicUI .hero .titleArt[hidden],body.tv.cinematicUI .hero .featuredTitle[hidden] {display:none;}
+body.tv.cinematicUI .hero .actions {gap:.55vw;margin:.6vh 0 0;flex-wrap:nowrap;}
+body.tv.cinematicUI .hero .act {flex:none;min-height:26px;padding:.45vh .85vw;font-size:clamp(10px,.95vw,18px);line-height:1.25;border-radius:5px;}
+body.tv.cinematicUI .hero .featureActions {width:max-content;max-width:90vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+body.tv.cinematicUI .hero .featureActions::-webkit-scrollbar {display:none;}
+body.tv.cinematicUI .hero .featureDots {bottom:1px;left:3.3vw;}
+body.tv.cinematicUI .hero .featureArrow {width:2.5vw;min-width:22px;padding:0;height:32%;top:34%;}
+body.tv.cinematicUI .hero .featuredService {max-height:3.4vh;max-width:8vw;right:3vw;bottom:1.2vh;}
+body.tv.cinematicUI .detailHero .heroText {padding-bottom:.25vh;}
+body.tv.cinematicUI .detailHero .titleSynopsis {margin:.4vh 0;}
+body.tv.cinematicUI .detailHero .ratingRow {margin:.3vh 0;gap:.5vw 1vw;}
+body.tv.cinematicUI .detailHero .ratingScore {font-size:clamp(10px,.95vw,18px);}
+body.tv.cinematicUI .detailHero .ratingScore img {width:2.6vw;height:2.2vh;object-fit:contain;}
+body.tv.cinematicUI .detailHero .detailActions {position:relative;z-index:1;flex:none;max-width:100%;padding:.35vh 3.3vw 1.1vh;margin:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+body.tv.cinematicUI .detailHero .detailActions::-webkit-scrollbar {display:none;}
+body.tv.cinematicUI .detailHero .detailActions .act {background:#291a35d9;border-color:#7b648b80;}
+body.tv.cinematicUI .detailHero .detailActions .act:focus {background:#47334c;}
+@media(max-height:560px) {
+ body.tv.cinematicUI .hero .heroText {padding-top:3px;padding-bottom:7px;}
+ body.tv.cinematicUI .hero .heroText p {-webkit-line-clamp:1;margin:3px 0;}
+ body.tv.cinematicUI .hero .titleArt,body.tv.cinematicUI .hero .featuredTitle {max-height:24px;}
+ body.tv.cinematicUI .hero .heroText h1 {font-size:22px;}
+ body.tv.cinematicUI .detailHero .heroText {padding-bottom:0;}
+ body.tv.cinematicUI .detailHero .detailActions {padding-bottom:5px;}
+ body.tv.cinematicUI .hero .act {min-height:23px;padding:3px 7px;}
+}

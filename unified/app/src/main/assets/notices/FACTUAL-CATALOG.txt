@@ -1,0 +1,8 @@
+The factual-index.json data is adapted from TVmaze (https://www.tvmaze.com/api).
+The index combines and normalizes selected series fields, classifications, topic
+tags and dated schedule entries. This data file is provided under Creative Commons
+Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/.
+The date in the index identifies collection, not verification of current availability.
+Original series pages can be found at https://www.tvmaze.com/shows/ followed by
+the series ID. Poster URLs refer to the publisher's images, not a grant of rights
+to any underlying artwork. No artwork is embedded in the data file.
