@@ -29,7 +29,7 @@ class ApplicationUpdates:NightScreen(){
             isEnabled=false
             scope.launch{
                 val result=withContext(Dispatchers.IO){runCatching{
-                    val tags=Feeds.read("https://api.github.com/repos/sitylv702/Night-Owl-Tv/releases"){org.json.JSONArray(it.bufferedReader().readText())}
+                    val tags=Feeds.read("https://api.github.com/repos/sitylv702/Score-Cinema/releases"){org.json.JSONArray(it.bufferedReader().readText())}
                     val versions=(0 until tags.length()).map{tags.getJSONObject(it)}.filter{!it.optBoolean("draft") && !it.optBoolean("prerelease")}.mapNotNull{
                         Regex("""(?<![0-9])([0-9]+)\.([0-9]+)\.([0-9]+)(?:\.[0-9]+)?(?![0-9])""").find(it.optString("tag_name"))?.value
                     }
@@ -38,7 +38,7 @@ class ApplicationUpdates:NightScreen(){
                 }}
                 isEnabled=true
                 result.onSuccess{version->if(version==null)notice("Application Updates","No newer published release found.") else
-                    show(AlertDialog.Builder(this@ApplicationUpdates).setTitle("Version "+version+" available").setNegativeButton("Close",null).setPositiveButton("View releases"){_,_->runCatching{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/sitylv702/Night-Owl-Tv/releases")))}.onFailure{notice("Application Updates","A browser is unavailable.")}})}
+                    show(AlertDialog.Builder(this@ApplicationUpdates).setTitle("Version "+version+" available").setNegativeButton("Close",null).setPositiveButton("View releases"){_,_->runCatching{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/sitylv702/Score-Cinema/releases")))}.onFailure{notice("Application Updates","A browser is unavailable.")}})}
                     .onFailure{notice("Application Updates","Could not check releases. Try again later.")}
             }
         }})
