@@ -278,7 +278,7 @@ const tvRemote = (() => {
    }
   }
   if(scope===main&&card&&card.getAttribute('aria-expanded')==='true'){step(cur,card,dx,dy);return}
-  if(!step(cur,scope,dx,dy)){if(dx>0&&scope===main&&cur.closest('.virtualGrid')&&(['Browse','Network Shows','Discovery','Reality TV','True Crime'].includes(route.name)||(route.name==='Coming Soon'&&route.viewAll))){main.scrollTop=0;requestAnimationFrame(()=>{if(root&&root.isConnected){first(root);main.scrollTop=0}});return}if(dy<0&&scope===main&&!profileGate)focus(menu);}
+  if(!step(cur,scope,dx,dy)){if(dy<0&&scope===main&&!profileGate)focus(menu);}
  }
  document.addEventListener('keydown',keys,true);
 
