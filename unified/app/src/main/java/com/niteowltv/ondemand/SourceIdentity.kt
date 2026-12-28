@@ -33,12 +33,21 @@ internal object SourceIdentity {
         if (filename.isBlank() || title.isBlank()) return true
         val name = filename.substringAfterLast('/').substringAfterLast('\\')
         val marker = coordinate.find(name) ?: return true
-        val prefix = EpisodeIdentity.normalize(name.take(marker.range.first))
+        val stripped = name.take(marker.range.first)
+            .replace(Regex("^\\s*(?:\\[[^\\]]*\\]|\\([^)]*\\)|www\\.[^\\s-]+)\\s*[-_.]*\\s*", RegexOption.IGNORE_CASE), "")
+        val prefix = EpisodeIdentity.normalize(stripped)
         if (prefix.isBlank() || prefix.none { it.isLetter() }) return true
         val series = EpisodeIdentity.normalize(title)
+        if (series.isEmpty()) return true
         val clean = prefix.replace(Regex(" (?:19|20)[0-9]{2}$"), "")
-        if (clean == series || clean == "espn $series" || clean == "the $series") return true
-        if (!verifiedImdbVideoId || series.isEmpty() || !clean.startsWith("$series ")) return false
-        return clean.removePrefix("$series ") in editionTags
+        val noArt = { s: String -> s.removePrefix("the ").removePrefix("a ").removePrefix("an ").trim() }
+        val compact = { s: String -> s.replace(" ", "") }
+        if (clean == series || clean == "espn $series" || noArt(clean) == noArt(series) || compact(noArt(clean)) == compact(noArt(series))) return true
+        if (!verifiedImdbVideoId) return false
+        if (clean.startsWith("$series ") || series.startsWith("$clean ") || clean.contains(series) || series.contains(clean)) return true
+        if (clean.removePrefix("$series ") in editionTags) return true
+        val sWords = noArt(series).split(' ').filter { it.length > 1 }.toSet()
+        val cWords = noArt(clean).split(' ').filter { it.length > 1 }.toSet()
+        return sWords.isNotEmpty() && cWords.intersect(sWords).size * 2 >= minOf(sWords.size, cWords.size)
     }
 }

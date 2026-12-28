@@ -3,16 +3,17 @@ body.tv.cinematicUI .hero,
 body.tv.cinematicUI .featuredCarousel,
 body.tv.cinematicUI .titlePage .detailHero {
  box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;
- width:100vw;max-width:none;height:34vh;min-height:0;max-height:34vh;
+ width:calc(100% + var(--page-inset) * 2);max-width:none;height:34vh;min-height:0;max-height:34vh;
  margin-left:calc(0px - var(--page-inset));margin-right:calc(0px - var(--page-inset));
  padding:0;border:0;border-radius:0;box-shadow:none;
  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
 }
 body.tv.cinematicUI .hero.hasBackdrop::before,
 body.tv.cinematicUI .hero.hasBackdrop::after {content:none;display:none;}
+body.tv.cinematicUI .titlePage .detailHero { height:40vh; max-height:42vh; }
 body.tv.cinematicUI .hero.hasBackdrop .heroArt {
  position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
- object-fit:cover;object-position:var(--tv-art-x,50%) var(--tv-art-y,0%);
+ object-fit:cover;object-position:var(--tv-art-x,50%) var(--tv-art-y,22%);
  mask-image:none;-webkit-mask-image:none;filter:none;transform:none;opacity:1;
 }
 /* Severe crops use the complete image over a quiet continuation of its colors.

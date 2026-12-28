@@ -113,11 +113,24 @@ class PlaybackLookup(private val e:Engine){
         private val coordinatePattern=Regex("(?i)(?<![a-z0-9])S([0-9]{1,4})[ ._-]*E([0-9]{1,4})(?![0-9])")
         internal fun filenameMatchesSeries(filename:String,title:String,verifiedImdbVideoId:Boolean=false)=
             SourceIdentity.filenameMatchesSeries(filename,title,verifiedImdbVideoId)
+        private val rangePattern=Regex("(?i)(?<![a-z0-9])S([0-9]{1,4})[ ._-]*E([0-9]{1,4})\\s*[-~]\\s*E?([0-9]{1,4})(?![0-9])")
         internal fun agrees(label:String,episode:EpisodeIdentity):Boolean{
+            val coords=coordinatePattern.findAll(label).toList()
+            if(coords.isNotEmpty()){
+                val matched=coords.any{(episode.season==null||it.groupValues[1].toInt()==episode.season)&&(episode.number==null||it.groupValues[2].toInt()==episode.number)}
+                if(matched)return true
+                val range=rangePattern.find(label)
+                if(range!=null&&episode.season!=null&&episode.number!=null){
+                    val s=range.groupValues[1].toInt()
+                    val e1=range.groupValues[2].toInt()
+                    val e2=range.groupValues[3].toInt()
+                    if(s==episode.season&&episode.number in minOf(e1,e2)..maxOf(e1,e2))return true
+                }
+                return false
+            }
             val date=datePattern.find(label)
             if(date!=null&&episode.date.isNotEmpty()&&date.groupValues.drop(1).joinToString("-")!=episode.date)return false
-            val coordinate=coordinatePattern.find(label)?:return true
-            return (episode.season==null||coordinate.groupValues[1].toInt()==episode.season)&&(episode.number==null||coordinate.groupValues[2].toInt()==episode.number)
+            return true
         }
     }
 }

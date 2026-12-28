@@ -77,6 +77,11 @@ class EpisodeResolver(private val e:Engine){
                 request.select(rows,::identity,once)?.let{v->if(v.clean("id").isNotEmpty())matches.add(Variant(v.getString("id"),identity(v),owner))};break
             }
         }
+        if(imdb.isNotBlank()){
+            SourceIdentity.imdbVideoId(listOf(imdb),request.season,request.number)?.let{vid->
+                matches.add(Variant(vid,request,"imdb-coordinate",titles.toSet()))
+            }
+        }
         return ((if(ep.optBoolean("coordinateDerived"))emptyList() else listOf(native))+matches).distinctBy{it.id}.map{it.copy(titles=titles.toSet())}
     }
 }

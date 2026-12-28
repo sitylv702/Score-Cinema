@@ -10,30 +10,19 @@ function tvArtworkFocus(host,item={}){
 }
 function tvPositionArtwork(host,art){
  if(host.classList.contains('titleBackdrop')||host.classList.contains('featuredCarousel'))return;
+ host.classList.remove('tvFitArtwork');
+ host.style.removeProperty('--tv-art-width');host.style.removeProperty('--tv-art-height');
  const point=host._tvFocalPoint,w=host.clientWidth,h=host.clientHeight;
- host.style.setProperty('--tv-art-x','50%');host.style.setProperty('--tv-art-y','0%');
- if(!w||!h||!art.naturalWidth||!art.naturalHeight)return;
+ host.style.setProperty('--tv-art-x','50%');host.style.setProperty('--tv-art-y','22%');
+ if(!point||!w||!h||!art.naturalWidth||!art.naturalHeight)return;
  const iw=art.naturalWidth,ih=art.naturalHeight;
  const scale=Math.max(w/iw,h/ih),rw=iw*scale,rh=ih*scale;
- // A point is not a head bounding box. It cannot make a severe crop safe.
- // Fit the complete photograph if cover would discard over 20% on either axis.
- const fit=Math.min(w/rw,h/rh)<.8;
- host.classList.toggle('tvFitArtwork',fit);
- if(fit){
-  const contain=Math.min(w/iw,h/ih);
-  host.style.setProperty('--tv-art-width',(iw*contain)+'px');
-  host.style.setProperty('--tv-art-height',(ih*contain)+'px');
-  return;
- }
- host.style.removeProperty('--tv-art-width');host.style.removeProperty('--tv-art-height');
- if(!point)return;
- // Convert a point in the source into a cover offset; keep the subject centered.
  const offset=(size,rendered,focus)=>rendered<=size?50:100*Math.max(0,Math.min(1,(rendered*focus-size/2)/(rendered-size)));
  host.style.setProperty('--tv-art-x',offset(w,rw,point.x)+'%');
  host.style.setProperty('--tv-art-y',offset(h,rh,point.y)+'%');
 }
 cinematicBanner=function(host,label){
- host.classList.add('hero');host.tabIndex=0;host.setAttribute('role','region');host.setAttribute('aria-label',label);
+ host.classList.add('hero');if(!host.classList.contains('detailHero'))host.tabIndex=0;else host.removeAttribute('tabindex');host.setAttribute('role','region');host.setAttribute('aria-label',label);
  const veil=el('div','heroVeil');add(host,veil);
  let serial=0,displayed=null,displayedUrl='',lastRequest='',pending=null;
  function reset(){

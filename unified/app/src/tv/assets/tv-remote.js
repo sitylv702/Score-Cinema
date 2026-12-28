@@ -272,7 +272,7 @@ const tvRemote = (() => {
     if(dy<0){focus(hero);return}
     if(dy>0){first(hero.querySelector('.detailActions'));return}
    }else if(cur.closest('.actions')){
-    if(dy<0){focus(hero.querySelector('.synopsisMore:not([hidden])'))||focus(hero);return}
+    if(dy<0){if(focus(hero.querySelector('.synopsisMore:not([hidden])'))||focus(hero))return;if(!step(hero,main,0,-1)&&!profileGate)focus(menu);return}
     if(dx){step(cur,hero.querySelector('.actions'),dx,0);return}
     if(dy>0){step(hero,main,0,1);return}
    }

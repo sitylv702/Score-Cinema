@@ -15,7 +15,7 @@ function detailFacts(i){
 // NuvioTV HeroCarousel / HeroBackdropState and NuvioMobile DetailHero / BackdropFocus.
 // Modified for the NITEOWL WebView, December 2026. See notices/NUVIO-LAYOUT.txt.
 function cinematicBanner(host,label){
- host.classList.add('hero');host.tabIndex=0;host.setAttribute('role','region');host.setAttribute('aria-label',label);
+ host.classList.add('hero');if(!host.classList.contains('detailHero'))host.tabIndex=0;else host.removeAttribute('tabindex');host.setAttribute('role','region');host.setAttribute('aria-label',label);
  const veil=el('div','heroVeil');add(host,veil);
  let serial=0,displayed=null,displayedUrl='',lastRequest=null;
  return function show(candidates){
@@ -310,14 +310,14 @@ async function details(p,r){const i=r.item;let info=Object.assign({},i);const co
   titleRatings(text,info);add(text,synopsis.box);add(cover,bar);
   synopsis.update(info.description||info.overview);
  }
- add(p,cover,spec,epWrap,related);if(i.type==='series')paintSeriesFooter();paintHero();let videos=[],ep=null,ready=false,pendingAuto=!!r.autoplay&&!(i.upcomingRelease&&i.upcomingRelease.day>pacificDay());const selection=read('episode:'+sourceKey,{});function id(){return ep?ep.id:(info.playId||info.defaultVideoId||info.id)}function entry(){return sourceKey+(ep?'|'+ep.id:'')}
+ add(p,cover,spec,epWrap,related);if(i.type==='series')paintSeriesFooter();paintHero();let videos=[],ep=null,ready=false,focusedPrimary=false,pendingAuto=!!r.autoplay&&!(i.upcomingRelease&&i.upcomingRelease.day>pacificDay());const selection=read('episode:'+sourceKey,{});function id(){return ep?ep.id:(info.playId||info.defaultVideoId||info.id)}function entry(){return sourceKey+(ep?'|'+ep.id:'')}
  function choose(e){ep=e;write('episode:'+sourceKey,{id:e.id,season:e.season});controls()}
- function controls(){clear(bar);let progress=read('progress:'+entry(),{});const upcoming=i.upcomingRelease&&i.upcomingRelease.day>pacificDay();if(ready&&(i.type==='movie'||ep)){if(!upcoming)add(bar,btn(progress.position&&!progress.finished?(ep&&typeof tvRemote!=='undefined'?'↩ Return':'▶  Resume'):'▶  Watch Now',()=>sources(false),'act primary'));add(bar,btn(upcoming?'Check availability':'Choose Source',()=>sources(true)));if(progress.position&&!upcoming)add(bar,btn('Start Over',()=>sources(false,0)))}
+ function controls(){const hadBarFocus=bar.contains(document.activeElement);const prevLabel=hadBarFocus?document.activeElement.textContent:'';clear(bar);let progress=read('progress:'+entry(),{});const upcoming=i.upcomingRelease&&i.upcomingRelease.day>pacificDay();if(ready&&(i.type==='movie'||ep)){if(!upcoming)add(bar,btn(progress.position&&!progress.finished?(ep&&typeof tvRemote!=='undefined'?'↩ Return':'▶  Resume'):'▶  Watch Now',()=>sources(false),'act primary'));add(bar,btn(upcoming?'Check availability':'Choose Source',()=>sources(true)));if(progress.position&&!upcoming)add(bar,btn('Start Over',()=>sources(false,0)))}
  personalActions(bar,info,controls);if(upcoming)add(bar,btn('Remind me',()=>reminderDialog({eventId:'coming:'+i.type+':'+i.id,item:info,day:i.upcomingRelease.day,releaseRegion:'US',regionVerified:true,kinds:[i.upcomingRelease.kind]})));add(bar,btn(favorite(i)?'♥  In Favorites':'♡  Favorite',()=>{toggleFav(i);controls()}));const watched=read('watched:'+entry(),false)||progress.finished;
  add(bar,btn(watched?'Mark unwatched':'Mark watched',()=>{forgetReveal();write('watched:'+entry(),!watched);call('traktRecord',{action:watched?'unwatched':'watched',item:Object.assign({},info,ep?{episodeSeason:ep.season,episodeNumber:ep.episode}:{})}).catch(()=>{});const k=entry(),item=Object.assign({},simple(info),progress,{entryKey:k,episodeLabel:ep?'S'+ep.season+' E'+ep.episode:'',finished:!watched,at:Date.now()});write('progress:'+k,item);write('progressIndex',[k,...read('progressIndex',[]).filter(x=>x!==k)]);controls();if(ep&&typeof tvRemote!=='undefined')episodes()}));
  if(/^maze:[0-9]+$/.test(info.id))add(bar,btn('Programming data · TVmaze',()=>call('external',{url:'https://www.tvmaze.com/shows/'+info.id.slice(5)})));
  if(info.type==='series'&&!ep){const site=url(info.officialSite)|| (info.originalNetwork===39?'https://www.espn.com/watch/':'');if(site)add(bar,btn('Official program page',()=>call('external',{url:site})))}
- const trailer=(info.trailers||[]).find(t=>/^youtube$/i.test(t.site||'YouTube')&&/^[\w-]{11}$/.test(t.key||t.id));if(trailer)add(bar,btn('Trailer',()=>call('external',{url:'https://www.youtube.com/watch?v='+(trailer.key||trailer.id)})))}
+ const trailer=(info.trailers||[]).find(t=>/^youtube$/i.test(t.site||'YouTube')&&/^[\w-]{11}$/.test(t.key||t.id));if(trailer)add(bar,btn('Trailer',()=>call('external',{url:'https://www.youtube.com/watch?v='+(trailer.key||trailer.id)})));if(p.isConnected&&shade.hidden&&!navigationOpen()){const primaryBtn=bar.querySelector('.act.primary')||bar.querySelector('button');if(ready&&!focusedPrimary&&primaryBtn&&(!document.activeElement||document.activeElement===document.body||document.activeElement===by('menu')||cover.contains(document.activeElement))){focusedPrimary=true;okFocus(primaryBtn)}else if(hadBarFocus){const same=Array.from(bar.querySelectorAll('button')).find(b=>b.textContent===prevLabel);okFocus(same||primaryBtn)}}}
  function episodes(){
   clear(epWrap);
   if(!videos.length)return;
@@ -329,7 +329,8 @@ async function details(p,r){const i=r.item;let info=Object.assign({},i);const co
   add(sec,pick,rows);
   for(const e of videos.filter(x=>x.season===(ep||videos[0]).season)){
    const ref=sourceKey+'|'+e.id,pr=read('progress:'+ref,{});
-   const status=episodeState(ref,i.episodeId===e.id?i:{});
+   const epPos=Math.max(0,Number(pr.position)||0),epPct=Math.min(100,Math.max(0,Number(pr.remotePercent||(i.episodeId===e.id?i.remotePercent:0))||0)),epWatched=!!(pr.finished||read('watched:'+ref,false));
+   const status={position:epPos,percent:epPct,watched:epWatched,label:epWatched?'✓ Watched':epPos||epPct?'↩ Return':''};
    const row=el('div','actions episodeRow'),copy=el('div','episodeCopy');
    const playButton=btn('',()=>{
     choose(e);
@@ -423,5 +424,5 @@ async function details(p,r){const i=r.item;let info=Object.assign({},i);const co
   return row;
  }):m.videos;
 }finish(merged,true)}}).catch(()=>{})}if(pendingAuto&&p.isConnected&&!playTriggered&&(i.type!=='series'||ep)){playTriggered=true;sources(false,r.resumeStart)}}
- try{await cached('meta',{id:i.id,type:i.type,owner:i.owner||'cinema',episodeSchema:2},finish)}catch(e){finish(i);empty(spec,e.message)}
+ try{await cached('meta',{id:i.id,type:i.type,owner:i.owner||'cinema',playId:i.playId||i.imdbId||'',episodeSchema:2},finish)}catch(e){finish(i);empty(spec,e.message)}
 }

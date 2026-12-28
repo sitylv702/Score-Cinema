@@ -8,6 +8,7 @@ import com.nuvio.app.features.details.MetaDetailsParser
 import com.nuvio.app.features.streams.StreamParser
 import org.json.*
 import okhttp3.OkHttpClient
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
 import java.net.URI
 import java.net.URL
@@ -85,6 +86,7 @@ class Engine private constructor(val ctx:Context) {
         } catch(error:Exception) { scope?.calls?.remove(call);throw error }
     }.connectTimeout(8,TimeUnit.SECONDS).readTimeout(14,TimeUnit.SECONDS).callTimeout(24,TimeUnit.SECONDS).build()
     val artClient by lazy { http.newBuilder().cache(com.niteowltv.player.SharedArt.cache(ctx)).build() }
+    private val streamHttp by lazy { http.newBuilder().readTimeout(35,TimeUnit.SECONDS).callTimeout(45,TimeUnit.SECONDS).build() }
     init {
         NexusMasterGate.onExit = {
             if(!NexusMasterGate.isOnDemandVisible() || com.niteowltv.player.LiveVisibility.active){
@@ -138,10 +140,11 @@ class Engine private constructor(val ctx:Context) {
         return obj("key" to id,"url" to u,"label" to labels[id],"enabled" to (db.read("settings","on:"+id)?.second!="false"),"system" to true)
     }
     fun enabled(id:String)=runCatching{addon(id).optBoolean("enabled",true)}.getOrDefault(false)
-    fun getText(url:String):String {
-        require(URI(url).scheme.equals("https",true)){"An HTTPS endpoint is required."}
+    fun getText(url:String):String = getText(url,http)
+    private fun getText(url:String,client:OkHttpClient):String {
+        require(url.toHttpUrlOrNull()?.isHttps==true){"An HTTPS endpoint is required."}
         val q=Request.Builder().url(url).header("User-Agent","NITEOWL-On-Demand/1.0 (Android; Stremio)").build()
-        http.newCall(q).execute().use { r->
+        client.newCall(q).execute().use { r->
             if(!r.isSuccessful) error("Provider returned HTTP "+r.code+".")
             if(r.request.url.scheme!="https") error("Provider requires a secure endpoint.")
             val body=r.body?:error("Provider returned an empty response.")
@@ -231,7 +234,7 @@ class Engine private constructor(val ctx:Context) {
         val url=source.getString("url")
         val extra=extras.keys().asSequence().sorted().joinToString("&"){it.encodeAddonPathSegment()+"="+extras.getString(it).encodeAddonPathSegment()}
         val target=buildAddonResourceUrl(url,kind,type,key,extra)
-        if(kind in listOf("stream","subtitles"))return getText(target)
+        if(kind in listOf("stream","subtitles"))return getText(target,if(kind=="stream") streamHttp else http)
         return cached(id,target,force){val s=getText(target);val j=JSONObject(s);require(j.has(if(kind=="catalog") "metas" else "meta")){"Unexpected provider response."};s}
     }
     // Project only the fields needed by the existing Home release filter and
@@ -308,7 +311,7 @@ class Engine private constructor(val ctx:Context) {
         return parsedResources(id).any{it.name==kind&&(it.types.isEmpty()||type in it.types)&&(it.idPrefixes.isEmpty()||it.idPrefixes.any(key::startsWith))}
     }
     fun meta(owner:String,type:String,key:String):JSONObject {
-        val ids=(listOf(owner)+all().map{it.optString("key")}).distinct()
+        val ids=(listOf(owner)+(if(key.startsWith("tt")&&owner!="cinema"&&!isMetadataAddon(owner))listOf("cinema") else emptyList())+all().map{it.optString("key")}).distinct()
         for(id in ids){if(!enabled(id))continue
             try{if(!eligible(id,"meta",type,key))continue
                 val raw=resource(id,"meta",type,key)
@@ -379,9 +382,9 @@ class Engine private constructor(val ctx:Context) {
                 if(row.clientResolve!=null||!row.infoHash.isNullOrBlank())resolutionRequired++
                 continue
             }
-            val uri=runCatching{URI(target)}.getOrNull()?:continue
-            if(uri.scheme!="https"||uri.host.isNullOrBlank())continue
-            if(direct==null && uri.host.lowercase() in listOf("github.com","discord.com","discord.gg","ko-fi.com","patreon.com"))continue
+            val httpUrl=target.toHttpUrlOrNull()?:continue
+            if(!httpUrl.isHttps||httpUrl.host.isBlank())continue
+            if(direct==null && httpUrl.host.lowercase() in listOf("github.com","discord.com","discord.gg","ko-fi.com","patreon.com"))continue
             val sub=arrayObjects(r.optJSONArray("subtitles")).filter{it.optString("url").startsWith("https://")}.map{Triple(it.optString("url"),it.optString("lang"),it.optString("id"))}
             val token=UUID.randomUUID().toString()
             if(sources.size>3500)sources.keys.asSequence().take(400).toList().forEach{sources.remove(it)}
