@@ -90,5 +90,3 @@
 body.tv.cinematicUI .hero.hasBackdrop::before {content:none;display:none;}
 body.tv.cinematicUI .hero.hasBackdrop .heroArt {inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center 25%;mask-image:none;-webkit-mask-image:none;filter:none;}
 body.tv.cinematicUI .hero .heroVeil {background:linear-gradient(90deg,rgba(8,6,11,.68),rgba(8,6,11,.24) 36%,transparent 65%),linear-gradient(0deg,rgba(8,6,11,.48),transparent 45%);}
-
-.tv .tile,.tv .section{contain:layout style;}

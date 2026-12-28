@@ -1,6 +1,6 @@
 'use strict';
 const pageToken=Niteowl.session();
-const uiCache=new Map();const Owl={tv:()=>Niteowl.tv(),get:key=>{if(uiCache.has(key))return uiCache.get(key);const v=Niteowl.get(pageToken,key);uiCache.set(key,v);return v},set:(key,value)=>{uiCache.set(key,String(value));Niteowl.set(pageToken,key,value)},cached:key=>Niteowl.cached(key),call:(n,op,args)=>Niteowl.call(pageToken,n,op,args)};
+const Owl={tv:()=>Niteowl.tv(),get:key=>Niteowl.get(pageToken,key),set:(key,value)=>Niteowl.set(pageToken,key,value),cached:key=>Niteowl.cached(key),call:(n,op,args)=>Niteowl.call(pageToken,n,op,args)};
 let profileGate=false;
 let browsingRail=false;
 function navigationOpen(){return browsingRail||document.body.classList.contains('drawer')}
@@ -65,14 +65,14 @@ let browseSuspended=document.hidden;
 const imageQueue=new Set(),imageJobs=new Map(),deferredRows=new Set();let imageActive=0;
 function drainImages(){
  if(browseSuspended||document.hidden)return;
- while(imageActive<12&&imageQueue.size){const i=imageQueue.values().next().value;imageQueue.delete(i);if(!i.isConnected||!i.dataset.url)continue;
+ while(imageActive<6&&imageQueue.size){const i=imageQueue.values().next().value;imageQueue.delete(i);if(!i.isConnected||!i.dataset.url)continue;
   let src=i.dataset.url;delete i.dataset.url;
-  if(src.startsWith('https://image.tmdb.org/t/p/w500/')){
-   const pixels=(i.parentElement?.clientWidth||220)*(window.devicePixelRatio||1);
+  if(src.startsWith('https://image.tmdb.org/t/p/w500/')&&i.closest('.virtualGrid')){
+   const pixels=(i.parentElement?.clientWidth||500)*(window.devicePixelRatio||1);
    if(pixels<=342)src=src.replace('/w500/',pixels<=185?'/w185/':'/w342/');
   }imageActive++;let done=false;
   const release=()=>{if(done)return;done=true;clearTimeout(timer);i.removeEventListener('load',release);i.removeEventListener('error',release);imageJobs.delete(i);imageActive--;drainImages()};
-  const timer=setTimeout(release,9000);imageJobs.set(i,release);i.addEventListener('load',release);i.addEventListener('error',release);i.loading='eager';i.src=src;
+  const timer=setTimeout(release,26000);imageJobs.set(i,release);i.addEventListener('load',release);i.addEventListener('error',release);i.src=src;
  }
 }
 function queueImage(i){if(!i.dataset.url||!i.isConnected)return;imageQueue.add(i);drainImages()}
@@ -80,7 +80,7 @@ const pendingImages=window.IntersectionObserver?new IntersectionObserver(entries
 function img(src,alt='',cls=''){
  if(!url(src)&&!/^art\//.test(src||''))return null;let i=el('img',cls);i.alt=alt;i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';const original=src;
  if(cls&&src.indexOf('https://images.metahub.space/poster/small/')===0)src=src.replace('/small/','/medium/');
- i.onerror=()=>{if(!i.hasAttribute('src'))return;if(i.src!==original&&i.getAttribute('src')!==original){i.src=original;src=original}else if(!i.dataset.retried){i.dataset.retried='1';const retrySrc=original;setTimeout(()=>{if(i.isConnected&&i.naturalWidth===0)i.src=retrySrc},1000)}else i.remove()};
+ i.onerror=()=>{if(!i.hasAttribute('src'))return;if(i.src!==original&&i.getAttribute('src')!==original){i.src=original;src=original}else i.remove()};
  if(pendingImages&&!cls&&!src.startsWith('art/')){i.dataset.url=src;pendingImages.observe(i)}else i.src=src;return i;
 }
 function pauseDeferred(page,dispose=false){
@@ -97,7 +97,7 @@ function resumeDeferred(page){
  if(pendingImages)for(const i of page.querySelectorAll('img[data-url]'))pendingImages.observe(i);drainImages();
 }
 function setBrowseSuspended(on){browseSuspended=on;if(on){pauseDeferred(root)}else{resumeReadJobs();resumeDeferred(root)}}
-window.addEventListener('niteowl:background',()=>setBrowseSuspended(true));window.addEventListener('niteowl:foreground',()=>{uiCache.clear();setBrowseSuspended(false)});
+window.addEventListener('niteowl:background',()=>setBrowseSuspended(true));window.addEventListener('niteowl:foreground',()=>setBrowseSuspended(false));
 document.addEventListener('visibilitychange',()=>setBrowseSuspended(document.hidden));
 function disposeRoute(r){if(!r||r._disposed)return;r._disposed=true;for(const job of new Set([...requests.values(),...pausedReadJobs]))if(niteowlReadOps.has(job.op))for(const listener of Array.from(job.listeners))if(listener.owner===r)listener.cancel();pauseDeferred(r.node,true);if(r.dispose)r.dispose()}
 
@@ -176,7 +176,7 @@ function showStrip(p,items,rank=false){
  for(const n of Array.from(p.children))if(!n.catalogItem){pauseDeferred(n,true);n.remove()}
  let cursor=p.firstChild;
  rows.forEach((i,n)=>{const id=key(i);let node=nodes.get(id);nodes.delete(id);
-  const signature=[i.id||'',i.name||'',i.poster||'',i.episodeLabel||'',i.position||0,i.duration||0,rank?n+1:0].join('|');
+  const signature=JSON.stringify(i)+'|'+(rank?n+1:0);
   if(!node){node=card(i,rank?n+1:0)}else if(node._catalogSignature!==signature&&node!==focused&&!node.contains(focused)){const replacement=card(i,rank?n+1:0);node.replaceWith(replacement);pauseDeferred(node,true);if(cursor===node)cursor=replacement;node=replacement}
   node.catalogItem=i;if(node!==focused&&!node.contains(focused)||node._catalogSignature==null)node._catalogSignature=signature;if(node!==cursor)p.insertBefore(node,cursor);cursor=node.nextSibling;
  });

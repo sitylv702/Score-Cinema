@@ -8,7 +8,7 @@ const tvRemote = (() => {
  let lastControl = null, lastScope = null;
 
  function visible(node) {
-  return !!(node && node.isConnected && !node.disabled && node.tabIndex >= 0 && node.offsetWidth > 0 && node.offsetHeight > 0);
+  return node && node.isConnected && !node.disabled && node.tabIndex >= 0 && node.getClientRects().length > 0;
  }
  function controls(scope) {
   return Array.from(scope.querySelectorAll(selector)).filter(node => visible(node) &&
@@ -35,34 +35,17 @@ const tvRemote = (() => {
   return true;
  }
  function first(scope) { return focus(controls(scope)[0]); }
- function focusDrawerTarget() {
-  if(!document.body.classList.contains('drawer')) return;
-  const target=nav.querySelector('.current') || nav.querySelector('button');
-  if(target) {
-   if(document.activeElement===menu) menu.blur();
-   focus(target);
-  }
- }
  function drawer(open) {
-  if(open===document.body.classList.contains('drawer')) {
-   if(open && !rail.contains(document.activeElement)) focusDrawerTarget();
-   return;
-  }
+  if(open===document.body.classList.contains('drawer')) return;
   if(open) drawerReturn = main.contains(document.activeElement)?document.activeElement:previousContent;
   document.body.classList.toggle('drawer',open);
   menu.setAttribute('aria-expanded',String(open)); browsingRail=false;
-  const hdr=by('mobile');
   if(open) {
-   if(main) main.setAttribute('inert','');
-   if(hdr) hdr.setAttribute('inert','');
-   focusDrawerTarget();
-   requestAnimationFrame(focusDrawerTarget);
-   setTimeout(focusDrawerTarget,30);
-  } else {
-   if(main) main.removeAttribute('inert');
-   if(hdr) hdr.removeAttribute('inert');
-   if(!focus(drawerReturn)) focus(menu);
-  }
+   const target=nav.querySelector('.current') || nav.querySelector('button');
+   if(document.activeElement===menu) menu.blur();
+   focus(target);
+   requestAnimationFrame(()=>{if(document.body.classList.contains('drawer')&&!rail.contains(document.activeElement))focus(target)});
+  } else if(!focus(drawerReturn)) focus(menu);
   notifyNavigation();
  }
  function pageReady(page) {
@@ -190,16 +173,6 @@ const tvRemote = (() => {
  }).observe(document.body,{childList:true,subtree:true});
 
  function step(current,scope,dx,dy) {
-  if(scope===rail && dy && current.parentElement===nav) {
-   let sib=dy>0?current.nextElementSibling:current.previousElementSibling;
-   while(sib){if(visible(sib))return focus(sib);sib=dy>0?sib.nextElementSibling:sib.previousElementSibling}
-   return false;
-  }
-  if(dx && current.parentElement && current.parentElement.matches('.strip,.detailActions,.featureActions')) {
-   let sib=dx>0?current.nextElementSibling:current.previousElementSibling;
-   while(sib){if(visible(sib))return focus(sib);sib=dx>0?sib.nextElementSibling:sib.previousElementSibling}
-   return false;
-  }
   const a=current.getBoundingClientRect(),cx=(a.left+a.right)/2,cy=(a.top+a.bottom)/2;
   const group='.strip,.grid,.virtualGrid,.netGrid,.monthGrid,.releaseList,.filters,.actions,.services,.providerGrid,.profileGrid,.releaseCommands';
   const row=current.closest(group);
@@ -256,7 +229,6 @@ const tvRemote = (() => {
   }
   if((key==='ContextMenu'||e.keyCode===82)&&!picker&&shade.hidden&&!profileGate){consume();drawer(!navigationOpen());return}
   const card=cur.closest('.releaseCard');
-  if(key==='Enter'&&cur===menu){consume();if(!e.repeat)drawer(!navigationOpen());return}
   if(key==='Enter'&&cur.matches('.featuredCarousel')){consume();if(!e.repeat)first(cur.querySelector('.featureActions'));return}
   if(key==='Enter'&&cur===card&&card){consume();if(!e.repeat)restoreCard(card,0);return}
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key))return;
@@ -304,7 +276,7 @@ const tvRemote = (() => {
     if(dy<0){focus(hero);return}
     if(dy>0){first(hero.querySelector('.detailActions'));return}
    }else if(cur.closest('.actions')){
-    if(dy<0){if(hero.matches('.featuredCarousel')){if(!profileGate)focus(menu);return}if(focus(hero.querySelector('.synopsisMore:not([hidden])'))||focus(hero))return;if(!step(hero,main,0,-1)&&!profileGate)focus(menu);return}
+    if(dy<0){if(focus(hero.querySelector('.synopsisMore:not([hidden])'))||focus(hero))return;if(!step(hero,main,0,-1)&&!profileGate)focus(menu);return}
     if(dx){step(cur,hero.querySelector('.actions'),dx,0);return}
     if(dy>0){step(hero,main,0,1);return}
    }

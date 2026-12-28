@@ -17,7 +17,7 @@ function virtualGrid(p,renderCard=card){
   }
   if(a===first&&b===last&&cols===columns&&lastWidth===width)return;lastWidth=width;first=a;last=b;cols=columns;
   const nodes=new Map(Array.from(host.children).map(c=>[Number(c.dataset.index),c]));
-  for(let n=a;n<b;n++){let c=nodes.get(n);if(!c){c=renderCard(list[n]);c.catalogItem=list[n];c.dataset.index=n;add(host,c)}nodes.delete(n);c.style.left=(n%cols)*(w+gap)+'px';c.style.top=Math.floor(n/cols)*h+'px';c.style.width=w+'px';for(const pic of c.querySelectorAll('img[data-url]')){if(pendingImages)pendingImages.unobserve(pic);queueImage(pic)}}
+  for(let n=a;n<b;n++){let c=nodes.get(n);const fresh=!c;if(!c){c=renderCard(list[n]);c.catalogItem=list[n];c.dataset.index=n;add(host,c)}nodes.delete(n);c.style.left=(n%cols)*(w+gap)+'px';c.style.top=Math.floor(n/cols)*h+'px';c.style.width=w+'px';if(fresh&&pendingImages)for(const pic of c.querySelectorAll('img[data-url]')){pendingImages.unobserve(pic);pendingImages.observe(pic)}}
   nodes.forEach(c=>{if(c!==document.activeElement&&!c.contains(document.activeElement))remove(c)});
  };
  let frame=0;const tick=()=>{if(host.isConnected&&!frame)frame=requestAnimationFrame(()=>{frame=0;scroll()})};host.addEventListener('focusin',tick);document.addEventListener('visibilitychange',tick);window.addEventListener('niteowl:foreground',tick);main.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);const observer=window.ResizeObserver?new ResizeObserver(tick):null;if(observer)observer.observe(host);

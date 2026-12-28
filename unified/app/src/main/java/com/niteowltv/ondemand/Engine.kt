@@ -67,7 +67,7 @@ class Engine private constructor(val ctx:Context) {
             else->false
         }
     }
-    val http=OkHttpClient.Builder().dispatcher(okhttp3.Dispatcher().apply { maxRequests = 64; maxRequestsPerHost = 16 }).followSslRedirects(false).addInterceptor { chain ->
+    val http=OkHttpClient.Builder().followSslRedirects(false).addInterceptor { chain ->
         val blocked=if(homeCatalog.get()==true) !homeRequestAllowed(chain.request())
             else com.niteowltv.player.LiveVisibility.active || !NexusMasterGate.isOnDemandVisible() && requestScope.get()!=null
         if(blocked || !chain.request().url.isHttps)throw java.io.IOException("On Demand connection deferred")
@@ -85,7 +85,7 @@ class Engine private constructor(val ctx:Context) {
             }else chain.proceed(chain.request())
         } catch(error:Exception) { scope?.calls?.remove(call);throw error }
     }.connectTimeout(8,TimeUnit.SECONDS).readTimeout(14,TimeUnit.SECONDS).callTimeout(24,TimeUnit.SECONDS).build()
-    val artClient by lazy { http.newBuilder().dispatcher(okhttp3.Dispatcher().apply { maxRequests = 32; maxRequestsPerHost = 12 }).connectTimeout(4, TimeUnit.SECONDS).readTimeout(6, TimeUnit.SECONDS).callTimeout(8, TimeUnit.SECONDS).cache(com.niteowltv.player.SharedArt.cache(ctx)).build() }
+    val artClient by lazy { http.newBuilder().cache(com.niteowltv.player.SharedArt.cache(ctx)).build() }
     private val streamHttp by lazy { http.newBuilder().readTimeout(35,TimeUnit.SECONDS).callTimeout(45,TimeUnit.SECONDS).build() }
     init {
         NexusMasterGate.onExit = {

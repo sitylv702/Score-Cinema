@@ -46,7 +46,6 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         }}
         return stamps.toString().digest()
     }
-    private val indexLock=Any()
     fun indexTitles(rows:org.json.JSONArray?){
         val entries=linkedMapOf<String,org.json.JSONObject>()
         for(i in arrayObjects(rows)){
@@ -55,26 +54,20 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
             entries.putIfAbsent(ref,i)
         }
         if(entries.isEmpty())return
-        synchronized(indexLock){
-            val rdb=readableDatabase
+        val db=writableDatabase;db.beginTransaction()
+        try{
             for(batch in entries.keys.toList().chunked(200)){
                 val params=batch.joinToString(","){"?"}
-                rdb.rawQuery("SELECT k FROM records WHERE bucket='cache:title-index' AND k IN ($params)",batch.toTypedArray()).use{c->
+                db.rawQuery("SELECT k FROM records WHERE bucket='cache:title-index' AND k IN ($params)",batch.toTypedArray()).use{c->
                     while(c.moveToNext())entries.remove(c.getString(0))
                 }
             }
-            if(entries.isEmpty())return
-            val prepared=entries.map{(ref,row)->Triple(ref,row.getString("name"),seal("cache:title-index",ref,row.toString()))}
-            val now=System.currentTimeMillis()
-            val db=writableDatabase;db.beginTransactionNonExclusive()
-            try{
-                for((ref,name,blob) in prepared){
-                    db.execSQL("INSERT INTO title_search(ref,name) VALUES(?,?)",arrayOf(ref,name))
-                    db.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf("cache:title-index",ref,blob,now))
-                }
-                db.setTransactionSuccessful()
-            }finally{db.endTransaction()}
-        }
+            for((ref,row) in entries){
+                db.execSQL("INSERT INTO title_search(ref,name) VALUES(?,?)",arrayOf(ref,row.getString("name")))
+                write("cache:title-index",ref,row.toString())
+            }
+            db.setTransactionSuccessful()
+        }finally{db.endTransaction()}
     }
     fun findTitles(query:String,page:Int):org.json.JSONObject{
         val terms=Regex("""[\p{L}\p{N}]+""").findAll(query.take(400)).map{it.value+"*"}.joinToString(" ")
@@ -99,15 +92,13 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         return if(profile==Profiles.PRIMARY)b else "profile:"+profile+"|"+b
     }
     fun deleteProfileRecords(id:String){
-        try{
-            for(type in listOf("movie","series"))del("cache:home-release-v1",(id+"|"+type).digest())
-            if(id!=Profiles.PRIMARY){writableDatabase.delete("records","bucket GLOB ?",arrayOf("profile:"+id+"|*"));return}
-            val rows=mutableListOf<Pair<String,String>>()
-            readableDatabase.rawQuery("SELECT bucket,k FROM records WHERE bucket IN ('ui','trakt','release-reminders','episode-alert','nexus-watch') OR bucket GLOB 'trakt-data:*' OR bucket GLOB 'outbox:*'",null).use{c->
-                while(c.moveToNext()){val b=c.getString(0);val key=c.getString(1);if(Profiles.personal(b,key))rows.add(b to key)}
-            }
-            for((b,key) in rows)writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))
-        }finally{uiMem.clear()}
+        for(type in listOf("movie","series"))del("cache:home-release-v1",(id+"|"+type).digest())
+        if(id!=Profiles.PRIMARY){writableDatabase.delete("records","bucket GLOB ?",arrayOf("profile:"+id+"|*"));return}
+        val rows=mutableListOf<Pair<String,String>>()
+        readableDatabase.rawQuery("SELECT bucket,k FROM records WHERE bucket IN ('ui','trakt','release-reminders','episode-alert','nexus-watch') OR bucket GLOB 'trakt-data:*' OR bucket GLOB 'outbox:*'",null).use{c->
+            while(c.moveToNext()){val b=c.getString(0);val key=c.getString(1);if(Profiles.personal(b,key))rows.add(b to key)}
+        }
+        for((b,key) in rows)writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))
     }
     private val secret:SecretKey by lazy {
         val ks=KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -121,20 +112,12 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         if(!Profiles.personal(b,k)){rawWrite(b,k,v);return}
         synchronized(profiles){if(profiles.contains(profileId()))rawWrite(namespace(b,k),k,v)}
     }
-    private val uiMem=java.util.concurrent.ConcurrentHashMap<String,Any>()
-    private val uiMissing=Any()
-    private fun isUiBucket(b:String)=b=="ui"||b.endsWith("|ui")
-    private fun seal(b:String,k:String,v:String):ByteArray {
+    private fun rawWrite(b:String,k:String,v:String) {
         val cipher=Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE,secret)
         cipher.updateAAD((b+"|"+k).toByteArray())
-        return cipher.iv+cipher.doFinal(v.toByteArray())
-    }
-    private fun rawWrite(b:String,k:String,v:String) {
-        val data=seal(b,k,v)
-        val now=System.currentTimeMillis()
-        writableDatabase.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf(b,k,data,now))
-        if(isUiBucket(b)){if(uiMem.size>4000)uiMem.clear();uiMem["$b|$k"]=now to v}
+        val data=cipher.iv+cipher.doFinal(v.toByteArray())
+        writableDatabase.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf(b,k,data,System.currentTimeMillis()))
     }
     fun read(bucket:String,k:String):Pair<Long,String>? = rawRead(namespace(bucket,k),k)
     // Bounded, indexed reads. Derive the namespace per key, exactly like read().
@@ -159,18 +142,9 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         }
         return out
     }
-    private fun rawRead(b:String,k:String):Pair<Long,String>? {
-        if(isUiBucket(b)){
-            val cached=uiMem["$b|$k"]
-            if(cached===uiMissing)return null
-            if(cached is Pair<*,*>)@Suppress("UNCHECKED_CAST") return cached as Pair<Long,String>
-        }
-        val result=readableDatabase.rawQuery("SELECT ts,v FROM records WHERE bucket=? AND k=?",arrayOf(b,k)).use {
-            if(!it.moveToFirst()) null
-            else it.getLong(0) to unseal(b,k,it.getBlob(1))
-        }
-        if(isUiBucket(b)){if(uiMem.size>4000)uiMem.clear();uiMem["$b|$k"]=result?:uiMissing}
-        return result
+    private fun rawRead(b:String,k:String):Pair<Long,String>? = readableDatabase.rawQuery("SELECT ts,v FROM records WHERE bucket=? AND k=?",arrayOf(b,k)).use {
+        if(!it.moveToFirst()) return null
+        it.getLong(0) to unseal(b,k,it.getBlob(1))
     }
     private fun unseal(b:String,k:String,bytes:ByteArray):String {
         val cipher=Cipher.getInstance("AES/GCM/NoPadding")
@@ -178,10 +152,10 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         cipher.updateAAD((b+"|"+k).toByteArray())
         return String(cipher.doFinal(bytes,12,bytes.size-12),Charsets.UTF_8)
     }
-    fun del(b:String,k:String){val ns=namespace(b,k);writableDatabase.delete("records","bucket=? AND k=?",arrayOf(ns,k));if(isUiBucket(ns))uiMem["$ns|$k"]=uiMissing}
+    fun del(b:String,k:String){writableDatabase.delete("records","bucket=? AND k=?",arrayOf(namespace(b,k),k))}
     fun clearCache(){writableDatabase.execSQL("DELETE FROM title_search");writableDatabase.delete("records","bucket LIKE 'cache:%'",null)}
     fun expire(){writableDatabase.execSQL("UPDATE records SET ts=0 WHERE bucket LIKE 'cache:%'")}
-    fun purge(b:String){writableDatabase.delete("records","bucket=?",arrayOf(b));if(isUiBucket(b))uiMem.clear()}
+    fun purge(b:String){writableDatabase.delete("records","bucket=?",arrayOf(b))}
     fun keys(b:String):List<String> = readableDatabase.rawQuery("SELECT k FROM records WHERE bucket=? ORDER BY ts DESC",arrayOf(namespace(b,""))).use { c -> buildList { while(c.moveToNext()) add(c.getString(0)) } }
     companion object {
        val pacific:TimeZone=TimeZone.getTimeZone("America/Los_Angeles")
