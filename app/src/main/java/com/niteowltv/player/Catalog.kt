@@ -100,7 +100,12 @@ class Vault(context:Context) {
     }
 }
 object Feeds {
-    val http=OkHttpClient.Builder().connectTimeout(12,TimeUnit.SECONDS).readTimeout(35,TimeUnit.SECONDS).build()
+    val http=OkHttpClient.Builder()
+        .dispatcher(okhttp3.Dispatcher().apply{maxRequests=64;maxRequestsPerHost=12})
+        .connectionPool(okhttp3.ConnectionPool(10,5,TimeUnit.MINUTES))
+        .connectTimeout(12,TimeUnit.SECONDS)
+        .readTimeout(35,TimeUnit.SECONDS)
+        .build()
     fun <T> read(url:String, client:OkHttpClient=http, fn:(InputStream)->T):T = client.newCall(Request.Builder().url(url).header("User-Agent","NiteOwlTV/1.0").build()).execute().use {
         check(it.isSuccessful) { "HTTP ${it.code}" }; fn(it.body!!.byteStream())
     }

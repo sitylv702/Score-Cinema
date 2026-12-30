@@ -67,7 +67,10 @@ class Engine private constructor(val ctx:Context) {
             else->false
         }
     }
-    val http=OkHttpClient.Builder().followSslRedirects(false).addInterceptor { chain ->
+    val http=OkHttpClient.Builder()
+        .dispatcher(okhttp3.Dispatcher().apply { maxRequests = 64; maxRequestsPerHost = 16 })
+        .connectionPool(okhttp3.ConnectionPool(16, 5, TimeUnit.MINUTES))
+        .followSslRedirects(false).addInterceptor { chain ->
         val blocked=if(homeCatalog.get()==true) !homeRequestAllowed(chain.request())
             else com.niteowltv.player.LiveVisibility.active || !NexusMasterGate.isOnDemandVisible() && requestScope.get()!=null
         if(blocked || !chain.request().url.isHttps)throw java.io.IOException("On Demand connection deferred")

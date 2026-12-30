@@ -34,7 +34,7 @@ class CinemaPlayer:Activity(),LinkPort{
     }
     override fun linkTake(item:LinkMedia,lease:Any):Boolean{
         if(linkCurrent(-1)?.url!=item.url || item.sourceId!=entry)return false
-        save();generation++;count++;lookupPending=false;castAway=true;ready=false
+        flushProgressAsync();generation++;count++;lookupPending=false;castAway=true;ready=false
         player.pause();player.stop();player.clearMediaItems()
         menu.visibility=View.GONE;menu.removeAllViews();overlay.descendantFocusability=ViewGroup.FOCUS_AFTER_DESCENDANTS;menuOrigin=null;hideControls()
         return true
@@ -124,25 +124,27 @@ class CinemaPlayer:Activity(),LinkPort{
     private val saveIo=Executors.newSingleThreadExecutor{r->Thread(r,"niteowl-cinema-io").apply{isDaemon=true}}
     private var controlTimeoutMs=5000L
     private val gold=EliteMetal.gold
-    private val hide=Runnable{if(!seeking&&player.playWhenReady&&menu.visibility!=View.VISIBLE)hideControls()}
+    private val hide=Runnable{if(!isDestroyed&&!isFinishing&&::player.isInitialized&&::menu.isInitialized&&!seeking&&player.playWhenReady&&menu.visibility!=View.VISIBLE)hideControls()}
     private val tick=object:Runnable{override fun run(){
-        if(isDestroyed||isFinishing)return
+        if(isDestroyed||isFinishing||!::player.isInitialized)return
         if(castAway){main.postDelayed(this,1500);return}
-        if(overlay.visibility==View.VISIBLE&&!seeking){val d=player.duration;val p=player.currentPosition
-            val marker=currentMarker()
-            if(marker==null && skip.isFocused)play.requestFocus()
-            skip.visibility=if(marker==null)View.GONE else View.VISIBLE
-            if(marker!=null && !skip.text.contentEquals(marker.first)){skip.text=marker.first;skip.contentDescription=marker.first}
-            val elText=clock(p);val remText=if(d>0)"−"+clock((d-p).coerceAtLeast(0)) else "—"
-            if(!elapsed.text.contentEquals(elText))elapsed.text=elText
-            if(!remaining.text.contentEquals(remText))remaining.text=remText
-            if(d<=0 && timeline.isFocused)play.requestFocus()
-            timeline.isEnabled=d>0
-            if(d>0)timeline.progress=(10000.0*p/d).toInt().coerceIn(0,10000)
+        runCatching{
+            if(overlay.visibility==View.VISIBLE&&!seeking){val d=player.duration;val p=player.currentPosition
+                val marker=currentMarker()
+                if(marker==null && skip.isFocused)play.requestFocus()
+                skip.visibility=if(marker==null)View.GONE else View.VISIBLE
+                if(marker!=null && !skip.text.contentEquals(marker.first)){skip.text=marker.first;skip.contentDescription=marker.first}
+                val elText=clock(p);val remText=if(d>0)"−"+clock((d-p).coerceAtLeast(0)) else "—"
+                if(!elapsed.text.contentEquals(elText))elapsed.text=elText
+                if(!remaining.text.contentEquals(remText))remaining.text=remText
+                if(d<=0 && timeline.isFocused)play.requestFocus()
+                timeline.isEnabled=d>0
+                if(d>0)timeline.progress=(10000.0*p/d).toInt().coerceIn(0,10000)
+            }
+            if(ready&&player.isPlaying&&SystemClock.elapsedRealtime()-lastSaved>5000){saveAsync();lastSaved=SystemClock.elapsedRealtime()}
+            if(::video.isInitialized && foreground && NexusMasterGate.isOperational(this@CinemaPlayer))checkVideoHealth()
         }
-        if(ready&&player.isPlaying&&SystemClock.elapsedRealtime()-lastSaved>5000){saveAsync();lastSaved=SystemClock.elapsedRealtime()}
-        if(::player.isInitialized && ::video.isInitialized && foreground && NexusMasterGate.isOperational(this@CinemaPlayer))checkVideoHealth()
-        main.postDelayed(this,550)
+        if(!isDestroyed&&!isFinishing)main.postDelayed(this,550)
     }}
     private fun clock(ms:Long):String{val sec=ms.coerceAtLeast(0)/1000;return if(sec>=3600)String.format(Locale.US,"%d:%02d:%02d",sec/3600,sec/60%60,sec%60)else String.format(Locale.US,"%d:%02d",sec/60,sec%60)}
     private fun dp(n:Int)=(n*resources.displayMetrics.density+.5f).toInt()
@@ -189,10 +191,13 @@ class CinemaPlayer:Activity(),LinkPort{
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);window.decorView.systemUiVisibility=5894
         sourceFactory=DefaultHttpDataSource.Factory().setUserAgent("NITEOWL-On-Demand/1.1").setAllowCrossProtocolRedirects(false)
         controlTimeoutMs=1000L*(setting("timeout","5").toIntOrNull()?.takeIf{it in listOf(3,5,10)}?:5)
+        val am=getSystemService(android.app.ActivityManager::class.java)
+        val lowRam=am?.isLowRamDevice==true || Runtime.getRuntime().maxMemory()<=256L*1024*1024
         player=ExoPlayer.Builder(this)
             .setRenderersFactory(androidx.media3.exoplayer.DefaultRenderersFactory(this).setEnableDecoderFallback(true))
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(sourceFactory))
-            .setLoadControl(androidx.media3.exoplayer.DefaultLoadControl.Builder().setBufferDurationsMs(25_000,50_000,1_500,3_000).build())
+            .setLoadControl(androidx.media3.exoplayer.DefaultLoadControl.Builder().setBufferDurationsMs(25_000,50_000,1_500,3_000)
+                .apply{if(lowRam)setTargetBufferBytes(32*1024*1024).setPrioritizeTimeOverSizeThresholds(false)}.build())
             .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_ONLY_IF_SEAMLESS)
             .setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(10000).build()
         screen=FrameLayout(this);screen.setBackgroundColor(Color.BLACK);video=PlayerView(this);com.niteowltv.player.PictureOutput.guard(screen);com.niteowltv.player.PictureOutput.guard(video);video.useController=false;video.player=player;video.resizeMode=AspectRatioFrameLayout.RESIZE_MODE_FIT;screen.addView(video,FrameLayout.LayoutParams(-1,-1))
@@ -235,8 +240,8 @@ class CinemaPlayer:Activity(),LinkPort{
                     overlay.buffering(true,NexusMasterGate.isOperational(this@CinemaPlayer))
                 if(state==Player.STATE_READY)overlay.buffering(false,false)
                 if(state==Player.STATE_READY){if(!ready){ready=true;if(!NexusMasterGate.isOperational(this@CinemaPlayer))e.db.asProfile(viewer){e.db.write("ui","successfulInstance",source.owner)};if(resumePercent>0&&player.duration>0){player.seekTo((player.duration*resumePercent/100).toLong());resumePercent=0.0}}}
-                if(state==Player.STATE_ENDED&&!ended){ended=true;save();scrobble("stop");if(setting("autoNext","on")=="on"&&adjacent(1)!=null)countdown() else reveal()}}
-            override fun onIsPlayingChanged(on:Boolean){overlay.playing(on);if(on){resetHealthGrace();deadline();scrobble("start")}else if(!player.playWhenReady&&ready&&!ended){reveal();save();scrobble("pause")}}
+                if(state==Player.STATE_ENDED&&!ended){ended=true;flushProgressAsync();scrobble("stop");if(setting("autoNext","on")=="on"&&adjacent(1)!=null)countdown() else reveal()}}
+            override fun onIsPlayingChanged(on:Boolean){overlay.playing(on);if(on){resetHealthGrace();deadline();scrobble("start")}else if(!player.playWhenReady&&ready&&!ended){reveal();flushProgressAsync();scrobble("pause")}}
             override fun onPlayerError(error:PlaybackException){
                 val generationAtFailure=generation
                 val response=generateSequence<Throwable>(error){it.cause}.filterIsInstance<androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException>().firstOrNull()?.responseCode
@@ -616,30 +621,41 @@ class CinemaPlayer:Activity(),LinkPort{
             val issues=found?.optJSONArray("issues")
             val good=setting("successfulInstance","");val sorted=rows.sortedByDescending{it.optString("instance")==good}
             runOnUiThread{if(isDestroyed||isFinishing||g!=generation||session!=count)return@runOnUiThread
-                fun use(r:JSONObject){val src=e.sources[r.optString("token")]?:return;resetAutoFailover();val pos=if(ref==entry)player.currentPosition else JSONObject(e.db.read("ui","progress:"+ref)?.second?:"{}").let{if(it.optBoolean("finished"))0L else it.optLong("position")};save();scrobble("pause");entry=ref;media=id;item=m;nexusBucket=-1;nexusStarted=false;nexusEnded=false;nexusSession=java.util.UUID.randomUUID().toString();if(type=="series")e.db.write("ui","episode:"+type+"|"+item.optString("id"),obj("id" to id,"season" to item.optInt("episodeSeason")).toString());label();closeMenu();loadSource(src,pos);enqueueAlternatives(rows)}
+                fun use(r:JSONObject){val src=e.sources[r.optString("token")]?:return;resetAutoFailover();val pos=if(ref==entry)player.currentPosition else JSONObject(e.db.read("ui","progress:"+ref)?.second?:"{}").let{if(it.optBoolean("finished"))0L else it.optLong("position")};flushProgressAsync();scrobble("pause");entry=ref;media=id;item=m;nexusBucket=-1;nexusStarted=false;nexusEnded=false;nexusSession=java.util.UUID.randomUUID().toString();if(type=="series")e.db.write("ui","episode:"+type+"|"+item.optString("id"),obj("id" to id,"season" to item.optInt("episodeSeason")).toString());label();closeMenu();loadSource(src,pos);enqueueAlternatives(rows)}
                 if(sorted.isEmpty())options(if(issues!=null&&issues.length()>0)issues.optString(0) else "No authorized internal source available",listOf("Refresh sources" to {chooseSource(id,m,ref,true)}))else if(!manual&&setting("sourceMode","auto")=="auto")use(sorted.first())else options("Choose source",sorted.map{r->listOf(r.optString("provider"),r.optString("name"),r.optString("description").take(85)).filter{it.isNotBlank()}.joinToString(" · ") to {use(r)}})
             }}
     }
     private fun countdown(){val ep=adjacent(1)?:return;val id=++count
         fun update(n:Int){if(id!=count||isFinishing||!foreground)return;if(n==0){closeMenu();episode(ep);return};options("Next in "+n+" s · "+ep.optString("title"),listOf("Play now" to {episode(ep)},"Cancel next episode" to {}));main.postDelayed({update(n-1)},1000)};update(8)
     }
-    private fun saveAsync(){
-        if(castAway || !ready)return
+    private var lastFlushedEntry=""
+    private var lastFlushedPos=-1L
+    private var lastFlushedEnded=false
+    private fun flushProgressAsync(){
+        if(castAway || !::player.isInitialized || !ready)return
         val pos=player.currentPosition.coerceAtLeast(0);val d=player.duration.coerceAtLeast(0);val fin=ended
-        item.put("position",pos);item.put("duration",d);item.put("finished",fin);item.put("at",System.currentTimeMillis());item.put("entryKey",entry)
-        val snap=item.toString();val ref=entry;val profile=viewer
+        val ref=entry;val profile=viewer
+        if(ref==lastFlushedEntry && fin==lastFlushedEnded && kotlin.math.abs(pos-lastFlushedPos)<1000L)return
+        lastFlushedEntry=ref;lastFlushedPos=pos;lastFlushedEnded=fin;lastSaved=SystemClock.elapsedRealtime()
+        item.put("position",pos);item.put("duration",d);item.put("finished",fin);item.put("at",System.currentTimeMillis());item.put("entryKey",ref)
+        val snap=item.toString()
         if(d>0){val pct=(100.0*pos/d).toInt().coerceIn(0,100);val bucket=pct/10
             if(bucket!=nexusBucket || (fin&&!nexusEnded) || !nexusStarted){
                 if(NexusMasterGate.isOperational(this))e.nexus.recordPlayback(profile,item,nexusSession,pct,fin,!nexusStarted)
                 nexusBucket=bucket;nexusStarted=true;if(fin)nexusEnded=true
             }
         }
-        saveIo.execute{runCatching{e.db.asProfile(profile){
-            e.db.write("ui","progress:"+ref,snap)
-            synchronized(e){val keys=JSONArray(setting("progressIndex","[]"));val rest=(0 until keys.length()).map{keys.getString(it)}.filter{it!=ref};e.db.write("ui","progressIndex",JSONArray(listOf(ref)+rest).toString())}
-        }}}
+        if(!saveIo.isShutdown){
+            runCatching{
+                saveIo.execute{runCatching{e.db.asProfile(profile){
+                    e.db.write("ui","progress:"+ref,snap)
+                    synchronized(e){val keys=JSONArray(setting("progressIndex","[]"));val rest=(0 until keys.length()).map{keys.getString(it)}.filter{it!=ref};e.db.write("ui","progressIndex",JSONArray(listOf(ref)+rest).toString())}
+                }}}
+            }
+        }
     }
-    private fun save(){if(!castAway)e.db.asProfile(viewer){saveProgress()}}
+    private fun saveAsync()=flushProgressAsync()
+    private fun save()=flushProgressAsync()
     private fun saveProgress(position:Long=player.currentPosition.coerceAtLeast(0),d:Long=player.duration.coerceAtLeast(0)){if(!ready && !castAway)return;item.put("position",position);item.put("duration",d);item.put("finished",ended);item.put("at",System.currentTimeMillis());item.put("entryKey",entry);e.db.write("ui","progress:"+entry,item.toString());synchronized(e){val keys=JSONArray(setting("progressIndex","[]"));val rest=(0 until keys.length()).map{keys.getString(it)}.filter{it!=entry};e.db.write("ui","progressIndex",JSONArray(listOf(entry)+rest).toString())
         if(d>0){val pct=(100.0*position/d).toInt().coerceIn(0,100);val bucket=pct/10
             if(bucket!=nexusBucket || (ended&&!nexusEnded) || !nexusStarted){
@@ -686,7 +702,7 @@ class CinemaPlayer:Activity(),LinkPort{
     override fun onPause(){
         foreground=false;NexusMasterGate.onDemandClosed(this,this);super.onPause()
     }
-    override fun onStop(){NexusMasterGate.onDemandClosed(this,this);foreground=false;count++;generation++;lookupPending=false;if(::player.isInitialized){save();player.pause()};super.onStop()}
-    override fun finish(){if(::player.isInitialized)save();setResult(RESULT_OK,Intent().putExtra("action","back").putExtra("entry",entry));super.finish()}
-    override fun onDestroy(){generation++;main.removeCallbacksAndMessages(null);pool.shutdownNow();saveIo.shutdown();if(::player.isInitialized){save();player.release()};e.playing=false;RefreshReceiver.foreground(this);super.onDestroy()}
+    override fun onStop(){NexusMasterGate.onDemandClosed(this,this);foreground=false;count++;generation++;lookupPending=false;if(::player.isInitialized){flushProgressAsync();player.pause()};super.onStop()}
+    override fun finish(){if(::player.isInitialized)flushProgressAsync();setResult(RESULT_OK,Intent().putExtra("action","back").putExtra("entry",entry));super.finish()}
+    override fun onDestroy(){generation++;main.removeCallbacksAndMessages(null);pool.shutdownNow();if(::player.isInitialized){flushProgressAsync();saveIo.shutdown();player.release()}else saveIo.shutdown();e.playing=false;RefreshReceiver.foreground(this);super.onDestroy()}
 }

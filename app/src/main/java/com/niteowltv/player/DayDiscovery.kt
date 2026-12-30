@@ -67,14 +67,41 @@ internal object DayDiscovery {
         }
     }
 
-    private fun candidate(s:Station,tier:DayTier,reason:String,show:Show?):DayCandidate{
-        val raw=buildString{
-            append(s.name);append(' ');append(s.guideName);append(' ');append(s.number);append(' ');append(s.group)
-            if(show!=null){
-                append(' ');append(show.title);append(' ');append(show.category);append(' ');append(show.description.take(1024))
+    private class IndexedGroup(val raw:String,val norm:String,val isSports:Boolean)
+    private class IndexedStation(val station:Station,val group:IndexedGroup,val label:String,val baseRawLower:String,val isSportsLabel:Boolean,val sportsKnown:Boolean)
+    private class LineupIndex(val channels:List<Station>,val items:List<IndexedStation>)
+    @Volatile private var cachedIndex:java.lang.ref.WeakReference<LineupIndex>?=null
+    private fun lineupIndex(channels:List<Station>,checkActive:()->Unit):LineupIndex{
+        cachedIndex?.get()?.takeIf{it.channels===channels}?.let{return it}
+        val groups=HashMap<String,IndexedGroup>(64)
+        val items=ArrayList<IndexedStation>(channels.size)
+        for((i,s) in channels.withIndex()){
+            if(i and 127==0)checkActive()
+            if(s.url.isBlank() || SportsEvidence.blockedEventStation(s))continue
+            val group=groups.getOrPut(s.group){
+                val norm=GameBroadcasts.normal(s.group)
+                val isSp=sports.containsMatchIn(norm) || tags.containsMatchIn(norm) || leaguePass.containsMatchIn(norm)
+                IndexedGroup(s.group,norm,isSp)
             }
-            append(' ');append(reason)
-        }.lowercase(Locale.ROOT)
+            val label=GameBroadcasts.normal(if(s.guideName.isBlank() || s.guideName==s.name)s.name else s.name+" "+s.guideName)
+            val isSpLabel=sports.containsMatchIn(label) || tags.containsMatchIn(label) ||
+                leaguePass.containsMatchIn(label) || local.matches(label.trim())
+            val known=SportsEvidence.base(s).known
+            val baseLower=buildString{
+                append(s.name);append(' ');append(s.guideName);append(' ');append(s.number);append(' ');append(s.group)
+            }.lowercase(Locale.ROOT)
+            items.add(IndexedStation(s,group,label,baseLower,isSpLabel,known))
+        }
+        return LineupIndex(channels,items).also{if(channels.size>96)cachedIndex=java.lang.ref.WeakReference(it)}
+    }
+
+    private fun candidate(baseLower:String,s:Station,tier:DayTier,reason:String,show:Show?):DayCandidate{
+        val raw=if(show==null) baseLower+" "+reason.lowercase(Locale.ROOT)
+        else buildString(baseLower.length+show.title.length+show.category.length+minOf(show.description.length,1024)+reason.length+8){
+            append(baseLower);append(' ');append(show.title.lowercase(Locale.ROOT));append(' ')
+            append(show.category.lowercase(Locale.ROOT));append(' ');append(show.description.take(1024).lowercase(Locale.ROOT))
+            append(' ');append(reason.lowercase(Locale.ROOT))
+        }
         val plain=if("://" in raw)unsafe.replace(raw," ") else raw
         val folded=normal(plain)
         return DayCandidate(s,tier,reason,if(plain==folded)plain else "$plain $folded")
@@ -117,11 +144,12 @@ internal object DayDiscovery {
         val at=if(early)maxOf(now,g.start) else now
         // An in-progress feed or earlier memory is not proof of a later event.
         val direct=if(early)emptyMap() else best.distinctBy{it.station.url}.associateBy{it.station.url}
-        val groups=hashMapOf<String,Pair<Boolean,Boolean>>()
+        val groupBelongs=HashMap<String,Boolean>(64)
         val candidates=linkedMapOf<String,DayCandidate>()
-        for((i,s) in channels.withIndex()){
+        val index=lineupIndex(channels,checkActive)
+        for((i,item) in index.items.withIndex()){
             if(i and 63==0)checkActive()
-            if(s.url.isBlank() || SportsEvidence.blockedEventStation(s))continue
+            val s=item.station
             val earlier=candidates[s.url]
             if(earlier?.tier==DayTier.BEST)continue
             val listings=if(guide.isEmpty())null else guide[s.key]
@@ -131,7 +159,7 @@ internal object DayDiscovery {
                 val program=scheduled(g,s,guide,listings,at)
                 if(program!=null){
                     val reason="Scheduled "+GameCalendar.format(program.start,"MMM d h:mm a z")
-                    candidates[s.url]=candidate(s,DayTier.BEST,reason,program).copy(listed=true)
+                    candidates[s.url]=candidate(item.baseRawLower,s,DayTier.BEST,reason,program).copy(listed=true)
                     continue
                 }
             }
@@ -141,22 +169,18 @@ internal object DayDiscovery {
                 val reason=if(matched.segment==BroadcastMemory.DAY_CHOICE)"Previously played for this game" else "Event match"
                 val listed=reason=="Event match" && g.second.name.isNotBlank() && show!=null &&
                     (teams.both(show.title) || teams.both(show.description))
-                candidates[s.url]=candidate(s,DayTier.BEST,reason,show).copy(listed=listed)
+                candidates[s.url]=candidate(item.baseRawLower,s,DayTier.BEST,reason,show).copy(listed=listed)
                 continue
             }
 
-            val group=groups.getOrPut(s.group){
-                val group=GameBroadcasts.normal(s.group)
-                league.belongs(group) to (sports.containsMatchIn(group) || tags.containsMatchIn(group) ||
-                    leaguePass.containsMatchIn(group))
-            }
-            val label=GameBroadcasts.normal(if(s.guideName.isBlank() || s.guideName==s.name)s.name else s.name+" "+s.guideName)
+            val groupMatches=groupBelongs.getOrPut(item.group.raw){league.belongs(item.group.norm)}
+            val label=item.label
             val program=show?.let{GameBroadcasts.normal(it.title+" "+it.category)}.orEmpty()
             val description=show?.description?.takeIf{it.isNotBlank()}?.let(GameBroadcasts::normal).orEmpty()
-            val same=group.first || league.belongs(label) || program.isNotEmpty() && league.belongs(program)
+            val same=groupMatches || league.belongs(label) || program.isNotEmpty() && league.belongs(program)
             val provider=g.listing?.key?.let{it==s.key}==true
             val network=networks.any{label.contains(it)}
-            val sides=teams.sidesNormalized(label+program+description)
+            val sides=teams.sidesNormalized(if(program.isEmpty() && description.isEmpty())label else label+program+description)
             val title=teams.event?.let{event->label.contains(event) || program.contains(event) || description.contains(event)}==true
             val role=if(same || sides>0)sideFeed.find(label)?.groupValues?.get(1) else null
             val hint=when{
@@ -172,10 +196,9 @@ internal object DayDiscovery {
             val tier=when{
                 hint!=null && !EventCoverage.leagueConflict(g,s) && !BroadcastMemory.dayConflict(g,s,if(outside)emptyMap() else guide,at)->DayTier.POSSIBLE
                 same->DayTier.LEAGUE
-                group.second || sports.containsMatchIn(label) || tags.containsMatchIn(label) ||
-                    leaguePass.containsMatchIn(label) || local.matches(label.trim()) ||
+                item.group.isSports || item.isSportsLabel ||
                     program.isNotEmpty() && (sports.containsMatchIn(program) || tags.containsMatchIn(program)) ||
-                    network || SportsEvidence.base(s).known->DayTier.SPORTS
+                    network || item.sportsKnown->DayTier.SPORTS
                 else->continue
             }
             if(earlier!=null && earlier.tier<=tier)continue
@@ -184,7 +207,7 @@ internal object DayDiscovery {
                 DayTier.LEAGUE->"League channel"
                 else->"Sports channel"
             }
-            candidates[s.url]=candidate(s,tier,reason,show)
+            candidates[s.url]=candidate(item.baseRawLower,s,tier,reason,show)
         }
         checkActive()
         fun bestPriority(c:DayCandidate):Int{
@@ -225,7 +248,8 @@ internal object DayDiscovery {
         val isSoccer=(leagueKey=="soccer")
         val localNets=listOf("cbs","fox","nbc","abc","cw","rsn","bally","fanduel","msg","nesn","yes ","sportsnet","altitude","masn","marquee","spectrum","nbc sports","root sports")
 
-        fun candGroup(c:DayCandidate):String=normal(c.station.group)
+        val candGroupCache=HashMap<String,String>(64)
+        fun candGroup(c:DayCandidate):String=candGroupCache.getOrPut(c.station.group){normal(c.station.group)}
 
         fun matchesThisGame(c:DayCandidate):Boolean{
             val t=c.search
@@ -264,7 +288,7 @@ internal object DayDiscovery {
             return (hasCity && (hasLocalNet || hasTeam || c.tier==DayTier.POSSIBLE)) || (hasCity && !isWrongGameMatchup(c))
         }
 
-        fun masterScore(c:DayCandidate):Int{
+        fun computeMasterScore(c:DayCandidate):Int{
             val t=c.search
             val grp=candGroup(c)
             val hitGame=matchesThisGame(c)
@@ -322,16 +346,24 @@ internal object DayDiscovery {
                 c.copy(tier=DayTier.LEAGUE)
             } else c
         }
-        val byUrl=promoted.associateBy{it.station.url}
+        val scores=HashMap<String,Int>(promoted.size*4/3+1)
+        val byUrl=HashMap<String,DayCandidate>(promoted.size*4/3+1)
+        for(c in promoted){
+            byUrl[c.station.url]=c
+            scores[c.station.url]=computeMasterScore(c)
+        }
+        fun masterScore(c:DayCandidate)=scores[c.station.url]?:0
 
         val result=ArrayList<DayCandidate>(promoted.size)
+        val seenUrls=HashSet<String>(promoted.size)
         val bestDirect=direct.keys.mapNotNull{byUrl[it]?.takeIf{c->c.tier==DayTier.BEST}}
             .sortedByDescending{masterScore(it)+bestPriority(it)}
         val tierOrder=listOf(DayTier.LEAGUE)+DayTier.values().filter{it!=DayTier.LEAGUE}
         for(tier in tierOrder){
-            if(tier==DayTier.BEST && !early)continue
-            if(tier==DayTier.BEST)result.addAll(bestDirect)
-            val tierCands=promoted.filter{it.tier==tier}
+            if(tier==DayTier.BEST){
+                for(c in bestDirect)if(seenUrls.add(c.station.url))result+=c
+            }
+            val tierCands=promoted.filter{it.tier==tier && it.station.url !in seenUrls}
             if(tierCands.isEmpty())continue
             // Pre-sort by masterScore and cap heavy EventPriority.rank to top 120 for speed
             val preSorted=tierCands.sortedByDescending{masterScore(it)}
@@ -351,8 +383,11 @@ internal object DayDiscovery {
                     else -> baseScore
                 }
             }
-            for(b in finalHead)result+=byUrl.getValue(b.station.url)
-            for(c in tailCands)result+=c
+            for(b in finalHead){
+                val c=byUrl.getValue(b.station.url)
+                if(seenUrls.add(c.station.url))result+=c
+            }
+            for(c in tailCands)if(seenUrls.add(c.station.url))result+=c
             checkActive()
         }
         return result

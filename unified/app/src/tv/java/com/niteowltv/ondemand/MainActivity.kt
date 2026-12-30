@@ -18,7 +18,7 @@ import java.util.concurrent.*
 class MainActivity:Activity() {
     lateinit var web:WebView;lateinit var engine:Engine
     companion object { @Volatile private var receiversEnabled=false }
-    private val pool=Executors.newFixedThreadPool(4){r->Thread(r,"niteowl-web").apply{isDaemon=true}}
+    private val pool=Executors.newFixedThreadPool(6){r->Thread(r,"niteowl-web").apply{isDaemon=true}}
     // Keep local navigation and source selection clear of long catalog requests.
     private val controls=Executors.newFixedThreadPool(4){r->Thread(r,"niteowl-ctrl").apply{isDaemon=true}}
     private data class ReadTask(val task:FutureTask<Unit>,val op:String,val token:String,val number:Int)
@@ -131,18 +131,21 @@ class MainActivity:Activity() {
                     return WebResourceResponse("text/plain","UTF-8",403,"Unavailable",emptyMap(),ByteArrayInputStream(ByteArray(0)))
                 if(u.scheme=="https" && u.host=="images.metahub.space" && u.query==null &&
                     u.path.orEmpty().matches(imagePath)) {
+                    var response:okhttp3.Response?=null
                     return try {
                         val request=okhttp3.Request.Builder().url(u.toString()).header("User-Agent","Mozilla/5.0").header("Accept","image/webp,image/jpeg,image/png,*/*").build()
-                        val response=engine.artClient.newCall(request).execute()
+                        response=engine.artClient.newCall(request).execute()
                         val body=response.body
                         if(!response.isSuccessful||body==null){
+                            val code=response.code
                             response.close()
                             // Returning null sends a duplicate browser request for the same missing image.
-                            if(response.code in 400..599)WebResourceResponse("text/plain","UTF-8",response.code,
+                            if(code in 400..599)WebResourceResponse("text/plain","UTF-8",code,
                                 "Artwork unavailable",emptyMap(),ByteArrayInputStream(ByteArray(0))) else null
                         }
                         else WebResourceResponse(body.contentType()?.toString()?.substringBefore(";")?:"image/jpeg",null,body.byteStream())
                     } catch(_:Exception){
+                        runCatching{response?.close()}
                         // Do not issue a second browser GET when the first fetch was cancelled.
                         WebResourceResponse("text/plain","UTF-8",503,"Artwork unavailable",emptyMap(),ByteArrayInputStream(ByteArray(0)))
                     }
@@ -151,8 +154,8 @@ class MainActivity:Activity() {
                 val path=u.path.orEmpty().trimStart('/');if(path.contains(".."))return null
                 return try {
                     val mime=when(path.substringAfterLast('.')){"js"->"application/javascript";"css"->"text/css";"html"->"text/html";"json"->"application/json";"webp"->"image/webp";"png"->"image/png";"woff2"->"font/woff2";else->"application/octet-stream"}
-                    WebResourceResponse(mime,if(mime.startsWith("text")||mime.contains("javascript")||mime.contains("json"))"UTF-8" else null,
-                        assets.open(path))
+                    val encoding=if(mime.startsWith("text")||mime.contains("javascript")||mime.contains("json"))"UTF-8" else null
+                    WebResourceResponse(mime,encoding,200,"OK",mapOf("Cache-Control" to "public, max-age=3600"),assets.open(path))
                 }catch(_:Exception){WebResourceResponse("text/plain","UTF-8",404,"Missing",emptyMap(),ByteArrayInputStream(ByteArray(0)))}
             }
         }

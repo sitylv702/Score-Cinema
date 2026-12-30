@@ -20,8 +20,23 @@ import java.util.Date
 
 class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",null,2) {
     init { setWriteAheadLoggingEnabled(true) }
+    private val cacheGen = java.util.concurrent.atomic.AtomicLong(0)
+    private val maxCachedChars = 65_536
+    private val memCache = object : android.util.LruCache<String, Pair<Long, String>>(2 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Pair<Long, String>): Int =
+            ((key.length + value.second.length) * 2).coerceAtLeast(64)
+    }
+    private fun cacheKey(b: String, k: String) = "$b\u0000$k"
+    private fun evictBucketPrefix(prefix: String) {
+        val snap = memCache.snapshot()
+        for (k in snap.keys) {
+            if (k.startsWith(prefix)) memCache.remove(k)
+        }
+    }
     override fun onConfigure(db: SQLiteDatabase) {
         super.onConfigure(db)
+        runCatching { db.rawQuery("PRAGMA busy_timeout=5000", null).use { it.moveToFirst() } }
+        runCatching { db.rawQuery("PRAGMA cache_size=-4000", null).use { it.moveToFirst() } }
         db.execSQL("PRAGMA synchronous=NORMAL")
         db.execSQL("PRAGMA temp_store=MEMORY")
     }
@@ -92,13 +107,18 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         return if(profile==Profiles.PRIMARY)b else "profile:"+profile+"|"+b
     }
     fun deleteProfileRecords(id:String){
-        for(type in listOf("movie","series"))del("cache:home-release-v1",(id+"|"+type).digest())
-        if(id!=Profiles.PRIMARY){writableDatabase.delete("records","bucket GLOB ?",arrayOf("profile:"+id+"|*"));return}
-        val rows=mutableListOf<Pair<String,String>>()
-        readableDatabase.rawQuery("SELECT bucket,k FROM records WHERE bucket IN ('ui','trakt','release-reminders','episode-alert','nexus-watch') OR bucket GLOB 'trakt-data:*' OR bucket GLOB 'outbox:*'",null).use{c->
-            while(c.moveToNext()){val b=c.getString(0);val key=c.getString(1);if(Profiles.personal(b,key))rows.add(b to key)}
+        try {
+            for(type in listOf("movie","series"))del("cache:home-release-v1",(id+"|"+type).digest())
+            if(id!=Profiles.PRIMARY){writableDatabase.delete("records","bucket GLOB ?",arrayOf("profile:"+id+"|*"));return}
+            val rows=mutableListOf<Pair<String,String>>()
+            readableDatabase.rawQuery("SELECT bucket,k FROM records WHERE bucket IN ('ui','trakt','release-reminders','episode-alert','nexus-watch') OR bucket GLOB 'trakt-data:*' OR bucket GLOB 'outbox:*'",null).use{c->
+                while(c.moveToNext()){val b=c.getString(0);val key=c.getString(1);if(Profiles.personal(b,key))rows.add(b to key)}
+            }
+            for((b,key) in rows)writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))
+        } finally {
+            cacheGen.incrementAndGet()
+            memCache.evictAll()
         }
-        for((b,key) in rows)writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))
     }
     private val secret:SecretKey by lazy {
         val ks=KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -113,11 +133,15 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         synchronized(profiles){if(profiles.contains(profileId()))rawWrite(namespace(b,k),k,v)}
     }
     private fun rawWrite(b:String,k:String,v:String) {
+        val ts=System.currentTimeMillis()
         val cipher=Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE,secret)
         cipher.updateAAD((b+"|"+k).toByteArray())
         val data=cipher.iv+cipher.doFinal(v.toByteArray())
-        writableDatabase.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf(b,k,data,System.currentTimeMillis()))
+        writableDatabase.execSQL("INSERT OR REPLACE INTO records(bucket,k,v,ts) VALUES(?,?,?,?)",arrayOf(b,k,data,ts))
+        cacheGen.incrementAndGet()
+        val ck=cacheKey(b,k)
+        if(v.length<=maxCachedChars)memCache.put(ck,ts to v) else memCache.remove(ck)
     }
     fun read(bucket:String,k:String):Pair<Long,String>? = rawRead(namespace(bucket,k),k)
     // Bounded, indexed reads. Derive the namespace per key, exactly like read().
@@ -125,14 +149,34 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
     internal fun page(bucket:String,keys:Collection<String>):Map<String,String>{
         val out=HashMap<String,String>()
         for((b,requested) in keys.distinct().groupBy{namespace(bucket,it)}){
-            for(chunk in requested.chunked(32)){
+            val missing=ArrayList<String>()
+            for(key in requested){
+                val hit=memCache.get(cacheKey(b,key))
+                if(hit!=null)out[key]=hit.second else missing.add(key)
+            }
+            if(missing.isEmpty())continue
+            for(chunk in missing.chunked(32)){
                 val args=chunk.joinToString(","){"?"}
+                val gen=cacheGen.get()
                 try{
-                    readableDatabase.rawQuery("SELECT k,v FROM records WHERE bucket=? AND k IN ($args)",
+                    readableDatabase.rawQuery("SELECT k,ts,v FROM records WHERE bucket=? AND k IN ($args)",
                         (listOf(b)+chunk).toTypedArray()).use{cursor->
                         while(cursor.moveToNext()){
                             val key=cursor.getString(0)
-                            runCatching{unseal(b,key,cursor.getBlob(1))}.getOrNull()?.let{out[key]=it}
+                            val ts=cursor.getLong(1)
+                            val blob=cursor.getBlob(2)
+                            try{
+                                val plain=unseal(b,key,blob)
+                                out[key]=plain
+                                if(plain.length<=maxCachedChars && cacheGen.get()==gen){
+                                    memCache.put(cacheKey(b,key),ts to plain)
+                                }
+                            }catch(_:java.security.GeneralSecurityException){
+                                if(b.startsWith("cache:")){
+                                    runCatching{writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,key))}
+                                    memCache.remove(cacheKey(b,key))
+                                }
+                            }catch(_:Exception){}
                         }
                     }
                 }catch(_:android.database.sqlite.SQLiteException){
@@ -142,9 +186,29 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         }
         return out
     }
-    private fun rawRead(b:String,k:String):Pair<Long,String>? = readableDatabase.rawQuery("SELECT ts,v FROM records WHERE bucket=? AND k=?",arrayOf(b,k)).use {
-        if(!it.moveToFirst()) return null
-        it.getLong(0) to unseal(b,k,it.getBlob(1))
+    private fun rawRead(b:String,k:String):Pair<Long,String>? {
+        val ck=cacheKey(b,k)
+        memCache.get(ck)?.let{return it}
+        val gen=cacheGen.get()
+        val row=readableDatabase.rawQuery("SELECT ts,v FROM records WHERE bucket=? AND k=?",arrayOf(b,k)).use {
+            if(!it.moveToFirst()) return null
+            it.getLong(0) to it.getBlob(1)
+        }
+        val plain=try{
+            unseal(b,k,row.second)
+        }catch(e:java.security.GeneralSecurityException){
+            if(b.startsWith("cache:")){
+                runCatching{writableDatabase.delete("records","bucket=? AND k=?",arrayOf(b,k))}
+                memCache.remove(ck)
+                return null
+            }
+            throw e
+        }
+        val pair=row.first to plain
+        if(plain.length<=maxCachedChars && cacheGen.get()==gen){
+            memCache.put(ck,pair)
+        }
+        return pair
     }
     private fun unseal(b:String,k:String,bytes:ByteArray):String {
         val cipher=Cipher.getInstance("AES/GCM/NoPadding")
@@ -152,10 +216,28 @@ class Store(context: Context) : SQLiteOpenHelper(context,"ondemand-niteowl.db",n
         cipher.updateAAD((b+"|"+k).toByteArray())
         return String(cipher.doFinal(bytes,12,bytes.size-12),Charsets.UTF_8)
     }
-    fun del(b:String,k:String){writableDatabase.delete("records","bucket=? AND k=?",arrayOf(namespace(b,k),k))}
-    fun clearCache(){writableDatabase.execSQL("DELETE FROM title_search");writableDatabase.delete("records","bucket LIKE 'cache:%'",null)}
-    fun expire(){writableDatabase.execSQL("UPDATE records SET ts=0 WHERE bucket LIKE 'cache:%'")}
-    fun purge(b:String){writableDatabase.delete("records","bucket=?",arrayOf(b))}
+    fun del(b:String,k:String){
+        val ns=namespace(b,k)
+        cacheGen.incrementAndGet()
+        memCache.remove(cacheKey(ns,k))
+        writableDatabase.delete("records","bucket=? AND k=?",arrayOf(ns,k))
+    }
+    fun clearCache(){
+        cacheGen.incrementAndGet()
+        evictBucketPrefix("cache:")
+        writableDatabase.execSQL("DELETE FROM title_search")
+        writableDatabase.delete("records","bucket LIKE 'cache:%'",null)
+    }
+    fun expire(){
+        cacheGen.incrementAndGet()
+        evictBucketPrefix("cache:")
+        writableDatabase.execSQL("UPDATE records SET ts=0 WHERE bucket LIKE 'cache:%'")
+    }
+    fun purge(b:String){
+        cacheGen.incrementAndGet()
+        evictBucketPrefix("$b\u0000")
+        writableDatabase.delete("records","bucket=?",arrayOf(b))
+    }
     fun keys(b:String):List<String> = readableDatabase.rawQuery("SELECT k FROM records WHERE bucket=? ORDER BY ts DESC",arrayOf(namespace(b,""))).use { c -> buildList { while(c.moveToNext()) add(c.getString(0)) } }
     companion object {
        val pacific:TimeZone=TimeZone.getTimeZone("America/Los_Angeles")

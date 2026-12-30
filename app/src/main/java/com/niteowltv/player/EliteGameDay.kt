@@ -509,6 +509,7 @@ internal class EliteGameDay(private val a:PlayerActivity,private val center:Spor
     }
     private fun expand(wide:Boolean){
         expanded=wide
+        a.resetBlackWatch()
         restoring=true
         if(wide){
             savedFocus=findFocus();priorY=rail.scrollY

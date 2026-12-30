@@ -139,11 +139,12 @@ internal class GameSwitch(private val a:PlayerActivity){
         applyRoute(to,preview)
         if(pending==null)return
         if(a.player==null || a.playing?.url!=to.station.url){rollback();return}
-        watchdog=a.scope.launch{delay(6500L);if(pending!=null && !a.stopped)rollback()}
+        watchdog=a.scope.launch{delay(10_500L);if(pending!=null && !a.stopped)rollback()}
     }
     private fun applyRoute(route:Route,preview:DayPreview?){
         applying=true
         try{
+            a.resetBlackWatch()
             if(preview==null)a.eventSession()?.change(route) else preview.changed(route)
             active=route
             a.tune(route.station)
@@ -153,6 +154,7 @@ internal class GameSwitch(private val a:PlayerActivity){
         if(!applying && !recovery && !(a.mode=="event" && active?.game?.id==a.eventSession()?.matchForDirector()?.id && active?.game!=null))reset()
     }
     fun rollback():Boolean{
+        if(applying)return false
         val change=pending?:return false
         watchdog?.cancel();pending=null
         fallback?.cancel();fallback=null

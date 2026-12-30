@@ -24,6 +24,7 @@ internal interface DayPlayback{
     suspend fun discover(g:Match,best:List<Broadcast>,partial:(List<DayCandidate>)->Unit)=discover(g,best)
     fun volume(level:Float)
     val retryPending:Boolean get()=false
+    val needsGuide:Boolean get()=false
     fun cancelLookup(){}
     fun stop()
 }
@@ -37,6 +38,7 @@ internal class DayPlayer(private val a:PlayerActivity,private val target:()->Pla
     private var guideRef:Map<String,List<Show>>?=null
     private val usable get()=a.mode==SportsCenter.MODE && !a.stopped && !a.isFinishing
     val needsLineup get()=a.lineup.channels.isEmpty()
+    override val needsGuide get()=a.shows.isEmpty() && a.dayGuideLoading
     override val lookingUp get()=a.dayLookingUp
     override val canRetune get()=a.player?.playerError==null && a.player!=null && !retryPending && a.alertPair==null
     override val automatic get()=a.dayGuardian
@@ -74,9 +76,12 @@ internal class DayPlayer(private val a:PlayerActivity,private val target:()->Pla
     }
     suspend fun switchRows(g:Match,previous:String?):List<Broadcast>{
         if(!usable)return emptyList()
+        if(a.lineup.channels.isEmpty()){
+            a.awaitLineupAndGuide(4000L)
+            if(!usable || a.lineup.channels.isEmpty())return emptyList()
+        }
         val channels=a.lineup.channels
         val guide=a.shows
-        if(channels.isEmpty()){if(!lookingUp)a.commandLineup();return emptyList()}
         // Retain a manually confirmed Game Day preference even if the provider
         // never published the matchup. It cannot establish a different game.
         val rows=withContext(Dispatchers.Default){
@@ -96,9 +101,9 @@ internal class DayPlayer(private val a:PlayerActivity,private val target:()->Pla
             tuner.contains(a.lineup.channels,s)
 
     // Keep a bounded, immediately paintable first page. Full catalogs are returned
-    // to the live picker only. Never let cached access outlive a policy change.
+    // to the live picker only. Never let cached access outlive a policy or guide change.
     private fun cached(g:Match):Picker?{
-        if(!usable || poolRef!==a.lineup.channels)return null
+        if(!usable || poolRef!==a.lineup.channels || guideRef!==a.shows)return null
         val wall=System.currentTimeMillis()
         return recent[g.id]?.takeIf{GameFinish.same(it.game,g) && it.game.start==g.start &&
             wall-it.at in 0..1200000L && g.canBrowseEarly(wall)==g.canBrowseEarly(it.at)}
@@ -107,67 +112,75 @@ internal class DayPlayer(private val a:PlayerActivity,private val target:()->Pla
     override suspend fun discover(g:Match,best:List<Broadcast>)=discover(g,best){}
     override suspend fun discover(g:Match,best:List<Broadcast>,partial:(List<DayCandidate>)->Unit):List<DayCandidate>{
         if(!usable)return emptyList()
-        val channels=a.lineup.channels
-        val guide=a.shows
-        if(channels.isEmpty()){
-            if(!lookingUp)a.commandLineup()
-            return emptyList()
+        if(a.lineup.channels.isEmpty()){
+            a.awaitLineupAndGuide(5000L)
+            if(!usable || a.lineup.channels.isEmpty())return emptyList()
         }
-        val wall=System.currentTimeMillis()
-        if(poolRef!==channels){
-            recent.clear();poolRef=channels
+        if(a.shows.isEmpty() && a.dayGuideLoading){
+            a.awaitLineupAndGuide(2500L)
+            if(!usable)return emptyList()
         }
-        guideRef=guide
-        val hit=cached(g)
-        fun valid()=usable && a.lineup.channels===channels && a.shows===guide
-        var visible=emptyList<DayCandidate>()
-        fun publish(rows:List<DayCandidate>){
-            if(!valid())return
-            visible=(rows.asSequence().take(64).filter{a.eventAllowed(it.station)}+visible.asSequence())
-                .distinctBy{it.station.url}.take(64).toList()
-            if(visible.isNotEmpty())partial(visible)
-        }
-        if(hit!=null){
-            publish(hit.rows)
-            if(hit.complete && best.all{b->hit.rows.any{it.station==b.station && it.tier==DayTier.BEST}})
-                return cachedCandidates(g)
-        }
-        val memory=a.tunerMemory()
-        // Make direct routes and a small local sample browsable even before the
-        // playlist index or paged guide has finished loading.
-        if(hit==null){
-            val quick=withContext(Dispatchers.Default){
-                val seed=best.map{it.station}+listOfNotNull(g.listing?.takeIf{it in channels})+channels.take(96)
-                DayDiscovery.find(g,seed,emptyMap(),wall,best,null){ensureActive()}
+        for(pass in 0..1){
+            val channels=a.lineup.channels
+            val guide=a.shows
+            if(channels.isEmpty())return emptyList()
+            val wall=System.currentTimeMillis()
+            if(poolRef!==channels || guideRef!==guide){
+                recent.clear();poolRef=channels;guideRef=guide
             }
-            if(!valid())return emptyList()
-            publish(quick)
-        }
-        val strong=if(GameFinish.selectable(g,wall)){
-            val known=best.firstOrNull{it.segment==BroadcastMemory.DAY_CHOICE}?:recalled(g)
-            listOfNotNull(known)+tuner.liveRows(g,channels,guide,wall,memory,health::score)
-        }else emptyList()
-        if(!valid())return emptyList()
-        if(strong.isNotEmpty()){
-            publish(withContext(Dispatchers.Default){
-                DayDiscovery.find(g,strong.map{it.station},guide,wall,strong,memory){ensureActive()}
-            })
-        }
-        val rows=withContext(Dispatchers.Default){
-            DayDiscovery.find(g,channels,guide,wall,strong,memory){ensureActive()}
-        }
-        val permitted=ArrayList<DayCandidate>(rows.size)
-        for((index,row) in rows.withIndex()){
-            if(index and 63==0){
-                if(index>0)yield()
-                if(!valid())return emptyList()
+            val hit=cached(g)
+            val allow=a.eventAllowedPredicate()
+            fun valid()=usable && a.lineup.channels===channels && a.shows===guide
+            var visible=emptyList<DayCandidate>()
+            fun publish(rows:List<DayCandidate>){
+                if(!valid())return
+                visible=(rows.asSequence().take(64).filter{allow(it.station)}+visible.asSequence())
+                    .distinctBy{it.station.url}.take(64).toList()
+                if(visible.isNotEmpty())partial(visible)
             }
-            if(a.eventAllowed(row.station))permitted.add(row)
+            if(hit!=null){
+                publish(hit.rows)
+                if(hit.complete && best.all{b->hit.rows.any{it.station==b.station && it.tier==DayTier.BEST}})
+                    return cachedCandidates(g)
+            }
+            val memory=a.tunerMemory()
+            // Make direct routes and a small local sample browsable even before the
+            // full catalog scan completes; skip redundant work for small playlists.
+            if(hit==null && channels.size>96){
+                val quick=withContext(Dispatchers.Default){
+                    val seed=best.map{it.station}+listOfNotNull(g.listing?.takeIf{it in channels})+channels.take(96)
+                    DayDiscovery.find(g,seed,emptyMap(),wall,best,null){ensureActive()}
+                }
+                if(!valid())continue
+                publish(quick)
+            }
+            val strong=if(GameFinish.selectable(g,wall)){
+                val known=best.firstOrNull{it.segment==BroadcastMemory.DAY_CHOICE}?:recalled(g)
+                listOfNotNull(known)+tuner.liveRows(g,channels,guide,wall,memory,health::score)
+            }else emptyList()
+            if(!valid())continue
+            if(strong.isNotEmpty()){
+                val strongRows=withContext(Dispatchers.Default){
+                    DayDiscovery.find(g,strong.map{it.station},guide,wall,strong,memory){ensureActive()}
+                }
+                if(!valid())continue
+                publish(strongRows)
+            }
+            val (rows,permitted)=withContext(Dispatchers.Default){
+                val found=DayDiscovery.find(g,channels,guide,wall,strong,memory){ensureActive()}
+                found to found.filter{allow(it.station)}
+            }
+            if(!valid()){
+                if(pass==0)continue
+                return emptyList()
+            }
+            if(rows.isNotEmpty() || (!a.dayLookingUp && guide.isNotEmpty())){
+                if(recent.size>=6)recent.remove(recent.keys.first())
+                recent[g.id]=Picker(g,wall,rows.take(512),rows.size<=512)
+            }
+            return permitted
         }
-        if(!valid())return emptyList()
-        if(recent.size>=6)recent.remove(recent.keys.first())
-        recent[g.id]=Picker(g,wall,rows.take(512),rows.size<=512)
-        return permitted
+        return emptyList()
     }
     override fun open(b:Broadcast)=tune(b,false)
     override fun openManual(b:Broadcast)=tune(b,true)
@@ -632,7 +645,7 @@ internal class DayPreview(private val scope:CoroutineScope,private val player:Da
             when{
                 existing!=null->opened=existing
                 rows.isNotEmpty()->start(rows.first())
-                player.lookingUp && (player !is DayPlayer || player.needsLineup) && elapsed()<searchUntil->{
+                player.lookingUp && (player !is DayPlayer || player.needsLineup || player.needsGuide) && elapsed()<searchUntil->{
                     retire();display(false,"Finding Broadcast…")
                     // Guide publication normally wakes us immediately. Do not rescan
                     // the identical lineup on a fixed polling interval.

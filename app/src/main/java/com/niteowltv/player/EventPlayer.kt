@@ -11,6 +11,7 @@ import androidx.work.*
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.sync.withLock
 
 /** Hand off only an opaque token to Android. Never parcel a playlist URL, login or entire guide. */
@@ -19,10 +20,28 @@ internal data class EventRequest(val title:String,val game:Match?=null,val fight
                                 val rail:List<HomeEvent> = emptyList(),val filter:String=ScheduleSports.ALL,val day:Long=0L){
     val key=UUID.randomUUID().toString()
     fun open(host:Activity){
-        latest=this
+        register(this)
         host.startActivity(Intent(host,PlayerActivity::class.java).putExtra("mode","event").putExtra("event-token",key))
     }
-    companion object {var latest:EventRequest?=null;var lastHomeKey:String?=null}
+    companion object {
+        private val activeRequests=linkedMapOf<String,EventRequest>()
+        var latest:EventRequest?=null
+        var lastHomeKey:String?=null
+        @Synchronized fun register(request:EventRequest){
+            latest=request
+            activeRequests.remove(request.key)
+            activeRequests[request.key]=request
+            while(activeRequests.size>6)activeRequests.remove(activeRequests.keys.first())
+        }
+        @Synchronized fun find(token:String?):EventRequest?{
+            if(token.isNullOrBlank())return null
+            return activeRequests[token]?:latest?.takeIf{it.key==token}
+        }
+        @Synchronized fun remove(token:String){
+            activeRequests.remove(token)
+            if(latest?.key==token)latest=activeRequests.values.lastOrNull()
+        }
+    }
 }
 
 // Both Elite entry points share the same Media3 surface, event evidence and category order.
@@ -117,8 +136,10 @@ internal class EventTuner{
                 }
                 hit?.rows?:scan().also{
                     ensureActive()
-                    if(pool.matches.size>=12)pool.matches.remove(pool.matches.keys.first())
-                    pool.matches[g.id]=Evidence(g,now,it)
+                    if(it.isNotEmpty() || guide.isNotEmpty()){
+                        if(pool.matches.size>=12)pool.matches.remove(pool.matches.keys.first())
+                        pool.matches[g.id]=Evidence(g,now,it)
+                    }
                 }
             }
             ensureActive()
@@ -197,29 +218,25 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
             it.state in setOf("UPCOMING","UNCONFIRMED","DELAYED","AWAITING UPDATE")
         }?.pregame() else null
     private var picker:Dialog?=null
-    private fun browseEarly(){
-        val g=early?:return
+    private var earlyRefresh:(()->Unit)?=null
+    private fun openManualPicker(target:Match,exitOnDismiss:Boolean){
         if(picker?.isShowing==true || a.isFinishing || a.isDestroyed)return
         notice.visibility=View.GONE
-        val reminder:(()->Unit)?=if(event.game!=null && !g.dateOnly && g.start>System.currentTimeMillis())
-            ({GameAlert.show(a,g.asEvent(System.currentTimeMillis()))}) else null
-        picker=DayBroadcasts.openEarly(SportsSkin(a),g,find={
-            if(a.lineup.channels.isEmpty())load()
+        val reminder:(()->Unit)?=if(event.game!=null && !target.dateOnly && target.start>System.currentTimeMillis())
+            ({GameAlert.show(a,target.asEvent(System.currentTimeMillis()))}) else null
+        picker=DayBroadcasts.openEarly(SportsSkin(a),target,find={
+            if(a.lineup.channels.isEmpty() || a.shows.isEmpty())load()
             val stations=a.lineup.channels
             val guide=a.shows
             val memory=a.tunerMemory()
-            val rows=withContext(Dispatchers.Default){
-                DayDiscovery.find(g,stations,guide,System.currentTimeMillis(),emptyList(),memory){ensureActive()}
+            val allow=a.eventAllowedPredicate()
+            withContext(Dispatchers.Default){
+                DayDiscovery.find(target,stations,guide,System.currentTimeMillis(),emptyList(),memory){ensureActive()}
+                    .filter{allow(it.station)}
             }
-            val allowed=ArrayList<DayCandidate>()
-            for((i,c) in rows.withIndex()){
-                if(i>0 && i%64==0)yield()
-                if(a.eventAllowed(c.station))allowed+=c
-            }
-            allowed
         },choose={candidate->
             val s=candidate.station
-            if(a.stopped || a.isFinishing || early!==g || !a.eventAllowed(s) ||
+            if(a.stopped || a.isFinishing || !a.eventAllowed(s) ||
                 s.url.isBlank() || SportsEvidence.blockedEventStation(s) || s !in a.lineup.channels)false
             else{
                 val same=a.player!=null && selected?.station==s && a.playing==s
@@ -233,8 +250,13 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
             }
         },closed={
             picker=null
-            if(selected==null && !a.isFinishing && !a.isDestroyed)a.finish()
-        },reminder=reminder)
+            earlyRefresh=null
+            if(exitOnDismiss && selected==null && !a.isFinishing && !a.isDestroyed)a.finish()
+        },reminder=reminder,onReady={hook->earlyRefresh=hook})
+    }
+    private fun browseEarly(){
+        val g=early?:return
+        openManualPicker(g,exitOnDismiss=true)
     }
     fun acceptPregame(station:Station):Boolean{
         val g=early?:return false
@@ -258,8 +280,16 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
         }
     }
     private suspend fun load(){
+        if(a.sources.isEmpty()){
+            val saved=withContext(Dispatchers.IO){runCatching{a.vault.get()}.getOrDefault(emptyList())}
+            if(a.stopped || a.isFinishing)return
+            if(saved.isNotEmpty()){
+                a.sources=saved
+                a.active=a.pref.getInt("active",0).coerceIn(0,saved.lastIndex)
+            }
+        }
         val src=a.sources.getOrNull(a.active)?:return
-        val feed=ChannelStartup.saved(a,src)?:try{ChannelStartup.fresh(a,src)}
+        val feed=if(a.lineup.channels.isNotEmpty())a.lineup else ChannelStartup.saved(a,src)?:try{ChannelStartup.fresh(a,src)}
             catch(e:CancellationException){throw e}catch(_:Exception){return}
         if(a.stopped || a.isFinishing || a.sources.getOrNull(a.active)!=src)return
         a.lineup=feed
@@ -271,6 +301,15 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
             }.getOrNull()
         }
         a.shows=GuideSync.current(a,src)?.snapshot?.entries?:data?.entries.orEmpty()
+        if(a.shows.isEmpty() && withContext(Dispatchers.IO){runCatching{GuideSync.hasGuide(a,src,feed.guide)}.getOrDefault(false)}){
+            GuideSync.care(a,src)
+            val updated=withTimeoutOrNull(2500L){
+                GuideSync.latest.firstOrNull{it!=null && it.source==src && it.snapshot.entries.isNotEmpty()}
+            }
+            if(updated!=null && !a.stopped && !a.isFinishing && a.sources.getOrNull(a.active)==src){
+                a.shows=updated.snapshot.entries
+            }
+        }
     }
     private var game=event.game
     private var fight=event.fight
@@ -445,7 +484,8 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
         resolve(failure=true)
     }
     fun guideChanged(){
-        if(early!=null || game!=null)return // Only a player failure or viewer action can change a game feed.
+        if(early!=null){earlyRefresh?.invoke();return}
+        if(game!=null)return // Only a player failure or viewer action can change a game feed.
         if(!resolving && selected!=null && a.player!=null && dialog==null)resolve(check=true)
     }
     private fun resolve(failure:Boolean=false,check:Boolean=false,manual:Broadcast?=null){
@@ -462,11 +502,12 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
                 }
                 return@launch
             }
-            val rows=if(game!=null)withTimeoutOrNull(6500L){options(failure,manual==null && !check)} else options(failure)
+            val cold=a.lineup.channels.isEmpty() || a.shows.isEmpty()
+            val rows=if(game!=null)withTimeoutOrNull(if(cold)10_000L else 6_500L){options(failure,manual==null && !check)} else options(failure)
             if(rows==null){
                 if(owner==revision && !a.stopped){
                     resolving=false
-                    info("The guide took too long. Select the game to retry.")
+                    info("The guide took too long. Select Retry or browse channels.")
                 }
                 return@launch
             }
@@ -535,8 +576,23 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
     }
     private fun info(message:String){
         notice.visibility=View.GONE
-        dialog=AlertDialog.Builder(a).setTitle(game?.let{it.first.name+" vs "+it.second.name}?:fight?.title?:event.title).setMessage(listOf(event.info,message).filter(String::isNotBlank).joinToString("\n"))
-            .setPositiveButton("Back"){_,_->a.finish()}.setOnCancelListener{a.finish()}.show()
+        val browseTarget=game?:fight?.pregame()
+        val builder=AlertDialog.Builder(a)
+            .setTitle(game?.let{it.first.name+" vs "+it.second.name}?:fight?.title?:event.title)
+            .setMessage(listOf(event.info,message).filter(String::isNotBlank).joinToString("\n"))
+            .setNegativeButton("Back"){_,_->dialog=null;a.finish()}
+            .setOnCancelListener{dialog=null;a.finish()}
+        if(browseTarget!=null){
+            builder.setPositiveButton("Browse Channels"){_,_->
+                dialog=null
+                openManualPicker(browseTarget,exitOnDismiss=false)
+            }
+            builder.setNeutralButton("Retry"){_,_->
+                dialog=null
+                resolve()
+            }
+        }
+        dialog=builder.show()
     }
     fun pause(){railJob?.cancel();moving?.cancel();revision++;work?.cancel();boundary?.cancel();resolving=false}
     fun resume(){
@@ -547,7 +603,7 @@ internal class EventPlayer(private val a:PlayerActivity,private val event:EventR
             return
         }
         channel?.let{a.tune(it);return};if(dialog==null){resolve();observeRail()}}
-    fun close(){pause();picker?.dismiss();picker=null;dialog?.dismiss();dialog=null;if(a.isFinishing && EventRequest.latest===event)EventRequest.latest=null}
+    fun close(){pause();picker?.dismiss();picker=null;earlyRefresh=null;dialog?.dismiss();dialog=null;if(a.isFinishing)EventRequest.remove(event.key)}
 }
 
 /** One requested notification. No background sports polling. */
