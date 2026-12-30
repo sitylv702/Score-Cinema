@@ -45,14 +45,14 @@ internal object DayBroadcasts {
     fun open(ui:SportsSkin,day:DayPreview,game:Match,fullscreen:()->Unit,closed:()->Unit):Dialog=
         picker(ui,game,day,fullscreen,{partial->day.discover(game,partial)},{day.pick(game,it)},closed,null)
     fun openEarly(ui:SportsSkin,game:Match,find:suspend ()->List<DayCandidate>,choose:(DayCandidate)->Boolean,
-                  closed:()->Unit,reminder:(()->Unit)?=null):Dialog=
-        picker(ui,game,null,null,{find()},choose,closed,reminder)
+                  closed:()->Unit,reminder:(()->Unit)?=null,onReady:(((()->Unit)?)->Unit)?=null):Dialog=
+        picker(ui,game,null,null,{find()},choose,closed,reminder,onReady)
     fun pending(ui:SportsSkin,day:DayPreview,game:Match,find:DaySearch,
                 choose:(DayCandidate)->Boolean,fullscreen:()->Unit,closed:()->Unit):Dialog=
         picker(ui,game,day,fullscreen.takeIf{day.activeGame?.let{GameFinish.same(it,game)}==true},find,choose,closed,null)
     private fun picker(ui:SportsSkin,game:Match,day:DayPreview?,fullscreen:(()->Unit)?,
                        find:DaySearch,choose:(DayCandidate)->Boolean,
-                       closed:()->Unit,reminder:(()->Unit)?):Dialog=with(ui){
+                       closed:()->Unit,reminder:(()->Unit)?,onReady:(((()->Unit)?)->Unit)?=null):Dialog=with(ui){
         val dialog=Dialog(a,android.R.style.Theme_Material_Dialog_NoActionBar)
         val panel=a.box().apply{
             tag="day-broadcasts";background=CommandFinish.panel(ui.scale,true)
@@ -303,6 +303,17 @@ internal object DayBroadcasts {
                     }}
                 }catch(e:CancellationException){throw e}catch(_:Exception){null}
                 if(!isActive || !dialog.isShowing || token!=generation)return@launch
+                if(fresh.isNullOrEmpty() && (day?.searching==true || a.dayLookingUp)){
+                    loading=true;failed=false
+                    if(groups.isEmpty() && status.parent!=null)status.text="Checking channels…"
+                    render()
+                    delay(6000L)
+                    if(!isActive || !dialog.isShowing || token!=generation)return@launch
+                    if(a.lineup.channels!==lineup || a.shows!==guide){load();return@launch}
+                    loading=false;failed=fresh==null
+                    applySearch()
+                    return@launch
+                }
                 loading=false;failed=fresh==null
                 if(fresh!=null)catalog=fresh
                 applySearch()
@@ -357,6 +368,7 @@ internal object DayBroadcasts {
             generation++
             refresh?.cancel();filtering?.cancel()
             if(day!=null && day.onBroadcastChange===changed)day.onBroadcastChange=null
+            onReady?.invoke(null)
             closed()
         }
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN or
@@ -369,6 +381,7 @@ internal object DayBroadcasts {
             setLayout(minOf(px(516),dm.widthPixels-px(22)),minOf(px(384),dm.heightPixels-px(24)))
         }
         day?.onBroadcastChange=changed
+        onReady?.invoke(changed)
         catalog=day?.cachedCandidates(game).orEmpty()
         val warm=day?.hasWarmCache(game)==true && catalog.isNotEmpty()
         if(warm)loading=false

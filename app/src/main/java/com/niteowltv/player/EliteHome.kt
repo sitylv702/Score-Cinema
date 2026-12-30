@@ -142,7 +142,8 @@ internal class EliteHome(val host:MainActivity,private val activate:(HomeItem)->
     var day=ScheduleDates.today()
     var events=emptyList<HomeEvent>()
     var message="Loading schedule…"
-    private var cinema=emptyList<Spotlight>()
+    internal var cinema=emptyList<Spotlight>()
+        private set
     var viewer:String?=null
     private var openEvent:(HomeEvent)->Unit={}
     private var images:HomeImages?=null

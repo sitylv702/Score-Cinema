@@ -495,6 +495,7 @@ internal class GameDay(private val host:PlayerActivity,private val categorySourc
             lastFocus=board.findFocus()
         }
         fullscreen=on
+        host.resetBlackWatch()
         if(on)host.noteFullscreenPlayback()
         board.expanded=if(on)preview else null
         for(i in 0 until board.childCount){val v=board.getChildAt(i);if(v!==preview)v.visibility=if(on)View.GONE else View.VISIBLE}

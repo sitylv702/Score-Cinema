@@ -56,6 +56,24 @@ internal object GuardianPro {
     private fun event(a:Show?,b:Show?):Boolean = airing(a,b) && a!=null && b!=null &&
         matchup.containsMatchIn(a.title) && !nonLive.containsMatchIn(a.title+" "+b.title) &&
         (a.category.contains("sport",true)||b.category.contains("sport",true))
+    private class IndexedStation(val station:Station,val nameKey:String,val groupKey:String,val isShifted:Boolean)
+    private class RouteIndex(val channels:List<Station>,val byName:Map<String,List<IndexedStation>>,val byKey:Map<String,IndexedStation>)
+    @Volatile private var cachedRouteIndex:java.lang.ref.WeakReference<RouteIndex>?=null
+    private fun routeIndex(channels:List<Station>):RouteIndex{
+        cachedRouteIndex?.get()?.takeIf{it.channels===channels}?.let{return it}
+        val byName=HashMap<String,MutableList<IndexedStation>>()
+        val byKey=HashMap<String,IndexedStation>(channels.size)
+        val groupNorms=HashMap<String,String>(64)
+        for(s in channels){
+            if(s.url.isBlank())continue
+            val nKey=name(s.name)
+            val gKey=groupNorms.getOrPut(s.group){name(s.group)}
+            val entry=IndexedStation(s,nKey,gKey,shifted.containsMatchIn(s.name+" "+s.group))
+            if(nKey.isNotEmpty())byName.getOrPut(nKey){ArrayList(2)}.add(entry)
+            byKey.putIfAbsent(s.key,entry)
+        }
+        return RouteIndex(channels,byName,byKey).also{cachedRouteIndex=java.lang.ref.WeakReference(it)}
+    }
     data class Route(val station:Station,val until:Long?=null)
     fun routes(original:Station,currentUrl:String,channels:List<Station>,guide:Map<String,List<Show>>,now:Long):List<Route> {
         val show=GuideWindow.program(guide[original.key].orEmpty(),now)
@@ -63,29 +81,33 @@ internal object GuardianPro {
         val key=name(original.name)
         val group=name(original.group)
         val canCross=show!=null && matchup.containsMatchIn(show.title) && !nonLive.containsMatchIn(show.title)
+        val index=routeIndex(channels)
         val result=ArrayList<Route>()
-        val groupCache=HashMap<String,Boolean>(64)
-        for(s in channels){
-            if(s.url==currentUrl || s.url.isBlank())continue
-            // Reject conflicting IDs and non-matching groups before running channel-name regexes.
-            val idMatches=original.id.isBlank() || s.id.isBlank() || original.id.equals(s.id,true)
-            val groupMatches=idMatches && key.isNotEmpty() && groupCache.getOrPut(s.group){group==name(s.group)}
-            val same=groupMatches && key==name(s.name)
-            if(!same && !canCross)continue
-            if(same){
-                if(shifted.containsMatchIn(s.name+" "+s.group))continue
+        val seenUrls=HashSet<String>()
+        if(key.isNotEmpty()){
+            for(entry in index.byName[key].orEmpty()){
+                val s=entry.station
+                if(s.url==currentUrl || entry.isShifted || entry.groupKey!=group)continue
+                val idMatches=original.id.isBlank() || s.id.isBlank() || original.id.equals(s.id,true)
+                if(!idMatches)continue
                 val listing=GuideWindow.program(guide[s.key].orEmpty(),now)
-                if(show==null || listing==null || airing(show,listing))result.add(Route(s))
-            }else{
-                val showsForStation=guide[s.key]?:continue
+                if((show==null || listing==null || airing(show,listing)) && seenUrls.add(s.url))result.add(Route(s))
+            }
+        }
+        if(canCross && show!=null){
+            for((stationKey,showsForStation) in guide){
+                if(showsForStation.isEmpty())continue
+                val entry=index.byKey[stationKey]?:continue
+                val s=entry.station
+                if(s.url==currentUrl || entry.isShifted || s.url in seenUrls)continue
                 val listing=GuideWindow.program(showsForStation,now)?:continue
-                if(event(show,listing) && !shifted.containsMatchIn(s.name+" "+s.group)){
+                if(event(show,listing) && seenUrls.add(s.url)){
                     // Require exact current event identity, and stop using this alternate at the first boundary.
-                    result.add(Route(s,minOf(show!!.end,listing.end)))
+                    result.add(Route(s,minOf(show.end,listing.end)))
                 }
             }
         }
-        return result.distinctBy{it.station.url}
+        return result
     }
     private val stalls=setOf(
         "audio decoder stalled","missing audio","persistent black video","missing video","buffering timeout","repeated buffering","video output stalled","playback position stalled","startup timeout","live stream ended","Live stream ended")

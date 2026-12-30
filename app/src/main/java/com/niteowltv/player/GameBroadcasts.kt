@@ -67,8 +67,32 @@ internal object GameBroadcasts {
     private val marks=Regex("\\p{M}+")
     internal fun titleAllowed(show:Show)=!reject.containsMatchIn(show.title+" "+show.category)
     internal fun descriptionAllowed(show:Show)=show.description.isNotBlank() && sports.containsMatchIn(show.category+" "+show.title) && !reject.containsMatchIn(show.description)
-    internal fun normal(s:String)=" "+java.text.Normalizer.normalize(s.lowercase(Locale.US),java.text.Normalizer.Form.NFD)
-        .replace(marks,"").replace(separators," ").trim()+" "
+    internal fun normal(s:String):String{
+        val n=s.length
+        var ascii=true
+        for(i in 0 until n){if(s[i].code>=0x80){ascii=false;break}}
+        if(!ascii){
+            return " "+java.text.Normalizer.normalize(s.lowercase(Locale.US),java.text.Normalizer.Form.NFD)
+                .replace(marks,"").replace(separators," ").trim()+" "
+        }
+        val sb=StringBuilder(n+2)
+        sb.append(' ')
+        var pendingSpace=false
+        for(i in 0 until n){
+            val c=s[i]
+            val isAlnum=(c in 'a'..'z') || (c in 'A'..'Z') || (c in '0'..'9')
+            if(isAlnum){
+                if(pendingSpace && sb.length>1)sb.append(' ')
+                pendingSpace=false
+                sb.append(if(c in 'A'..'Z')(c.code+32).toChar() else c)
+            }else if(sb.length>1){
+                pendingSpace=true
+            }
+        }
+        if(sb.length==1)return "  "
+        sb.append(' ')
+        return sb.toString()
+    }
     private val aliases=mapOf("new england patriots" to "Pats","new york yankees" to "NY Yankees",
         "los angeles dodgers" to "LA Dodgers","manchester united" to "Man Utd","paris saint germain" to "PSG")
     private val teamCodes=mapOf(

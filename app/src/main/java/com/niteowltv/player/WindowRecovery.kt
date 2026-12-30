@@ -6,8 +6,16 @@ internal class WindowRecovery {
     private var audioAt=0L
     private var dark=0
     private var sampling=false
-    private val mainHandler=android.os.Handler(android.os.Looper.getMainLooper())
+    private var sampleBitmap:android.graphics.Bitmap?=null
+    private val mainHandler by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }
     private val pixelBuf=IntArray(96)
+    private fun surfaceReady(surface:android.view.SurfaceView?):Boolean =
+        surface!=null && surface.isAttachedToWindow && surface.width>0 && surface.height>0 && surface.holder.surface.isValid
+    private fun reusableSample():android.graphics.Bitmap{
+        val existing=sampleBitmap
+        if(existing!=null && !existing.isRecycled)return existing
+        return android.graphics.Bitmap.createBitmap(12,8,android.graphics.Bitmap.Config.ARGB_8888).also{sampleBitmap=it}
+    }
     /** Count decoded output, never loudness. A quiet soundtrack still produces audio buffers. */
     fun audio(now:Long,count:Int?,playing:Boolean):Boolean{
         if(!playing || count==null || count<=0 || count!=audioCount){
@@ -16,16 +24,16 @@ internal class WindowRecovery {
         return now-audioAt>=14000L
     }
     fun inspect(surface:android.view.SurfaceView?,now:Long){
-        if(audioCount==null || now-audioAt<6000 || sampling || surface==null || !surface.holder.surface.isValid)return
+        if(audioCount==null || now-audioAt<6000 || sampling || !surfaceReady(surface))return
         sampling=true
-        val sample=android.graphics.Bitmap.createBitmap(12,8,android.graphics.Bitmap.Config.ARGB_8888)
-        runCatching{android.view.PixelCopy.request(surface,sample,{result->
-            if(result==android.view.PixelCopy.SUCCESS){
+        val sample=try{reusableSample()}catch(_:RuntimeException){sampling=false;return}
+        runCatching{android.view.PixelCopy.request(surface!!,sample,{result->
+            if(result==android.view.PixelCopy.SUCCESS && !sample.isRecycled){
                 sample.getPixels(pixelBuf,0,12,0,0,12,8)
                 if(pixelBuf.all{android.graphics.Color.red(it)<12 && android.graphics.Color.green(it)<12 && android.graphics.Color.blue(it)<12})dark++ else dark=0
             }
-            sampling=false;sample.recycle()
-        },mainHandler)}.onFailure{sampling=false;sample.recycle()}
+            sampling=false
+        },mainHandler)}.onFailure{sampling=false}
     }
     // Require successive black samples over a sustained interval,
     // not a single fade or a still scoreboard. Never retain screen contents.
@@ -40,6 +48,7 @@ internal class WindowRecovery {
     private var sampledAt=-1L
     private var seenLight=false
     fun confirmedVideo()=seenProgress && healthySince>=0 && visibleOutput() && seenLight
+    fun resetBlack(){blackSince=-1L;sampledAt=-1L;dark=0}
     fun dayAudioMissing(now:Long,missing:Boolean):Boolean{
         if(!missing)silentSince=-1L else if(silentSince<0)silentSince=now
         return silentSince>=0 && now-silentSince>=7000
@@ -48,19 +57,19 @@ internal class WindowRecovery {
         if(!black){blackSince=-1L;seenLight=true} else if(blackSince<0)blackSince=now
     }
     fun dayBlack(surface:android.view.SurfaceView?,now:Long):Boolean{
-        if(surface==null || !surface.holder.surface.isValid){blackSince=-1;return false}
+        if(!surfaceReady(surface)){blackSince=-1;return false}
         if(now-sampledAt>5000)blackSince=-1
         if(blackSince>=0 && now-blackSince>=(if(seenLight)20000 else 12000) && now-sampledAt<2500)return true
         if(sampling || sampledAt>=0 && now-sampledAt<2500)return false
         sampling=true;sampledAt=now
-        val b=android.graphics.Bitmap.createBitmap(12,8,android.graphics.Bitmap.Config.ARGB_8888)
-        runCatching{android.view.PixelCopy.request(surface,b,{result->
-            if(result==android.view.PixelCopy.SUCCESS)b.getPixels(pixelBuf,0,12,0,0,12,8)
+        val b=try{reusableSample()}catch(_:RuntimeException){sampling=false;blackSince=-1;return false}
+        runCatching{android.view.PixelCopy.request(surface!!,b,{result->
+            if(result==android.view.PixelCopy.SUCCESS && !b.isRecycled)b.getPixels(pixelBuf,0,12,0,0,12,8)
             if(sampledAt==now && result!=android.view.PixelCopy.SUCCESS)blackSince=-1
-            if(sampledAt==now && result==android.view.PixelCopy.SUCCESS)blackSample(now,pixelBuf.all{
+            if(sampledAt==now && result==android.view.PixelCopy.SUCCESS && !b.isRecycled)blackSample(now,pixelBuf.all{
                 android.graphics.Color.red(it)<10 && android.graphics.Color.green(it)<10 && android.graphics.Color.blue(it)<10})
-            sampling=false;b.recycle()
-        },mainHandler)}.onFailure{sampling=false;b.recycle();blackSince=-1}
+            sampling=false
+        },mainHandler)}.onFailure{sampling=false;blackSince=-1}
         return false
     }
     fun darkWithStall()=dark>=3

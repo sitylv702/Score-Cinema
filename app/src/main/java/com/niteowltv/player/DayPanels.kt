@@ -98,7 +98,8 @@ internal class DayHero(private val ui:SportsSkin,private val toggle:()->Unit,pri
     private val videoHolder=FrameLayout(a)
     // Leave the entire source frame visible, including graphics near the edges.
     private fun resize()=AspectRatioFrameLayout.RESIZE_MODE_FIT
-    private val playerView by lazy{a.liveSurface().apply{
+    private var playerViewCreated=false
+    private val playerView by lazy{playerViewCreated=true;a.liveSurface().apply{
         controllerAutoShow=false
         useController=false;isFocusable=false;isClickable=false
         setControllerVisibilityListener(PlayerView.ControllerVisibilityListener{visibility->
@@ -109,7 +110,10 @@ internal class DayHero(private val ui:SportsSkin,private val toggle:()->Unit,pri
         setAspectRatioListener{target,_,_->if(target.isFinite() && target>0f)onRatio(target)}
     }}
     val screen get()=playerView.also{if(it.parent==null)videoHolder.addView(it,-1,-1)}
-    fun detachPlayer(){videoHolder.removeAllViews();overlay.removeCallbacks(hide);badge.removeCallbacks(dismiss)}
+    fun detachPlayer(){
+        if(playerViewCreated)playerView.player=null
+        videoHolder.removeAllViews();overlay.removeCallbacks(hide);badge.removeCallbacks(dismiss)
+    }
     private val focusRing:android.graphics.drawable.Drawable?
     private var playing=false
     private var expanded=false

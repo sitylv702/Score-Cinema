@@ -175,8 +175,35 @@ class PlayerActivity:NightScreen(),LinkPort {
         guideJob?.cancel();guideJob=null
     }
     internal val dayGuardian get()=guardianEnabled()
+    internal val dayGuideLoading get()=mode==SportsCenter.MODE && guideJob?.isActive==true
     internal val dayLookingUp get()=mode==SportsCenter.MODE &&
         (directoryLoad?.isActive==true || shortJob?.isActive==true || guideJob?.isActive==true)
+    internal suspend fun awaitLineupAndGuide(timeoutMs:Long=5000L){
+        if(mode!=SportsCenter.MODE || stopped || isFinishing)return
+        val deadline=android.os.SystemClock.elapsedRealtime()+timeoutMs
+        if(lineup.channels.isEmpty()){
+            commandLineup()
+            val remaining=(deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L)
+            if(remaining>0L)withTimeoutOrNull(remaining){directoryLoad?.join()}
+            if(lineup.channels.isEmpty()){
+                val src=sources.getOrNull(active)
+                if(src!=null){
+                    val saved=ChannelStartup.saved(applicationContext,src)
+                    if(saved!=null && !stopped && !isFinishing && sources.getOrNull(active)==src){
+                        lineup=saved;GuideSync.remember(src,saved)
+                        GuideSync.current(this@PlayerActivity,src)?.snapshot?.takeIf{it.saved>0}?.let{
+                            shows=it.entries;appliedGuideSnapshot=it
+                        }
+                    }
+                }
+            }
+        }
+        if(lineup.channels.isNotEmpty() && shows.isEmpty()){
+            if(guideJob?.isActive!=true)refreshGuide(false)
+            val remaining=(deadline-android.os.SystemClock.elapsedRealtime()).coerceIn(0L,3000L)
+            if(remaining>0L)withTimeoutOrNull(remaining){guideJob?.join()}
+        }
+    }
     override fun onCreate(state:Bundle?){super.onCreate(state);mode=intent.getStringExtra("mode")?:"live"
         val eliteDay=(intent.getBooleanExtra("elite-day",false) ||
             mode=="sports" && intent.getStringExtra("initial-sport")==SportsCatalog.DAY)
@@ -202,8 +229,9 @@ class PlayerActivity:NightScreen(),LinkPort {
             // Warm independent local stores together. No EPG, checks or network I/O
             // are required to make an imported playlist usable.
             val history=launch(Dispatchers.IO){if(guardianEnabled())ChannelHistory.open(applicationContext)}
-            if(mode!="settings" && mode!="playlists")launch(Dispatchers.IO){ChannelStartup.saved(applicationContext,source)}
+            val savedLineup=if(mode!="settings" && mode!="playlists")launch(Dispatchers.IO){ChannelStartup.saved(applicationContext,source)} else null
             withContext(Dispatchers.IO){runCatching{GuidePreferences.get(applicationContext,source)}}
+            if(mode==SportsCenter.MODE || mode=="event")withTimeoutOrNull(2000L){savedLineup?.join()}
             history.join()
             if(!isFinishing)startPreparedSection(saved)
         }
@@ -244,7 +272,7 @@ class PlayerActivity:NightScreen(),LinkPort {
         if(mode==SportsCenter.MODE){
             if(sportsCenter?.currentTab==SportsCenter.COMMAND || sportsCenter?.preview!=null)commandLineup()
         }else if(mode=="event"){
-            val selected=EventRequest.latest?.takeIf{it.key==intent.getStringExtra("event-token")}
+            val selected=EventRequest.find(intent.getStringExtra("event-token"))
             if(selected==null){finish();return}
             eventPlayer=EventPlayer(this,selected).also{it.start()}
         }else if(mode=="fight"){
@@ -312,7 +340,8 @@ class PlayerActivity:NightScreen(),LinkPort {
         })
         list.setOnItemClickListener{_,_,pos,_->val i=indices[pos];val checked=list.isItemChecked(pos)
             if(visibility){val hidden=pref.getStringSet("hidden-channels",emptySet()).orEmpty()
-                pref.edit().putStringSet("hidden-channels",if(checked)hidden+rows[i].key else hidden-rows[i].key).apply()}
+                pref.edit().putStringSet("hidden-channels",if(checked)hidden+rows[i].key else hidden-rows[i].key).apply()
+                refreshHiddenChannels()}
             else if(categories)family.restrictGroup(names[i],checked) else family.restrict(rows[i],checked)
         }
         AlertDialog.Builder(this).setTitle(if(visibility)"Hidden channels" else "Restricted "+if(categories)"categories" else "channels").setView(col).setPositiveButton("Done",null).show()
@@ -724,25 +753,59 @@ class PlayerActivity:NightScreen(),LinkPort {
     internal val providerPlayback by lazy{ProviderPlayback(this)}
     internal fun returnToGame(){hideOverlay();director.returnToGame()}
     internal fun resetWatch(){watch.resetSample()}
+    internal fun resetBlackWatch(){watch.resetBlack()}
     internal fun verifiedScore()=director.switcher.current()?.let{GuardianPro.score(it)}?:eventPlayer?.score()?:elitePreview?.game?.let{GuardianPro.score(it)}?:gameDay?.score()?:director.game()?.let{GuardianPro.score(it)}.orEmpty()
     private val lowMemoryDevice by lazy{
         getSystemService(android.app.ActivityManager::class.java)?.isLowRamDevice==true ||
             Runtime.getRuntime().maxMemory()<=160L*1024*1024
     }
+    private fun isMeteredOrCellular():Boolean = runCatching{
+        val cm=getSystemService(android.net.ConnectivityManager::class.java)?:return@runCatching false
+        if(cm.isActiveNetworkMetered)return@runCatching true
+        val caps=cm.getNetworkCapabilities(cm.activeNetwork)?:return@runCatching false
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) ||
+            !caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+    }.getOrDefault(false)
     fun engine(live:Boolean=false,buffered:Boolean=false,station:Station?=null):ExoPlayer {
         val configured=pref.getInt("buffer",15)
         val sec=1000*if(station!=null && buffered && guardianEnabled()){
             ChannelHistory.open(applicationContext);ChannelHistory.bufferSeconds(station.key,configured)
         }else configured
-        val ceiling=if(live && lowMemoryDevice)maxOf(sec,20_000) else sec*2
+        val metered=live && isMeteredOrCellular()
+        val minBuf=if(metered)maxOf(sec,25_000) else sec
+        val ceiling=when{
+            metered->maxOf(sec*2,30_000)
+            live && lowMemoryDevice->maxOf(sec,20_000)
+            else->sec*2
+        }
+        val playMs=if(metered)3_000 else if(live)350 else 700
+        val rebufMs=if(metered)6_000 else if(live)1000 else 1800
         val builder=if(live) ExoPlayer.Builder(this,DefaultRenderersFactory(this).setEnableDecoderFallback(true)) else ExoPlayer.Builder(this)
         val base=OkHttpDataSource.Factory(Feeds.http).setUserAgent("NiteOwlTV/1.0")
         return builder.setMediaSourceFactory(DefaultMediaSourceFactory(base).apply{if(live)setLoadErrorHandlingPolicy(MultiStreamErrors())})
-            .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_ONLY_IF_SEAMLESS).setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(sec,ceiling,if(live)350 else 700,if(live)1000 else 1800)
+            .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_ONLY_IF_SEAMLESS).setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(minBuf,ceiling,playMs,rebufMs)
                 .apply{if(live && lowMemoryDevice)setTargetBufferBytes(24*1024*1024).setPrioritizeTimeOverSizeThresholds(false)}.build()).build()
     }
     private var eventPlayer:EventPlayer?=null
-    internal fun eventAllowed(s:Station)=s.key !in pref.getStringSet("hidden-channels",emptySet()).orEmpty() && allowed(s)
+    @Volatile private var cachedHidden:Set<String>?=null
+    @Volatile private var hiddenListenerRegistered=false
+    private val hiddenListener=android.content.SharedPreferences.OnSharedPreferenceChangeListener{_,key->
+        if(key==null || key=="hidden-channels")cachedHidden=null
+    }
+    private fun hiddenChannels():Set<String>{
+        if(!hiddenListenerRegistered){
+            hiddenListenerRegistered=true
+            pref.registerOnSharedPreferenceChangeListener(hiddenListener)
+        }
+        return cachedHidden?:pref.getStringSet("hidden-channels",emptySet()).orEmpty().toSet().also{cachedHidden=it}
+    }
+    internal fun refreshHiddenChannels(){cachedHidden=null}
+    internal fun eventAllowed(s:Station)=s.key !in hiddenChannels() && allowed(s)
+    internal fun eventAllowedPredicate():(Station)->Boolean{
+        val hidden=hiddenChannels()
+        val policy=FamilyRestrictions(this)
+        return {s->s.key !in hidden && !policy.blocked(s)}
+    }
     private var retry:Job?=null
     private var streamWatch:Job?=null
     private var watch=WindowRecovery()
@@ -1001,24 +1064,61 @@ class PlayerActivity:NightScreen(),LinkPort {
             delay(if(singleLive && guardianEnabled())GuardianPro.SAMPLE_MS else 2000L)
             if(player!==p)break
             val now=android.os.SystemClock.elapsedRealtime()
+            val metered=singleLive && isMeteredOrCellular()
             if(!stopped && retry?.isActive!=true && now>=nextDirector){
                 nextDirector=now+2000;director.tick(p)
             }
-            if(stopped || retry?.isActive==true || p.isPlayingAd || !p.playWhenReady || p.playbackSuppressionReason!=Player.PLAYBACK_SUPPRESSION_REASON_NONE){
+            val playingAd:Boolean
+            val playReady:Boolean
+            val suppression:Int
+            try{
+                playingAd=p.isPlayingAd;playReady=p.playWhenReady;suppression=p.playbackSuppressionReason
+            }catch(_:IllegalStateException){
+                if(player!==p)break
+                watch.resetSample();continue
+            }
+            if(stopped || retry?.isActive==true || playingAd || !playReady || suppression!=Player.PLAYBACK_SUPPRESSION_REASON_NONE){
                 watch.resetSample();continue
             }
             val eventStartup=singleLive && (elitePreview!=null || eventPlayer?.matchForDirector()!=null)
-            if(eventStartup && guardianEnabled() && tuneStarted?.let{now-it>=9500L}==true){
+            // DayPreview owns the retry-aware first-frame watchdog for elitePreview streams.
+            // Only enforce the startup cutoff here for EventPlayer to avoid double-teardown races.
+            if(singleLive && elitePreview==null && eventPlayer?.matchForDirector()!=null && guardianEnabled() &&
+                tuneStarted?.let{now-it>=(if(metered)15_000L else 11_000L)}==true){
                 recoverSingle(p,"no first video frame");continue
             }
-            val video=screen.isShown && p.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)
-            if(guardianEnabled() && singleLive && screen.isShown && p.isPlaying && watch.missingVideo(now,
-                !video && (directorMatch()!=null || mode=="event" || mode=="fight") && C.TRACK_TYPE_VIDEO !in p.trackSelectionParameters.disabledTrackTypes)){
+            if(!::screen.isInitialized){watch.resetSample();continue}
+            val isPlaying:Boolean
+            val tracks:Tracks
+            val params:androidx.media3.common.TrackSelectionParameters
+            val volume:Float
+            val playbackState:Int
+            val position:Long
+            val videoFrames:Int?
+            val audioFrames:Int?
+            try{
+                isPlaying=p.isPlaying
+                tracks=p.currentTracks
+                params=p.trackSelectionParameters
+                volume=p.volume
+                playbackState=p.playbackState
+                position=p.currentPosition
+                val videoSelected=screen.isShown && tracks.isTypeSelected(C.TRACK_TYPE_VIDEO)
+                videoFrames=if(videoSelected)p.videoDecoderCounters?.let{it.ensureUpdated();it.renderedOutputBufferCount} else null
+                audioFrames=if(guardianEnabled() && videoSelected && volume>0f && isPlaying && tracks.isTypeSelected(C.TRACK_TYPE_AUDIO))
+                    p.audioDecoderCounters?.let{it.ensureUpdated();it.renderedOutputBufferCount} else null
+            }catch(_:IllegalStateException){
+                if(player!==p)break
+                watch.resetSample();continue
+            }
+            val video=screen.isShown && tracks.isTypeSelected(C.TRACK_TYPE_VIDEO)
+            if(guardianEnabled() && singleLive && screen.isShown && isPlaying && watch.missingVideo(now,
+                !video && (directorMatch()!=null || mode=="event" || mode=="fight") && C.TRACK_TYPE_VIDEO !in params.disabledTrackTypes)){
                 GuardianActivity.note(GuardianActivity.Signal.MISSING);recoverSingle(p,"missing video");continue
             }
             if(guardianEnabled() && watch.dayAudioMissing(now,
-                p.isPlaying && video && p.volume>0 && !p.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_AUDIO) &&
-                    !p.currentTracks.isTypeSelected(C.TRACK_TYPE_AUDIO))){
+                isPlaying && video && volume>0 && !params.disabledTrackTypes.contains(C.TRACK_TYPE_AUDIO) &&
+                    !tracks.isTypeSelected(C.TRACK_TYPE_AUDIO))){
                 GuardianActivity.note(GuardianActivity.Signal.AUDIO)
                 recoverSingle(p,"missing audio");continue
             }
@@ -1026,34 +1126,33 @@ class PlayerActivity:NightScreen(),LinkPort {
             if(surface!=null && (!surface.isAttachedToWindow || !surface.holder.surface.isValid)){
                 watch.resetSample();continue
             }
-            val frames=if(video)p.videoDecoderCounters?.let{it.ensureUpdated();it.renderedOutputBufferCount} else null
             if(singleLive && GuardianPro.expired(singleGuardianRoute,System.currentTimeMillis()) && directorMatch()==null){
                 val original=playing
                 if(original!=null){singleGuardianRoute=null;retireSingle();tuneInternal(original,original.url,recovering=true)}
                 continue
             }
-            if(guardianEnabled() && video && p.volume>0f && p.isPlaying && p.currentTracks.isTypeSelected(C.TRACK_TYPE_AUDIO)){
-                val audio=p.audioDecoderCounters?.let{it.ensureUpdated();it.renderedOutputBufferCount}
-                if(watch.audio(now,audio,true)){
+            if(guardianEnabled() && video && volume>0f && isPlaying && tracks.isTypeSelected(C.TRACK_TYPE_AUDIO)){
+                if(watch.audio(now,audioFrames,true)){
                     GuardianActivity.note(if(watch.darkWithStall())GuardianActivity.Signal.DARK else GuardianActivity.Signal.AUDIO)
                     recoverSingle(p,"audio decoder stalled");continue
                 }
             }else watch.audio(now,null,false)
-            if(guardianEnabled() && video && p.isPlaying && !p.isPlayingAd){
-                    if(watch.dayBlack(surface,now)){
-                        GuardianActivity.note(GuardianActivity.Signal.DARK)
-                        recoverSingle(p,"persistent black video");continue
-                    }
+            if(guardianEnabled() && video && isPlaying && !playingAd){
+                if(watch.dayBlack(surface,now)){
+                    GuardianActivity.note(GuardianActivity.Signal.DARK)
+                    recoverSingle(p,"persistent black video");continue
+                }
             }
-            val failure=watch.sample(now,p.playbackState==Player.STATE_BUFFERING,frames,p.currentPosition,if(singleLive && guardianEnabled())GuardianPro.STALL_MS else 15_000L)
+            val stallLimit=if(singleLive && guardianEnabled())(if(metered)15_000L else GuardianPro.STALL_MS) else 15_000L
+            val failure=watch.sample(now,playbackState==Player.STATE_BUFFERING,videoFrames,position,stallLimit)
             if(failure!=null){recoverSingle(p,failure);continue}
             health.tick(p,now,watch.suspect)
-            if(singleLive && !guardianEnabled() && eventStartup && p.isPlaying && video && (frames?:0)>1 &&
+            if(singleLive && !guardianEnabled() && eventStartup && isPlaying && video && (videoFrames?:0)>1 &&
                 probationMs!=null && now-probationAt>2000L){
                 playing?.let{rememberVerifiedGame(it)}
                 probationMs=null
             }
-            if(singleLive && guardianEnabled() && p.isPlaying && video && (frames?:0)>1 &&
+            if(singleLive && guardianEnabled() && isPlaying && video && (videoFrames?:0)>1 &&
                 (watch.confirmedVideo() || surface==null && watch.visibleOutput() && now-probationAt>2000L)){
                 probationMs?.let{ms->
                     (singleGuardianRoute?.station?:playing)?.let{
@@ -3208,32 +3307,68 @@ class PlayerActivity:NightScreen(),LinkPort {
         val chosen=audio.takeIf{it in assigned}?:assigned.keys.minOrNull()?:0
         tileViews[chosen].requestFocus();selectAudio(chosen)
     }
+    private fun formatHealthBadge(s:Station):String{
+        val entry=ChannelHistory.get(s.key)?:return s.name
+        val dot=when{entry.rank()>=1->"● ";entry.rank()<=-3->"○ ";else->""}
+        val ms=if(entry.startup>0)" · ${entry.startup}ms" else ""
+        return dot+s.name+ms
+    }
     private fun otherBroadcasts(slot:Int){
         val station=assigned[slot]?:return
         val channels=lineup.channels
         val guide=shows
+        val listView=ListView(this)
+        val statusView=label("Checking current broadcasts…",14f).apply{setPadding(dp(16),dp(10),dp(16),dp(10))}
+        val container=box().apply{addView(statusView,-1,-2);addView(listView,-1,dp(280))}
+        var alternatives=emptyList<Station>()
         val dialog=AlertDialog.Builder(this).setTitle("Channels Broadcasting This Game")
-            .setMessage("Checking current broadcasts…").setNegativeButton("Close",null).show()
+            .setView(container).setNegativeButton("Close",null).show()
+        fun apply(rows:List<Station>,checking:Boolean){
+            if(!dialog.isShowing || stopped || assigned[slot]!=station)return
+            if(rows.isNotEmpty()){
+                alternatives=rows
+                val selectedIdx=listView.selectedItemPosition
+                val labels=rows.map(::formatHealthBadge)
+                listView.adapter=ArrayAdapter(this,android.R.layout.simple_list_item_1,labels)
+                if(selectedIdx in rows.indices)listView.setSelection(selectedIdx)
+                statusView.text=if(checking)"Showing ${rows.size} instant matches · verifying live feeds…" else "${rows.size} matching broadcasts"
+                listView.visibility=View.VISIBLE
+            }else if(!checking){
+                alternatives=emptyList()
+                listView.visibility=View.GONE
+                statusView.text="No verified alternative broadcast is available."
+            }
+        }
+        listView.setOnItemClickListener{_,_,n,_->
+            val target=alternatives.getOrNull(n)?:return@setOnItemClickListener
+            dialog.dismiss()
+            if(mode=="multi" && !stopped && assigned[slot]==station)attach(slot,target,followFocus=false)
+        }
         val job=scope.launch{
             val now=System.currentTimeMillis()
             val store=ScheduleStore(cacheDir)
-            val results=try{withContext(Dispatchers.IO){
-                val games=store.cached(now)?.events.orEmpty().filter{GuardianPro.live(it,now)}
+            val allow=eventAllowedPredicate()
+            val occupied=assigned.values.mapTo(HashSet()){it.url}
+            val local=try{withContext(Dispatchers.Default){
+                val games=store.available(now).filter{GuardianPro.live(it,now)}
+                    .ifEmpty{store.cached(now)?.events.orEmpty().filter{GuardianPro.live(it,now)}}
                 val fights=FightStore(this@PlayerActivity).load(false)
-                val local=MultiBroadcasts.find(station,channels,guide,games,fights,now)
-                if(local.isNotEmpty())local else coroutineScope{
-                    val fresh=async{val slate=store.load(now);if(slate.stale)slate.events.filter{GuardianPro.live(it,now)} else slate.events}
-                    MultiBroadcasts.find(station,channels,guide,fresh.await(),fights,System.currentTimeMillis())
-                }
-            }}catch(e:CancellationException){throw e}
-            catch(_:Exception){if(dialog.isShowing)dialog.setMessage("Broadcast information is unavailable.");return@launch}
-            val alternatives=results.filter{match->eventAllowed(match) && assigned.values.none{it.url==match.url}}
+                val eventMatches=MultiBroadcasts.find(station,channels,guide,games,fights,now)
+                val routeMatches=GuardianPro.routes(station,station.url,channels,guide,now).map{it.station}
+                (eventMatches+routeMatches).distinctBy{it.url}.filter{it.url !in occupied && allow(it)}
+            }}catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}
             if(!dialog.isShowing || stopped || assigned[slot]!=station)return@launch
-            if(alternatives.isEmpty()){dialog.setMessage("No verified alternative broadcast is available.");return@launch}
-            dialog.dismiss()
-            choices("Channels Broadcasting This Game",alternatives.map{it.name}){n->
-                if(mode=="multi" && !stopped && assigned[slot]==station)attach(slot,alternatives[n],followFocus=false)
-            }
+            if(local.isNotEmpty())apply(local,checking=true)
+            val refreshed=try{withContext(Dispatchers.IO){
+                val fights=FightStore(this@PlayerActivity).load(false)
+                val slate=store.load(now)
+                val games=if(slate.stale)slate.events.filter{GuardianPro.live(it,now)} else slate.events
+                val eventMatches=MultiBroadcasts.find(station,channels,guide,games,fights,System.currentTimeMillis())
+                val routeMatches=GuardianPro.routes(station,station.url,channels,guide,System.currentTimeMillis()).map{it.station}
+                (local+eventMatches+routeMatches).distinctBy{it.url}.filter{it.url !in occupied && allow(it)}
+            }}catch(e:CancellationException){throw e}
+            catch(_:Exception){if(local.isEmpty() && dialog.isShowing)statusView.text="Broadcast information is unavailable.";return@launch}
+            apply(refreshed,checking=false)
         }
         dialog.setOnDismissListener{job.cancel()}
     }
@@ -3352,7 +3487,7 @@ class PlayerActivity:NightScreen(),LinkPort {
     override fun onStop(){alertPair?.close();sportsCenter?.pause();director.stop();eventPlayer?.pause();guideTicker?.cancel();guideTicker=null;fightAlerts.stop();stopped=true;listLookup?.cancel();playbackDialog?.dismiss();playbackDialog=null;fight?.pause();officialGuide?.pause();gameDay?.pause();if(mode=="multi" && tileViews.isNotEmpty()){preset=currentSlots();resumeExpanded=tileExpanded};endMulti();release();super.onStop()}
     override fun onStart(){
         val returning=stopped
-        super.onStart();stopped=false;director.start();fightAlerts.start();startGuideTicker();sportsCenter?.resume()
+        super.onStart();stopped=false;refreshHiddenChannels();director.start();fightAlerts.start();startGuideTicker();sportsCenter?.resume()
         if(returning && reconnect!=null && mode=="live"){refresh();return}
         if(returning && mode=="event"){eventPlayer?.resume();return}
         // A warm Sports launch may have bound the first rows synchronously in onCreate.
@@ -3417,5 +3552,5 @@ class PlayerActivity:NightScreen(),LinkPort {
             }
         }
     }
-    override fun onDestroy(){sportsCenter?.detach();sportsCenter=null;director.stop();eventPlayer?.close();officialGuide?.close();scope.cancel();endMulti();release();super.onDestroy()}
+    override fun onDestroy(){if(hiddenListenerRegistered){hiddenListenerRegistered=false;runCatching{pref.unregisterOnSharedPreferenceChangeListener(hiddenListener)}};sportsCenter?.detach();sportsCenter=null;director.stop();eventPlayer?.close();officialGuide?.close();scope.cancel();endMulti();release();super.onDestroy()}
 }

@@ -14,7 +14,7 @@ import javax.crypto.spec.*
 
 class LogoLoader(private val scope:CoroutineScope, private val client:okhttp3.OkHttpClient=Feeds.http){
     companion object {
-        private val imageRequests = Semaphore(3)
+        private val imageRequests = Semaphore(6)
         private val misses=LruCache<String,Long>(384)
         private var defaultImages:okhttp3.OkHttpClient?=null
         @Synchronized private fun imageClient(ctx:android.content.Context):okhttp3.OkHttpClient {
@@ -26,7 +26,7 @@ class LogoLoader(private val scope:CoroutineScope, private val client:okhttp3.Ok
         private val portraits=object:LruCache<String,Bitmap>((Runtime.getRuntime().maxMemory()/48).coerceIn(2L shl 20,6L shl 20).toInt()){
             override fun sizeOf(k:String,v:Bitmap)=v.allocationByteCount
         }
-        private val cache=object:LruCache<String,Bitmap>(3*1024*1024){override fun sizeOf(k:String,v:Bitmap)=v.byteCount}; internal fun clearMemoryCache(){cache.evictAll();portraits.evictAll();FightPhotography.trim()}
+        private val cache=object:LruCache<String,Bitmap>((Runtime.getRuntime().maxMemory()/32).coerceIn(3L shl 20,8L shl 20).toInt()){override fun sizeOf(k:String,v:Bitmap)=v.byteCount}; internal fun clearMemoryCache(){cache.evictAll();portraits.evictAll();FightPhotography.trim()}
         internal fun forget(url:String){cache.remove(url)}
         internal fun trim(level:Int){
             if(level==android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW ||
